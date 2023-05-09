@@ -1,4 +1,23 @@
 @extends('backend.app')
+@push('style')
+    <style>
+        #myTable_filter input {
+            height: 29.67px !important;
+        }
+
+        #myTable_length select {
+            height: 29.67px !important;
+        }
+
+        .btn {
+            border-radius: 50px !important;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #9e9e9e21 !important;
+        }
+    </style>
+@endpush
 @section('content')
     @php
         $data_user = Auth::user();
@@ -8,115 +27,201 @@
             <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
                     <h3 class="font-weight-bold text-white">Dashboard</h3>
-                    <h6 class="font-weight-normal mb-0 text-white">Hi, {{ @$data_user->name }}. Welcome back to Smart Material Test</h6>
+                    <h6 class="font-weight-normal mb-0 text-white">Hi, {{ @$data_user->name }}. Welcome back to Sipencatar
+                        Mandiri</h6>
                 </div>
-                
             </div>
         </div>
     </div>
     <div class="row">
-        <div class="col-md-6 grid-margin transparent">
-            <div class="row">
-              <div class="col-md-6 mb-4 stretch-card transparent">
-                <div class="card card-tale">
-                  <a href="{{url('berat-isi-kasar')}}" style="text-decoration: none; color:white">
-                  <div class="card-body">
-                    <p class="mb-4">Agregate Kasar</p>
-                    <p class="fs-30 mb-2">{{ $bi_kasar }}</p>
-                    <p>Pengujian Berat Isi</p>
-                  </div>
-                  </a>
+        @if (Auth::user()->role == 'Pendaftar')
+            <div class="col-md-12 mb-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3>Informasi Pembayaran</h3>
+                        @if ($pembayaran->status == 0)
+                            <p class="mt-4">
+                                Silahkan melakukan pembayaran <b>biaya {{ $pembayaran->jadwal }}</b> sebesar
+                                <b>{{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> melalui Mandiri Virtual Account.
+                                Nomor Virtual Account anda adalah: <b>{{ $pembayaran->no_va }}</b>. Pembayaran dapat
+                                dilaksanakan mulai tanggal <b>{{ @$pembayaran->tanggal_mulai }} pukul 12:01 s/d
+                                    {{ @$pembayaran->tanggal_selesai }} pukul 14:00</b>.
+                                Jika anda telah melakukan pembayaran, silahkan konfirmasi pada link berikut <a
+                                    href="#" data-toggle="modal" data-target="#modal">Konfirmasi Pembayaran</a>
+                            </p>
+                        @elseif($pembayaran->status == 1)
+                            <p class="mt-4">
+                                Terimakasih telah melakukan konfirmasi pembayaran. Kami akan segera melakukan verifikasi
+                                maksimal 1 x 24 jam setelah pembayaran.
+                                Jika Anda ingin mengupload ulang bukti bayar, silahkan klik <a data-toggle="modal" data-target="#modal"
+                                    href="#">Upload Ulang</a>
+                            </p>
+                        @elseif($pembayaran->status == 2)
+                            <p class="mt-4">
+                                Terimakasih, status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> telah dikonfirmasi.
+                                Kamu dapat melanjutkan ke tahap selanjutnya.
+                            </p>
+                        @endif
+                    </div>
                 </div>
-              </div>
-              <div class="col-md-6 mb-4 stretch-card transparent">
-                <div class="card card-dark-blue">
-                  <a href="{{url('gradasi-kasar')}}" style="text-decoration: none; color:white">
-                  <div class="card-body">
-                    <p class="mb-4">Agregate Kasar</p>
-                    <p class="fs-30 mb-2">{{$gradasi_kasar}}</p>
-                    <p>Pengujian Gradasi</p>
-                  </div>
-                  </a>
-                </div>
-              </div>
             </div>
-            <div class="row">
-              <div class="col-md-6 mb-4 mb-lg-0 stretch-card transparent">
-                <div class="card card-light-blue">
-                  <a href="{{url('kadar-lumpur-halus')}}" style="text-decoration: none; color:white">
-                  <div class="card-body">
-                    <p class="mb-4">Agregate Halus</p>
-                    <p class="fs-30 mb-2">{{ $kadar_lumpur_halus }}</p>
-                    <p>Pengujian Kadar Lumpur</p>
-                  </div>
-                  </a>
-                </div>
-              </div>
-              <div class="col-md-6 stretch-card transparent">
-                <div class="card card-light-danger">
-                  <a href="{{url('berat-isi-halus')}}" style="text-decoration: none; color:white">
-                  <div class="card-body">
-                    <p class="mb-4">Agregate Halus</p>
-                    <p class="fs-30 mb-2">{{$berat_isi_halus}}</p>
-                    <p>Pengujian Berat Isi</p>
-                  </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        <div class="col-md-6 grid-margin transparent">
-          <div class="row">
-            <div class="col-md-6 mb-4 stretch-card transparent">
-              <div class="card card-tale">
-                <a href="{{url('ssd-kasar')}}" style="text-decoration: none; color:white">
+        @endif
+        <div class="col-lg-12">
+            <div class="card">
                 <div class="card-body">
-                  <p class="mb-4">Agregate Kasar</p>
-                  <p class="fs-30 mb-2">{{$ssd_kasar}}</p>
-                  <p>Pengujian SSD</p>
+                    <div class="table-responsive">
+                        <table id="myTable" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th class="bg-dark text-white">Jadwal</th>
+                                    <th class="bg-dark text-white">Mulai</th>
+                                    <th class="bg-dark text-white">Selesai</th>
+                                    <th class="bg-dark text-white">Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php
+                                
+                                $jadwal = DB::table('jadwals as j')
+                                    ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                                    ->where('ta.status', 'Aktif')
+                                    ->get();
+                                
+                                ?>
+                                @foreach ($jadwal as $item)
+                                    <tr>
+                                        <td>{{ $item->jadwal }}</td>
+                                        <td>{{ $item->tanggal_mulai }}</td>
+                                        <td>{{ $item->tanggal_selesai }}</td>
+                                        <td>{{ $item->keterangan }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                </a>
-              </div>
             </div>
-            <div class="col-md-6 mb-4 stretch-card transparent">
-              <div class="card card-dark-blue">
-                <a href="{{url('los-angeles')}}" style="text-decoration: none; color:white">
-                <div class="card-body">
-                  <p class="mb-4">Agregate Kasar</p>
-                  <p class="fs-30 mb-2">{{$los_angeles_kasar}}</p>
-                  <p>Pengujian Los Angeles</p>
-                </div>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-6 mb-4 mb-lg-0 stretch-card transparent">
-              <div class="card card-light-blue">
-                <a href="{{url('analisa-saringan-halus')}}" style="text-decoration: none; color:white">
-                <div class="card-body">
-                  <p class="mb-4">Agregate Halus</p>
-                  <p class="fs-30 mb-2">{{$analisa_saringan_halus}}</p>
-                  <p>Pengujian Analisa Saringan</p>
-                </div>
-                </a>
-              </div>
-            </div>
-            <div class="col-md-6 stretch-card transparent">
-              <div class="card card-light-danger">
-                <a href="{{url('ssd-halus')}}" style="text-decoration: none; color:white">
-                <div class="card-body">
-                  <p class="mb-4">Agregate Halus</p>
-                  <p class="fs-30 mb-2">{{$ssd_halus}}</p>
-                  <p>Pengujian SSD</p>
-                </div>
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-    <div class="row">
-
     </div>
+    <!-- Modal -->
+    @if (Auth::user()->role == 'Pendaftar')
+        <div class="modal fade" id="modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="form" enctype="multipart/form-data">
+                        <div class="modal-header p-3">
+                            <h5 class="modal-title" id="exampleModalLabel">Form Konfirmasi</h5>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" value="{{ $pembayaran->catar_id }}" name="catar_id" id="catar_id">
+                            <input type="hidden" value="{{ $pembayaran->tahapan_id }}" name="tahapan_id" id="tahapan_id">
+                            <div class="form-group">
+                                <label>Jumlah Pembayaran <sup class="text-danger">*</sup></label>
+                                <input name="jumlah_pembayaran" id="jumlah_pembayaran" type="number"
+                                    class="form-control form-control-sm" required placeholder="Jumlah Pembayaran">
+                            </div>
+                            <div class="form-group">
+                                <label>Channel Pembayaran <sup class="text-danger">*</sup></label>
+                                <input name="channel_pembayaran" id="channel_pembayaran" type="text"
+                                    class="form-control form-control-sm" required placeholder="Channel Pembayaran">
+                            </div>
+                            <div class="form-group">
+                                <label>Tanggal Bayar <sup class="text-danger">*</sup></label>
+                                <input name="tanggal_bayar" id="tanggal_bayar" type="date"
+                                    class="form-control form-control-sm" required placeholder="Tanggal Bayar">
+                            </div>
+                            <div class="form-group">
+                                <label>Tanggal Konfirmasi <sup class="text-danger">*</sup></label>
+                                <input name="tanggal_konfirmasi" id="tanggal_konfirmasi" type="date"
+                                    class="form-control form-control-sm" required placeholder="Tanggal Konfirmasi">
+                            </div>
+                            <div class="form-group">
+                                <label>Bukti Bayar <sup class="text-danger">*</sup></label>
+                                <input type="file" onchange="checkFile()" id="bukti_bayar" style="padding: 9px;" class="form-control"
+                                    name="bukti_bayar" accept="image/*" required>
+                            </div>
+                        </div>
+                        <div class="modal-footer p-3">
+                            <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">Close</button>
+                            <button id="tombol_kirim" class="btn btn-primary btn-sm">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    @endif
 @endsection
+@push('script')
+    <script>
+        $("#myTable").DataTable({
+            "ordering": false,
+        })
+
+        checkFile = () => {
+            let fileInput = document.getElementById("bukti_bayar");          
+              
+            let filePath = fileInput.value;
+          
+            // // Allowing file type
+            let allowedExtensions = /(\.jpg|\.png|\.jpeg|\.JPG|\.PNG|\.JPEG)$/i;
+
+            if (fileInput.files[0].size > 512000){ // 2 MB
+                alert('Maksimal file 500kb');                
+                fileInput.value = '';
+                return false;
+            } else if (!allowedExtensions.exec(filePath)) {
+                alert('Format File Harus .jpg');
+                fileInput.value = '';
+                return false;
+            } 
+
+        }
+
+    </script>
+    <script>
+        form.onsubmit = (e) => {
+
+            let formData = new FormData(form);
+
+            e.preventDefault();
+
+            document.getElementById("tombol_kirim").disabled = true;
+
+            axios({
+                    method: 'post',
+                    url: '/store-konfirmasi-pembayaran',
+                    data: formData,
+                })
+                .then(function(res) {
+                    //handle success         
+                    if (res.data.responCode == 1) {
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Sukses',
+                            text: res.data.respon,
+                            timer: 3000,
+                            showConfirmButton: false
+                        })
+
+                        location.reload()
+
+                    } else {
+
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Ada kesalahan',
+                            text: `Cek kembali data yang anda inputkan`,
+                        })
+                    }
+
+                    document.getElementById("tombol_kirim").disabled = false;
+                })
+                .catch(function(res) {
+                    document.getElementById("tombol_kirim").disabled = false;
+                    //handle error
+                    console.log(res);
+                });
+        }
+    </script>
+@endpush

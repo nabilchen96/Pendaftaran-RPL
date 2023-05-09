@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use DB;
+use Auth;
+use App\Models\VirtualAccount;
+use File;
+use Illuminate\Support\Facades\Validator;
+
+
+class PembayaranController extends Controller
+{
+    public function index(){
+
+        $data = DB::table('virtual_accounts as va')
+                ->leftjoin('catars as c', 'c.id', '=', 'va.catar_id')
+                ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
+                ->leftjoin('jadwals as j', 'j.id', '=', 'va.tahapan_id')
+                ->leftjoin('prodis as p', 'p.id', '=', 'c.prodi_id')
+                ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                ->where('ta.status', 'Aktif')
+                ->select(
+                    'c.*',
+                    'u.name',
+                    'u.email',
+                    'va.status',
+                    'p.nama_prodi',
+                    'j.jadwal',
+                    'j.biaya',
+                    'va.id as va_id',
+                    'va.bukti_bayar'
+                );
+
+        if(Auth::user()->role == 'Pendaftar'){
+
+            $data = $data->where('u.id', Auth::id())->get();
+
+        }else{
+
+            $data = $data->get();
+        }
+
+        return view('backend.pembayaran.index', [
+            'data'  => $data
+        ]);
+    }
+
+    public function storeKonfirmasiPembayaran(Request $request){
+
+        $validator = Validator::make($request->all(), [
+            'jumlah_pembayaran' => 'required',
+            // 'bukti_bayar'       => 'file|image|max:1024',
+        ]);
+
+
+
+        if($request->bukti_bayar){
+            $bukti_bayar = time().'.'.$request->bukti_bayar->extension();  
+            $request->bukti_bayar->move(public_path('bukti_bayar'), $bukti_bayar);
+        }
+
+        // dd($bukti_bayar);
+
+        if($validator->fails()){
+            $data = [
+                'responCode'    => 0,
+                'respon'        => $validator->errors()
+            ];
+
+        }else{
+
+            VirtualAccount::updateOrCreate(
+                [
+                    'catar_id'   => $request->catar_id,
+                    'tahapan_id' => $request->tahapan_id,
+                ],
+                [
+                    'jumlah_pembayaran'     => $request->jumlah_pembayaran, 
+                    'channel_pembayaran'    => $request->channel_pembayaran,
+                    'tanggal_bayar'         => $request->tanggal_bayar,
+                    'tanggal_konfirmasi'    => $request->tanggal_konfirmasi,
+                    'bukti_bayar'           => $bukti_bayar,
+                    'status'                => 1
+                ]
+            );
+
+            $data = [
+                'responCode'    => 1,
+                'respon'        => 'Data Sukses Disimpan'
+            ];
+        
+        }
+
+        return response()->json($data);
+    }
+}

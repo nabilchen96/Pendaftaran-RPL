@@ -19,7 +19,8 @@ class CreateUsersTable extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->string('role')->default('Admin');
+            $table->string('role')->default('Admin'); //ADMIN //KEUANGAN //PANITIA //PENDAFTAR
+            $table->string('foto')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

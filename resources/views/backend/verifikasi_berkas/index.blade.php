@@ -1,0 +1,217 @@
+@extends('backend.app')
+@push('style')
+    <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/4.2.2/css/fixedColumns.dataTables.min.css">
+    <style>
+        #myTable_filter input {
+            height: 29.67px !important;
+        }
+
+        #myTable_length select {
+            height: 29.67px !important;
+        }
+
+        .btn {
+            border-radius: 50px !important;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #9e9e9e21 !important;
+        }
+
+        th,
+        td {
+            white-space: nowrap;
+        }
+    </style>
+@endpush
+@section('content')
+    <div class="row" style="margin-top: -200px;">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-12 col-xl-8 mb-xl-0">
+                    <h3 class="font-weight-bold text-white">Data Catar</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 mt-4">
+            <div class="card w-100">
+                <div class="card-body">
+                    <?php $p = @$_GET['p']; ?>
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a href="{{ url('verifikasi-berkas') }}?p=Belum Dicek" class="nav-link <?php echo $p == '' || $p == 'Belum Dicek' ? 'active' : ''; ?>">Belum Dicek</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a href="{{ url('verifikasi-berkas') }}?p=Lolos Berkas" class="nav-link <?php echo $p == 'Lolos Berkas' ? 'active' : ''; ?>">Lolos Berkas</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a href="{{ url('verifikasi-berkas') }}?p=Berkas Ditolak" class="nav-link <?php echo $p == 'Berkas Ditolak' ? 'active' : ''; ?>">Berkas Ditolak</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a href="{{ url('verifikasi-berkas') }}?p=Minta Peninjauan Ulang" class="nav-link <?php echo $p == 'Minta Tinjau Ulang' ? 'active' : ''; ?>">Minta Tinjau Ulang</a>
+                        </li>
+                    </ul>
+                    <div class="table-responsive mt-4">
+                        <table id="myTable" class="table table-striped" width="100%">
+                            <thead>
+                                <tr>
+                                    <th class="bg-dark text-white" width="5%">No</th>
+                                    <th class="bg-dark text-white">No. Daftar</th>
+                                    <th class="bg-dark text-white">Nama</th>
+                                    <th class="bg-dark text-white">Email</th>
+                                    <th class="bg-dark text-white">Prodi Pilihan</th>
+                                    <th class="bg-dark text-white">Status Berkas</th>
+                                    <th class="bg-dark text-white" width="5%"></th>
+                                    <th class="bg-dark text-white" width="5%"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($catar as $k => $item)
+                                    <tr>
+                                        <td class="bg-info text-white">{{ $k + 1 }}</td>
+                                        <td class="bg-info text-white">{{ $item->no_pendaftaran }}</td>
+                                        <td class="bg-info text-white" style="white-space: nowrap">
+                                            {{ $item->name }}
+                                        </td>
+                                        <td>{{ $item->email }}</td>
+                                        <td style="white-space: nowrap;">{{ $item->nama_prodi }}</td>
+                                        <td>
+                                            @if ($item->status_berkas == null)
+                                                Belum Dicek
+                                            @else
+                                                {{ $item->status_berkas }}
+                                            @endif
+                                            @if ($item->alasan_ditolak != null)
+                                                <br><br>
+                                                <b style="white-space: nowrap;">Alasan Ditolak: </b>
+                                                <p style="min-width: 200px; max-width: 500px">
+                                                    {{ $item->alasan_ditolak }}
+                                            @endif
+
+                                        </td>
+                                        <td>
+                                            <a href="{{ url('verifikasi-berkas') }}/{{ $item->id }}">
+                                                <i style="font-size: 1.5rem;" class="text-success bi bi-folder-check"></i>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a data-toggle="modal" data-target="#modal" data-bs-id='{{ $item->id }}'
+                                                href="javascript:void(0)">
+                                                <i style="font-size: 1.5rem;"
+                                                    class="text-info bi bi-file-earmark-check-fill"></i>
+                                            </a>
+                                        </td>
+
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="form">
+                    <div class="modal-header p-3">
+                        <h5 class="modal-title m-2" id="exampleModalLabel">Verifikasi Data</h5>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" name="id" id="id">
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Status Verifikasi</label>
+                            <select name="status_berkas" class="form-control" id="role" required>
+                                <option>Lolos Berkas</option>
+                                <option>Berkas Ditolak</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Status Verifikasi</label>
+                            <textarea name="alasan_ditolak" placeholder="Alasan Ditolak, Diisi jika verifikasi ditolak" id="alasan_ditolak"
+                                cols="30" rows="5" class="form-control"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer p-3">
+                        <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">Close</button>
+                        <button id="tombol_kirim" class="btn btn-primary btn-sm">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endsection
+@push('script')
+    <script src="https://cdn.datatables.net/fixedcolumns/4.2.2/js/dataTables.fixedColumns.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            getData()
+        })
+
+        function getData() {
+            $("#myTable").DataTable({
+                "ordering": false,
+                scrollX: true,
+                scrollCollapse: true,
+            })
+        }
+
+        $('#modal').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget) // Button that triggered the modal
+            var recipient = button.data('bs-id') // Extract info from data-* attributes
+
+            document.getElementById("form").reset();
+            document.getElementById('id').value = ''
+            $('.error').empty();
+
+            if (recipient) {
+                var modal = $(this)
+                modal.find('#id').val(button.data('bs-id'))
+            }
+        })
+
+        form.onsubmit = (e) => {
+
+            let formData = new FormData(form);
+
+            e.preventDefault();
+
+            document.getElementById("tombol_kirim").disabled = true;
+
+            axios({
+                    method: 'post',
+                    url: '/update-verifikasi-berkas',
+                    data: formData,
+                })
+                .then(function(res) {
+                    //handle success         
+                    if (res.data.responCode == 1) {
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Sukses',
+                            text: res.data.respon,
+                            timer: 3000,
+                            showConfirmButton: false
+                        })
+
+                        location.replace("/verifikasi-berkas");
+
+                    } else {
+
+                    }
+
+                    document.getElementById("tombol_kirim").disabled = false;
+                })
+                .catch(function(res) {
+                    document.getElementById("tombol_kirim").disabled = false;
+                    //handle error
+                    console.log(res);
+                });
+        }
+    </script>
+@endpush

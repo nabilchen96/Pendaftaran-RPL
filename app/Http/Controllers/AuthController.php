@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use DB;
 
 class AuthController extends Controller
 {
@@ -59,36 +60,121 @@ class AuthController extends Controller
         return view('frontend.auth.register');
     }
 
+    public function generateNomor()
+    {
+        $no_terakhir = DB::table('catars as a')
+                    ->join('tahun_akademiks as b', 'a.tahun_akademik_id', 'b.id')
+                    ->select(DB::raw('MAX(a.no_pendaftaran) as nomor'))
+                    ->where('b.status', 'Aktif')
+                    ->first();
+
+        $nomor = (int) $no_terakhir->nomor;
+        $nomor++;
+        
+        //jadikan format 00x
+        $nomor = sprintf("%03s", $nomor);
+
+        return $nomor;
+    }
+
+    public function generateVa()
+    {
+
+        $thn = substr(date('Y'), 2, 2);
+                
+        
+        $no_va = '89684'.$thn.'9'.$this->generateNomor();
+        return $no_va;
+    }   
+
+
     public function registerProses(Request $request){
 
         $validator = Validator::make($request->all(), [
-            'password'   => 'required|min:8',
-            'email'      => 'unique:users'
+            'password'              => 'required|min:8',
+            'email'                 => 'unique:users',
+            'password_confirmation' => 'required_with:password|same:password',
         ]);
+
+        $response_data = [
+            'responCode' => 0,
+            'respon'     => ''
+        ];
 
         if($validator->fails()){
             
             $data['respon'] = 'Ada kesalahan silahkan ulangi!';
 
         }else{
-            $data = User::create([
-                'name'          => $request->name,
-                'role'          => 'Pengguna',
-                'email'         => $request->email,
-                'password'      => Hash::make($request->password)
-            ]);
 
-            $data = [
-                'responCode'    => 1,
-                'respon'        => 'Data Berhasil Didaftarkan!'
-            ];
+            DB::beginTransaction();
 
-            Auth::attempt([
-                'email'     => $request->email, 
-                'password'  => $request->password,
-            ]);
+            try{
+
+                //INSERT INTO USER TABLE
+                $user = DB::table('users')->insertGetId([
+                    'name'          => $request->name,
+                    'role'          => 'Pendaftar',
+                    'email'         => $request->email,
+                    'password'      => Hash::make($request->password),
+                    'created_at'    => date('Y-m-d h:i:s')
+                ]);
+
+                //GET TAHAPAN
+                $tahapan = DB::table('jadwals as a')
+                            ->join('tahun_akademiks as ta', 'ta.id', '=', 'a.tahun_akademik_id')
+                            ->select(
+                                'a.id',
+                                'a.tahun_akademik_id'
+                            )
+                            ->first();
+
+                //INSERT CATAR
+                $catar = DB::table('catars')->insertGetId([
+                    'user_id'           => $user,
+                    'nik'               => $request->nik,
+                    'tahun_akademik_id' => $tahapan->tahun_akademik_id,
+                    'tanggal_lahir'     => $request->tanggal_lahir,
+                    'no_pendaftaran'    => $this->generateNomor(),
+                    'no_va'             => $this->generateVa(),
+                    'tahapan_id'        => $tahapan->id,
+                    'prodi_id'          => $request->prodi_id,
+                    'status_berkas'     => 'Belum Dicek'
+                ]);
+
+                //CREATE VA
+                DB::table('virtual_accounts')->insert([
+                    'catar_id'      => $catar,
+                    'tahapan_id'    => $tahapan->id,
+                    'created_at'    => date('Y-m-d h:i:s')
+                ]);
+
+
+                //SIMPAN SEMUANYA
+                DB::commit();
+
+                $response_data = [
+                    'responCode'    => 1,
+                    'respon'        => 'Terimakasih, anda telah terdaftar pada Sipencatar Mandiri Poltekbang Palembang!'
+                ];
+    
+                Auth::attempt([
+                    'email'     => $request->email, 
+                    'password'  => $request->password,
+                ]);
+
+            }catch(\Exception $e){
+
+                DB::rollback();
+
+                $response_data = [
+                    'responCode' => 0,
+                    'respon'     => 'Gagal Daftar! '.$e
+                ];
+            }
+
         }
 
-        return response()->json($data);
+        return response()->json($response_data);
     }
 }

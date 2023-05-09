@@ -41,12 +41,13 @@
                         <table id="myTable" class="table table-striped" style="width: 100%;">
                             <thead>
                                 <tr>
-                                    <th width="5%">No</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Role</th>
-                                    <th width="5%"></th>
-                                    <th width="5%"></th>
+                                    <th class="bg-dark text-white" width="5%">No</th>
+                                    <th class="bg-dark text-white">Foto</th>
+                                    <th class="bg-dark text-white">Name</th>
+                                    <th class="bg-dark text-white">Email</th>
+                                    <th class="bg-dark text-white">Role</th>
+                                    <th class="bg-dark text-white" width="5%"></th>
+                                    <th class="bg-dark text-white" width="5%"></th>
                                 </tr>
                             </thead>
                         </table>
@@ -87,8 +88,9 @@
                             <label for="exampleInputPassword1">Role</label>
                             <select name="role" class="form-control" id="role" required>
                                 <option value="Admin">Admin</option>
-                                <option value="Verifikator">Verifikator</option>
-                                <option value="Pengguna">Pengguna</option>
+                                <option value="Panitia">Panitia</option>
+                                <option value="Keuangan">Keuangan</option>
+                                <option value="Pendaftar">Pendaftar</option>
                             </select>
                         </div>
                         
@@ -123,6 +125,17 @@
                         }
                     },
                     {
+                        render: function(data, type, row, meta){
+                            if (row.foto != null) {
+                                
+                                return `<img src="/foto/${row.foto}">`
+                            }else{
+                                return `<img src="/foto/noimage.png">`
+
+                            }
+                        }
+                    },
+                    {
                         data: "name"
                     },
                     {
@@ -130,13 +143,7 @@
                     },
                     {
                         render: function(data, type, row, meta) {
-                            if (row.role == "Admin") {
-                                return `<span class="badge badge-success">${row.role}</span>`
-                            } else if (row.role == "Pengguna") {
-                                return `<span class="badge badge-danger">${row.role}</span>`
-                            } else if (row.role == "Verifikator") {
-                                return `<span class="badge badge-primary">${row.role}</span>`
-                            } 
+                            return `${row.role}`
                         }
                     },
                     
