@@ -29,7 +29,7 @@
         <div class="col-md-12">
             <div class="row">
                 <div class="col-12 col-xl-8 mb-xl-0">
-                    <h3 class="font-weight-bold text-white">Data User</h3>
+                    <h3 class="font-weight-bold text-white">Data Pembayaran</h3>
                 </div>
             </div>
         </div>
@@ -50,7 +50,10 @@
                                     <th class="bg-dark text-white">Tahapan</th>
                                     <th class="bg-dark text-white">Status</th>
                                     <th class="bg-dark text-white">Biaya</th>
-                                    <th class="bg-dark text-white" width="5%"></th>
+                                    <th class="bg-dark text-white">Bukti Bayar</th>
+                                    @if (Auth::user()->role != 'Pendaftar')    
+                                        <th class="bg-dark text-white">Konfirmasi</th>
+                                    @endif
                                 </tr>
                             </thead>
                             <tbody>
@@ -68,17 +71,30 @@
                                             @elseif($item->status == '1')
                                                 Sudah Upload Bukti Bayar
                                             @elseif($item->status == '2')
-                                                Sudah Dikonfirmasi
+                                                <span class="text-success">Sudah Dikonfirmasi</span>
                                             @endif
                                         </td>
-                                        <td style="white-space: nowrap;">Rp {{ number_format($item->biaya, 2, ',', '.') }}</td>
-                                        <th width="5%">
+                                        <td style="white-space: nowrap;">Rp {{ number_format($item->biaya, 2, ',', '.') }}
+                                        </td>
+                                        <td class="text-center">
                                             @if ($item->bukti_bayar != null)
                                                 <a href="{{ asset('bukti_bayar') }}/{{ $item->bukti_bayar }}">
-                                                    <i style="font-size: 1.5rem;" class="text-info bi bi-file-earmark-text"></i>
+                                                    <i style="font-size: 1.5rem;"
+                                                        class="text-info bi bi-file-earmark-text"></i>
                                                 </a>
                                             @endif
-                                        </th>
+                                        </td>
+                                        @if (Auth::user()->role != 'Pendaftar')
+                                            <td class="text-center">
+                                                @if ($item->status == '2')
+                                                    <i style="font-size: 1.5rem; color: grey;" class="bi bi-check-circle-fill"></i>
+                                                @else
+                                                    <a href="#" onclick="konfirmasiData({{ $item->va_id }})">
+                                                        <i style="font-size: 1.5rem;" class="text-success bi bi-check-circle-fill"></i>
+                                                    </a>
+                                                @endif
+                                            </td>
+                                        @endif
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -88,6 +104,7 @@
             </div>
         </div>
     </div>
+    <!-- Modal -->
 @endsection
 @push('script')
     <script src="https://cdn.datatables.net/fixedcolumns/4.2.2/js/dataTables.fixedColumns.min.js"></script>
@@ -97,5 +114,47 @@
             scrollX: true,
             scrollCollapse: true,
         })
+
+        konfirmasiData = (id) => {
+            Swal.fire({
+                title: "Yakin Ingin Mengkonfirmasi Pembayaran?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                confirmButtonText: 'Ya',
+                cancelButtonColor: '#3085d6',
+                cancelButtonText: "Batal"
+
+            }).then((result) => {
+
+                if (result.value) {
+                    axios.post('/store-konfirmasi-pembayaran', {
+                            id
+                        })
+                        .then((response) => {
+                            if (response.data.responCode == 1) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Berhasil',
+                                    timer: 2000,
+                                    showConfirmButton: false
+                                })
+
+                                location.reload()
+
+                            } else {
+                                Swal.fire({
+                                    icon: 'warning',
+                                    title: 'Gagal...',
+                                    text: response.data.respon,
+                                })
+                            }
+                        }, (error) => {
+                            console.log(error);
+                        });
+                }
+
+            });
+        }
     </script>
 @endpush

@@ -98,6 +98,15 @@ class PenilaianController extends Controller
         }
 
         //create va jika tahapan seleksi memiliki biaya
+        if($jadwal->biaya != '0' || $jadwal->biaya != null){
+    
+            //CREATE VA
+            DB::table('virtual_accounts')->insert([
+                'catar_id'      => $request->id,
+                'tahapan_id'    => @$jadwal->id,
+                'created_at'    => date('Y-m-d h:i:s')
+            ]);
+        }
 
 
         $data = [

@@ -189,7 +189,7 @@
 
             axios({
                     method: 'post',
-                    url: '/store-konfirmasi-pembayaran',
+                    url: '/store-bukti-bayar',
                     data: formData,
                 })
                 .then(function(res) {

@@ -15,7 +15,10 @@ use Illuminate\Support\Facades\Route;
 
 //LOGIN
 Route::get('/login', 'App\Http\Controllers\AuthController@login')->name('login');
-Route::get('/', 'App\Http\Controllers\AuthController@login')->name('login');
+Route::get('/', function(){
+
+    return view('frontend.landing');
+});
 Route::post('/loginProses', 'App\Http\Controllers\AuthController@loginProses');
 
 //REGISTER
@@ -88,6 +91,9 @@ Route::group(['middleware' => 'auth'], function () {
 
     //PEMBAYRAN
     Route::get('/pembayaran', 'App\Http\Controllers\PembayaranController@index');
+
+    //STORE BUKTI BAYAR
+    Route::post('/store-bukti-bayar', 'App\Http\Controllers\PembayaranController@storeBuktiBayar');
 
     //KONFIRMASI PEMBAYARAN
     Route::post('/store-konfirmasi-pembayaran', 'App\Http\Controllers\PembayaranController@storeKonfirmasiPembayaran');

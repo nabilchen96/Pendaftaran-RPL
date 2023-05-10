@@ -47,14 +47,12 @@ class PembayaranController extends Controller
         ]);
     }
 
-    public function storeKonfirmasiPembayaran(Request $request){
+    public function storeBuktiBayar(Request $request){
 
         $validator = Validator::make($request->all(), [
             'jumlah_pembayaran' => 'required',
             // 'bukti_bayar'       => 'file|image|max:1024',
         ]);
-
-
 
         if($request->bukti_bayar){
             $bukti_bayar = time().'.'.$request->bukti_bayar->extension();  
@@ -94,5 +92,25 @@ class PembayaranController extends Controller
         }
 
         return response()->json($data);
+    }
+
+    public function storeKonfirmasiPembayaran(Request $request){
+
+        VirtualAccount::updateOrCreate(
+            [
+                'id'        => $request->id
+            ],
+            [
+                'status'    => 2
+            ]
+        );
+
+        $data = [
+            'responCode'    => 1,
+            'respon'        => 'Data Sukses Disimpan'
+        ];
+
+        return response()->json($data);
+
     }
 }
