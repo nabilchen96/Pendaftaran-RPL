@@ -14,6 +14,16 @@ class PembayaranController extends Controller
 {
     public function index(){
 
+
+        if(Request('p') == '1'){
+
+            $status = ['2'];
+
+        }elseif(Request('p') == null || Request('p') == '0' || Request('p') == '0'){
+
+            $status = ['0', '1'];
+        }
+
         $data = DB::table('virtual_accounts as va')
                 ->leftjoin('catars as c', 'c.id', '=', 'va.catar_id')
                 ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
@@ -31,7 +41,7 @@ class PembayaranController extends Controller
                     'j.biaya',
                     'va.id as va_id',
                     'va.bukti_bayar'
-                );
+                )->whereIn('va.status', $status);
 
         if(Auth::user()->role == 'Pendaftar'){
 

@@ -50,7 +50,7 @@
                             <a href="{{ url('verifikasi-berkas') }}?p=Berkas Ditolak" class="nav-link <?php echo $p == 'Berkas Ditolak' ? 'active' : ''; ?>">Berkas Ditolak</a>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <a href="{{ url('verifikasi-berkas') }}?p=Minta Peninjauan Ulang" class="nav-link <?php echo $p == 'Minta Tinjau Ulang' ? 'active' : ''; ?>">Minta Tinjau Ulang</a>
+                            <a href="{{ url('verifikasi-berkas') }}?p=Minta Tinjau Ulang" class="nav-link <?php echo $p == 'Minta Tinjau Ulang' ? 'active' : ''; ?>">Minta Tinjau Ulang</a>
                         </li>
                     </ul>
                     <div class="table-responsive mt-4">
@@ -97,11 +97,16 @@
                                             </a>
                                         </td>
                                         <td>
-                                            <a data-toggle="modal" data-target="#modal" data-bs-id='{{ $item->id }}'
-                                                href="javascript:void(0)">
-                                                <i style="font-size: 1.5rem;"
-                                                    class="text-info bi bi-file-earmark-check-fill"></i>
-                                            </a>
+                                            @if ($item->status_berkas == 'Lolos Berkas')
+                                            <i style="font-size: 1.5rem; color: grey;"
+                                                class="bi bi-file-earmark-check-fill"></i>
+                                            @else
+                                                <a data-toggle="modal" data-target="#modal" data-bs-id='{{ $item->id }}'
+                                                    href="javascript:void(0)">
+                                                    <i style="font-size: 1.5rem;"
+                                                        class="text-info bi bi-file-earmark-check-fill"></i>
+                                                </a>
+                                            @endif
                                         </td>
 
                                     </tr>

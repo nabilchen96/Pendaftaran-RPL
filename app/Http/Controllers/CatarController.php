@@ -46,7 +46,7 @@ class CatarController extends Controller
                         ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
                         ->orderBy('va.created_at', 'desc')
                         ->where('c.user_id', Auth::id())
-                        ->where('va.status', 0)
+                        ->whereIn('va.status', [0, 1])
                         ->count();
 
                         // dd($pembayaran);

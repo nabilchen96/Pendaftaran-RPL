@@ -72,47 +72,64 @@ class PenilaianController extends Controller
                     ->where('j.Kategori', 'Seleksi')
                     ->where('j.id', '>', $catar->tahapan_id)
                     ->select(
-                        'j.id'
+                        'j.id',
+                        'j.biaya'
                     )
                     ->first();
 
         // dd(@$jadwal->id ?? $catar->tahapan_id);
+        // dd(@$jadwal->biaya != null);
 
-        Penilaian::updateOrCreate(
-            [
-                'catar_id'   => $request->id_catar,
-                'tahapan_id'=> $request->tahapan_id,
-            ],
-            [
-                'nilai'     => $request->nilai, 
-                'is_passed' => $request->is_passed, 
-                'tahapan_id'=> $request->tahapan_id,
-            ]
-        );
+        DB::beginTransaction();
 
-        //update tahapan catar
-        if($request->is_passed == 'Lulus'){
-            $catar->update([
-                'tahapan_id'     => @$jadwal->id ?? $catar->tahapan_id
-            ]);
+        try{
+
+            Penilaian::updateOrCreate(
+                [
+                    'catar_id'   => $request->id_catar,
+                    'tahapan_id' => $request->tahapan_id,
+                ],
+                [
+                    'nilai'     => $request->nilai, 
+                    'is_passed' => $request->is_passed, 
+                    'tahapan_id'=> $request->tahapan_id,
+                ]
+            );
+
+            //update tahapan catar
+            if($request->is_passed == 'Lulus'){
+                $catar->update([
+                    'tahapan_id'     => @$jadwal->id ?? $catar->tahapan_id
+                ]);
+            }
+
+            //create va jika tahapan seleksi memiliki biaya
+            if(@$jadwal->biaya != null && @$jadwal->biaya != '0'){
+        
+                //CREATE VA
+                DB::table('virtual_accounts')->insert([
+                    'catar_id'      => $request->id_catar,
+                    'tahapan_id'    => @$jadwal->id,
+                    'created_at'    => date('Y-m-d h:i:s')
+                ]);
+            }
+
+            $data = [
+                'responCode'    => 1,
+                'respon'        => 'Data Sukses Disimpan'
+            ];
+
+            DB::commit();
+
+        }catch(\Exception $e){
+
+            DB::rollback();
+
+            $data = [
+                'responCode' => 0,
+                'respon'     => 'Gagal Daftar! '.$e
+            ];
         }
-
-        //create va jika tahapan seleksi memiliki biaya
-        if($jadwal->biaya != '0' || $jadwal->biaya != null){
-    
-            //CREATE VA
-            DB::table('virtual_accounts')->insert([
-                'catar_id'      => $request->id,
-                'tahapan_id'    => @$jadwal->id,
-                'created_at'    => date('Y-m-d h:i:s')
-            ]);
-        }
-
-
-        $data = [
-            'responCode'    => 1,
-            'respon'        => 'Data Sukses Disimpan'
-        ];
 
         return response()->json($data);
     }

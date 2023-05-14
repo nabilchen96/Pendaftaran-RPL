@@ -38,7 +38,18 @@
         <div class="col-12 mt-4">
             <div class="card w-100">
                 <div class="card-body">
-                    <div class="table-responsive">
+                    <?php $p = @$_GET['p']; ?>
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a href="{{ url('pembayaran') }}?p=0"
+                                class="nav-link <?php echo $p == '' || $p == '0' ? 'active' : ''; ?>">Belum Dikonfirmasi</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a href="{{ url('pembayaran') }}?p=1"
+                                class="nav-link <?php echo $p == '1' ? 'active' : ''; ?>">Sudah Dikonfirmasi</a>
+                        </li>
+                    </ul>
+                    <div class="table-responsive mt-4">
                         <table id="myTable" class="table table-striped" style="width: 100%;">
                             <thead>
                                 <tr>
@@ -51,7 +62,7 @@
                                     <th class="bg-dark text-white">Status</th>
                                     <th class="bg-dark text-white">Biaya</th>
                                     <th class="bg-dark text-white">Bukti Bayar</th>
-                                    @if (Auth::user()->role != 'Pendaftar')    
+                                    @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Keuangan')
                                         <th class="bg-dark text-white">Konfirmasi</th>
                                     @endif
                                 </tr>
@@ -84,13 +95,15 @@
                                                 </a>
                                             @endif
                                         </td>
-                                        @if (Auth::user()->role != 'Pendaftar')
+                                        @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Keuangan')
                                             <td class="text-center">
                                                 @if ($item->status == '2')
-                                                    <i style="font-size: 1.5rem; color: grey;" class="bi bi-check-circle-fill"></i>
+                                                    <i style="font-size: 1.5rem; color: grey;"
+                                                        class="bi bi-check-circle-fill"></i>
                                                 @else
                                                     <a href="#" onclick="konfirmasiData({{ $item->va_id }})">
-                                                        <i style="font-size: 1.5rem;" class="text-success bi bi-check-circle-fill"></i>
+                                                        <i style="font-size: 1.5rem;"
+                                                            class="text-success bi bi-check-circle-fill"></i>
                                                     </a>
                                                 @endif
                                             </td>

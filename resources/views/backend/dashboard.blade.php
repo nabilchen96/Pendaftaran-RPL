@@ -53,8 +53,8 @@
                             <p class="mt-4">
                                 Terimakasih telah melakukan konfirmasi pembayaran. Kami akan segera melakukan verifikasi
                                 maksimal 1 x 24 jam setelah pembayaran.
-                                Jika Anda ingin mengupload ulang bukti bayar, silahkan klik <a data-toggle="modal" data-target="#modal"
-                                    href="#">Upload Ulang</a>
+                                Jika Anda ingin mengupload ulang bukti bayar, silahkan klik <a data-toggle="modal"
+                                    data-target="#modal" href="#">Upload Ulang</a>
                             </p>
                         @elseif($pembayaran->status == 2)
                             <p class="mt-4">
@@ -62,6 +62,21 @@
                                 Kamu dapat melanjutkan ke tahap selanjutnya.
                             </p>
                         @endif
+                    </div>
+                </div>
+            </div>
+        @else
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <div id="prodiPilihan"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <div id="statusPendaftar"></div>
                     </div>
                 </div>
             </div>
@@ -91,8 +106,8 @@
                                 @foreach ($jadwal as $item)
                                     <tr>
                                         <td>{{ $item->jadwal }}</td>
-                                        <td>{{ $item->tanggal_mulai }}</td>
-                                        <td>{{ $item->tanggal_selesai }}</td>
+                                        <td>{{ date('d-m-Y', strtotime($item->tanggal_mulai)) }}</td>
+                                        <td>{{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}</td>
                                         <td>{{ $item->keterangan }}</td>
                                     </tr>
                                 @endforeach
@@ -104,11 +119,11 @@
         </div>
     </div>
     <!-- Modal -->
-    @if (Auth::user()->role == 'Pendaftar')
-        <div class="modal fade" id="modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <form id="form" enctype="multipart/form-data">
+    <div class="modal fade" id="modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="form" enctype="multipart/form-data">
+                    @if (Auth::user()->role == 'Pendaftar')
                         <div class="modal-header p-3">
                             <h5 class="modal-title" id="exampleModalLabel">Form Konfirmasi</h5>
                         </div>
@@ -137,46 +152,159 @@
                             </div>
                             <div class="form-group">
                                 <label>Bukti Bayar <sup class="text-danger">*</sup></label>
-                                <input type="file" onchange="checkFile()" id="bukti_bayar" style="padding: 9px;" class="form-control"
-                                    name="bukti_bayar" accept="image/*" required>
+                                <input type="file" onchange="checkFile()" id="bukti_bayar" style="padding: 9px;"
+                                    class="form-control" name="bukti_bayar" accept="image/*" required>
                             </div>
                         </div>
                         <div class="modal-footer p-3">
                             <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">Close</button>
                             <button id="tombol_kirim" class="btn btn-primary btn-sm">Submit</button>
                         </div>
-                    </form>
-                </div>
+                    @endif
+                </form>
             </div>
         </div>
-    @endif
+    </div>
 @endsection
 @push('script')
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script>
+        axios.get('/pilihan-prodi').then(function(res) {
+
+            let prodi = res.data.map(function(e) {
+                return e.nama_prodi
+            })
+
+            let total = res.data.map(function(e) {
+                return e.total_catar
+            })
+
+            pilihanProdi(prodi, total)
+        })
+
+        axios.get('/status-pendaftar').then(function(res) {
+
+            let jadwal = res.data.map(function(e) {
+                return e.jadwal
+            })
+
+            let total_catar = res.data.map(function(e) {
+                return e.total_catar
+            })
+
+            statusPendaftar(jadwal, total_catar)
+        })
+
+        function pilihanProdi(prodi, total) {
+            Highcharts.chart('prodiPilihan', {
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: 'Program Studi Pilihan'
+                },
+                subtitle: {
+                    text: 'Politeknik Penerbangan Palembang'
+                },
+                xAxis: {
+                    categories: prodi,
+                    crosshair: true
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: ''
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                        '<td style="padding:0"><b>{point.y:.1f} mm</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                plotOptions: {
+                    column: {
+                        pointPadding: 0.2,
+                        borderWidth: 0
+                    }
+                },
+                series: [{
+                    name: 'Program Studi',
+                    data: total
+
+                }]
+            });
+        }
+
+        function statusPendaftar(jadwal, total_catar) {
+            Highcharts.chart('statusPendaftar', {
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: 'Status Pendaftar'
+                },
+                subtitle: {
+                    text: 'Politeknik Penerbangan Palembang'
+                },
+                xAxis: {
+                    categories: jadwal,
+                    crosshair: true
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: ''
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                        '<td style="padding:0"><b>{point.y:.1f} mm</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                plotOptions: {
+                    column: {
+                        pointPadding: 0.2,
+                        borderWidth: 0
+                    }
+                },
+                series: [{
+                    name: 'Tahapan',
+                    data: total_catar
+
+                }]
+            });
+        }
+    </script>
     <script>
         $("#myTable").DataTable({
             "ordering": false,
         })
 
         checkFile = () => {
-            let fileInput = document.getElementById("bukti_bayar");          
-              
+            let fileInput = document.getElementById("bukti_bayar");
+
             let filePath = fileInput.value;
-          
+
             // // Allowing file type
             let allowedExtensions = /(\.jpg|\.png|\.jpeg|\.JPG|\.PNG|\.JPEG)$/i;
 
-            if (fileInput.files[0].size > 512000){ // 2 MB
-                alert('Maksimal file 500kb');                
+            if (fileInput.files[0].size > 512000) { // 2 MB
+                alert('Maksimal file 500kb');
                 fileInput.value = '';
                 return false;
             } else if (!allowedExtensions.exec(filePath)) {
                 alert('Format File Harus .jpg');
                 fileInput.value = '';
                 return false;
-            } 
+            }
 
         }
-
     </script>
     <script>
         form.onsubmit = (e) => {

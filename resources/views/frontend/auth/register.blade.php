@@ -16,8 +16,9 @@
 
     <!-- Style -->
     <link rel="stylesheet" href="login-form-02/css/style.css">
-
-    <title>Smart Material Test</title>
+    <link rel="shortcut icon" href="https://poltekbangplg.ac.id/wp-content/uploads/2020/06/favicon.ico"
+    type="image/x-icon" />
+    <title>Sipencatar Mandiri Politeknik Penerbangan Palembang</title>
     <style>
       .half .container > .row {
         height: unset !important;
@@ -63,32 +64,32 @@
                                 <div class="form-group first">
                                     <label for="username">Email</label>
                                     <input type="text" class="form-control" placeholder="your-email@gmail.com"
-                                        id="email" name="email">
+                                        id="email" name="email" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="">Nama Lengkap</label>
                                     <input type="text" name="name" class="form-control" id="name"
-                                        placeholder="Name">
+                                        placeholder="Name" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="">NIK</label>
                                     <input type="number" name="nik" class="form-control" id="nik"
-                                        placeholder="NIK">
+                                        placeholder="NIK" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="">Tanggal Lahir</label>
                                     <input type="date" name="tanggal_lahir" class="form-control"
-                                        id="tanggal_lahir" placeholder="Tanggal Lahir">
+                                        id="tanggal_lahir" placeholder="Tanggal Lahir" required>
                                 </div>
                                 <div class="form-group last mb-3">
                                     <label for="password">Password (Minimal 8 Karakter)</label>
                                     <input type="password" class="form-control" name="password" placeholder="Your Password"
-                                        id="password">
+                                        id="password" required>
                                 </div>
                                 <div class="form-group last mb-3">
                                     <label for="password">Password Confirmation</label>
                                     <input type="password" class="form-control" name="password_confirmation" placeholder="Your Password"
-                                        id="password">
+                                        id="password" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="">Prodi Pilihan</label>

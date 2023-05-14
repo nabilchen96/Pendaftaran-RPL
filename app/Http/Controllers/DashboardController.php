@@ -40,4 +40,36 @@ class DashboardController extends Controller
             'pembayaran' => $pembayaran
         ]);
     }
+
+    public function pilihanProdi(){
+
+        $data = DB::table('catars as c')
+                ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'c.tahun_akademik_id')
+                ->leftjoin('prodis as p', 'p.id', '=', 'c.prodi_id')
+                ->select(
+                    'p.nama_prodi',
+                    DB::raw('count(c.id) as total_catar'),
+                )
+                ->where('ta.status', 'Aktif')
+                ->groupBy('c.prodi_id')
+                ->get();
+
+        return response()->json($data);
+    }
+
+    public function statusPendaftar(){
+
+        $data = DB::table('catars as c')
+                ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'c.tahun_akademik_id')
+                ->leftjoin('jadwals as j', 'j.id', '=', 'c.tahapan_id')
+                ->select(
+                    'j.jadwal',
+                    DB::raw('count(c.id) as total_catar'),
+                )
+                ->where('ta.status', 'Aktif')
+                ->groupBy('c.tahapan_id')
+                ->get();
+
+        return response()->json($data);
+    }
 }

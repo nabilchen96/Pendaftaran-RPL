@@ -61,9 +61,12 @@
                                 <a href="{{ url('verifikasi-berkas') }}/{{ $id }}?p=contact"
                                     class="nav-link <?php echo $p == 'contact' ? 'active' : ''; ?>">Dokumen</a>
                             </li>
-                            <li class="nav-item" role="presentation">
-                                <button data-toggle="modal" data-target="#modal" class="nav-link">Verifikasi Data</button>
-                            </li>
+                            @if (@$data->status_berkas == 'Lolos Berkas' || @$dokumen->status_berkas == 'Lolos Berkas')
+                            @else   
+                                <li class="nav-item" role="presentation">
+                                    <button data-toggle="modal" data-target="#modal" class="nav-link">Verifikasi Data</button>
+                                </li>
+                            @endif
                         </ul>
 
                         <div class="tab-content p-1" style="border: none;" id="myTabContent">
@@ -123,7 +126,7 @@
 @endsection
 @push('script')
     <script>
-        window.onload = function() {
+        $(document).ready(function() {
 
             var seleksi = document.getElementById("seleksi");
             var uiseleksi = document.getElementById("ui-seleksi");
@@ -142,7 +145,7 @@
 
             seleksi.classList.add("active");
             uiseleksi.classList.add("show");
-        }
+        })
     </script>
     <script>
         form.onsubmit = (e) => {

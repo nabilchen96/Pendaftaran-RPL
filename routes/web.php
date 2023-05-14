@@ -30,6 +30,8 @@ Route::group(['middleware' => 'auth'], function () {
 
     //DASHBOARD
     Route::get('/dashboard', 'App\Http\Controllers\DashboardController@index');
+    Route::get('/pilihan-prodi', 'App\Http\Controllers\DashboardController@pilihanProdi');
+    Route::get('/status-pendaftar', 'App\Http\Controllers\DashboardController@statusPendaftar');
 
     //USER
     Route::get('/user', 'App\Http\Controllers\UserController@index');

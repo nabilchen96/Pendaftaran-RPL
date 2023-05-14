@@ -56,7 +56,8 @@ class VerifikasiBerkasController extends Controller
                     ->leftjoin('dokumens', 'dokumens.catar_id', '=', 'catars.id')
                     ->select(
                         'dokumens.*',
-                        'users.foto'
+                        'users.foto',
+                        'catars.status_berkas'
                     )
                     ->where('catars.id', $id)->first();
 
@@ -130,6 +131,13 @@ class VerifikasiBerkasController extends Controller
                         'created_at'    => date('Y-m-d h:i:s')
                     ]);
                 }
+            }else{
+
+                //update tahapan catar jika tidak lolos berkas
+                $data = $catar->update([
+                    'status_berkas'  => $request->status_berkas, 
+                    'alasan_ditolak' => $request->alasan_ditolak,
+                 ]);
             }
 
             $data = [

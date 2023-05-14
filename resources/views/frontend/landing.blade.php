@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>Sistem Informasi Ketarunaan dan Alumni</title>
+    <title>Sipencatar Mandiri Politeknik Penerbangan Palembang</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -181,7 +181,7 @@
             <br><br>
         </div>
     </div>
-
+    <div id="jadwal"></div>
     <div class="content-wrapper">
         <div class="container">
             <section class="features-overview" id="features-section">
@@ -226,7 +226,7 @@
             </section>
         </div>
     </div>
-
+    <div id="berita"></div>
     <div class="content-wrapper">
         <div class="container">
             <section class="features-overview" id="features-section">
@@ -352,31 +352,36 @@
             console.log(res.data);
 
             let postData = ''
+            let stop = false
+           
+            res.data.forEach((e, i) => {
 
-            res.data.forEach(e => {
-
-                if (e.categories[0] != 216) {
-
-                    postData +=
-
-                        `
-                              <div class="col-lg-4">
-                                <a href="${e.link}" target="_blank">
-                                <div>
-                                    <div class="card">
-                                        <div class="card-body">
-                                            <img src="${e.jetpack_featured_media_url}" width="100%"
-                                                alt="" class="img-fluid mb-3 img-proporsional"
-                                                style="border-radius: 15px;">
-                                            <h5 class="card-title">${e.title.rendered}</h5>
-                                            
-                                        </div>
-                                    </div>
-                                </div>
-                              </a>
-                            </div>
-                            `
+                if (i === 6) {
+                    stop = true;
                 }
+                if (stop || e.categories[0] === 216) {
+                    return;
+                }
+
+                postData +=
+
+                    `
+                    <div class="col-lg-4">
+                        <a href="${e.link}" target="_blank">
+                        <div>
+                            <div class="card">
+                                <div class="card-body">
+                                    <img src="${e.jetpack_featured_media_url}" width="100%"
+                                        alt="" class="img-fluid mb-3 img-proporsional"
+                                        style="border-radius: 15px;">
+                                    <h5 class="card-title">${e.title.rendered}</h5>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    `
             });
 
 
