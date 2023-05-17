@@ -40,6 +40,8 @@ class CatarController extends Controller
 
         }
 
+        // dd($dokumen);
+
         //info pembayaran
         $pembayaran = DB::table('virtual_accounts as va')
                         ->leftjoin('catars as c', 'c.id', '=', 'va.catar_id')
@@ -203,6 +205,18 @@ class CatarController extends Controller
                 $request->sp_taruna->move(public_path('sp_taruna'), $sp_taruna);
             }
 
+            //SP MENYETUJUI HASIL SIPENCATAR
+            if($request->sp_menyetujui_hasil_sipencatar){
+                $sp_menyetujui_hasil_sipencatar = time().'.'.$request->sp_menyetujui_hasil_sipencatar->extension();  
+                $request->sp_menyetujui_hasil_sipencatar->move(public_path('sp_menyetujui_hasil_sipencatar'), $sp_menyetujui_hasil_sipencatar);
+            }
+
+            //SPTJM TIDAK BUTA WARNA
+            if($request->sptjm_tidak_buta_warna){
+                $sptjm_tidak_buta_warna = time().'.'.$request->sptjm_tidak_buta_warna->extension();  
+                $request->sptjm_tidak_buta_warna->move(public_path('sptjm_tidak_buta_warna'), $sptjm_tidak_buta_warna);
+            }
+
             //FOTO
             if($request->foto){
                 $foto = time().'.'.$request->foto->extension();  
@@ -233,7 +247,9 @@ class CatarController extends Controller
                     'kartu_keluarga'    => $kartu_keluarga ?? $dokumen->kartu_keluarga, 
                     'transkrip_nilai'   => $transkrip_nilai ?? $dokumen->transkrip_nilai,
                     'sk_belum_menikah'  => $sk_belum_menikah ?? $dokumen->sk_belum_menikah,
-                    'sp_taruna'         => $sp_taruna ?? $dokumen->sp_taruna
+                    'sp_taruna'         => $sp_taruna ?? $dokumen->sp_taruna,
+                    'sptjm_tidak_buta_warna'    => $sptjm_tidak_buta_warna ?? $dokumen->sptjm_tidak_buta_warna,
+                    'sp_menyetujui_hasil_sipencatar'    => $sp_menyetujui_hasil_sipencatar ?? $dokumen->sp_menyetujui_hasil_sipencatar
                 ]
             );
 

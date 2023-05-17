@@ -3,9 +3,11 @@
     <div class="row mt-4">
         <div class="col-lg-12">
             <div class="alert alert-info alert-has-icon">
-                Upload berkas dengan format jpg, jpeg, png atau pdf. Ukuran dokumen tidak lebih dari 1024kb. Download template SK belum menikah 
-                <a class="text-danger" href="">link</a> dan 
-                SP taruna <a class="text-danger" href="">Link</a>
+                Upload berkas dengan format jpg, jpeg, png atau pdf. Ukuran dokumen tidak lebih dari 1024kb. Download template Surat Pernyataan Mutlak menyetujui hasil SIPENCATAR
+                <a class="text-danger" href="{{ asset('SURAT_PERNYATAAN_MUTLAK.pdf') }}">link</a>, 
+                SP taruna <a class="text-danger" href="{{ asset('FORMULIR_PERNYATAAN_CALON_TARUNA_TARUNI.pdf') }}">Link</a> 
+                dan Surat Pernyataan Tanggung Jawab Mutlak (SPTJM) Tidak Buta Warna 
+                <a class="text-danger" href="{{ asset('SURAT_PERNYATAAN_TANGGUNG_JAWAB_MUTLAK(SPTJM).pdf') }}">Link</a>
             </div>
         </div>
         <div class="col-lg-6">
@@ -59,10 +61,10 @@
         </div>
         <div class="col-lg-6">
             <div class="form-group">
-                <label for="exampleInputEmail1">SK Belum Menikah<sup class="text-danger">*</sup></label>
-                <input type="file" id="sk_belum_menikah" style="padding: 9px;" class="form-control" name="sk_belum_menikah" >
-                @if ($dokumen->sk_belum_menikah)
-                    <a href="{{ asset('sk_belum_menikah') }}/{{ $dokumen->sk_belum_menikah }}">Lihat SK Belum Menikah</a>
+                <label for="exampleInputEmail1">Surat Pernyataan Mutlak menyetujui hasil SIPENCATAR<sup class="text-danger">*</sup></label>
+                <input type="file" id="sp_menyetujui_hasil_sipencatar" style="padding: 9px;" class="form-control" name="sp_menyetujui_hasil_sipencatar" >
+                @if ($dokumen->sp_menyetujui_hasil_sipencatar)
+                    <a href="{{ asset('sp_menyetujui_hasil_sipencatar') }}/{{ $dokumen->sp_menyetujui_hasil_sipencatar }}">Lihat Surat Pernyataan Mutlak menyetujui hasil SIPENCATAR</a>
                 @endif
             </div>
         </div>
@@ -83,6 +85,17 @@
                 <input type="file" id="foto" style="padding: 9px;" class="form-control" name="foto" >
                 @if ($dokumen->foto)
                     <a href="{{ asset('foto') }}/{{ $dokumen->foto }}">Lihat Foto</a>
+                @endif
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label for="exampleInputEmail1">Surat Pernyataan Mutlak menyetujui hasil SIPENCATAR <sup class="text-danger">*</sup></label>
+                <input type="file" id="sptjm_tidak_buta_warna" style="padding: 9px;" class="form-control" name="sptjm_tidak_buta_warna" >
+                @if ($dokumen->sptjm_tidak_buta_warna)
+                    <a href="{{ asset('sp_taruna') }}/{{ $dokumen->sptjm_tidak_buta_warna }}">Lihat Surat Pernyataan Mutlak menyetujui hasil SIPENCATAR</a>
                 @endif
             </div>
         </div>
