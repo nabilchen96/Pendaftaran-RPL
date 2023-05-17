@@ -132,9 +132,9 @@
                                 placeholder="keterangan: persyaratan, biaya, dan keterangan lainnya" class="form-control"></textarea>
                         </div>
                         <div class="form-group">
-                            <label for="exampleInputEmail1">Biaya</label>
+                            <label for="exampleInputEmail1">Biaya (*Isi 0 jika tidak ada biaya)</label>
                             <input name="biaya" id="biaya" type="number" placeholder="Biaya"
-                                class="form-control form-control-sm">
+                                class="form-control form-control-sm" required>
                         </div>
                     </div>
                     <div class="modal-footer p-3">

@@ -43,9 +43,11 @@
                             <p class="mt-4">
                                 Silahkan melakukan pembayaran <b>biaya {{ $pembayaran->jadwal }}</b> sebesar
                                 <b>{{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> melalui Mandiri Virtual Account.
-                                Nomor Virtual Account anda adalah: <b>{{ $pembayaran->no_va }}</b>. Pembayaran dapat
+                                Nomor Virtual Account anda adalah: <b>{{ $pembayaran->no_va }}</b>. 
+                                {{-- Pembayaran dapat
                                 dilaksanakan mulai tanggal <b>{{ @$pembayaran->tanggal_mulai }} pukul 12:01 s/d
-                                    {{ @$pembayaran->tanggal_selesai }} pukul 14:00</b>.
+                                    {{ @$pembayaran->tanggal_selesai }} pukul 14:00</b>. --}}
+                                Batas pembayaran maksimal 7 hari dari VA ini aktif.
                                 Jika anda telah melakukan pembayaran, silahkan konfirmasi pada link berikut <a
                                     href="#" data-toggle="modal" data-target="#modal">Konfirmasi Pembayaran</a>
                             </p>

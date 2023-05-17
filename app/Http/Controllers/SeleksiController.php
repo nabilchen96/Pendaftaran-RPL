@@ -19,7 +19,11 @@ class SeleksiController extends Controller
                     ->where('ta.status', 'Aktif')
                     ->get();
 
-        $tahapan_id = Request('p') ?? $data[0]->jadwal_id;            
+        // dd($data);
+
+        $tahapan_id = Request('p') ?? $data[0]->jadwal_id ?? '';   
+        
+        // dd($tahapan_id);
 
         $catar = DB::table('catars as c')
                     ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'c.tahun_akademik_id')
@@ -41,7 +45,7 @@ class SeleksiController extends Controller
                     // ->groupBy('c.user_id')
                     ->get();
 
-                    // dd($catar);
+        // dd($catar);
 
         return view('backend.seleksi.index', [
             'data'  => $data,

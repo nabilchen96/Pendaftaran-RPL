@@ -32,7 +32,7 @@ class PenilaianController extends Controller
 
                 // dd($data);
 
-        $tahapan_id = Request('p') ?? $data[0]->jadwal_id;            
+        $tahapan_id = Request('p') ?? @$data[0]->jadwal_id;            
 
         $catar = DB::table('catars as c')
                 ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'c.tahun_akademik_id')

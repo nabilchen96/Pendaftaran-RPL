@@ -20,6 +20,7 @@ class CreateJadwalsTable extends Migration
             $table->string('kategori');
             $table->date('tanggal_mulai');
             $table->date('tanggal_selesai');
+            $table->integer('biaya')->default(0)->nullable();
             $table->text('keterangan');
             $table->timestamps();
         });
