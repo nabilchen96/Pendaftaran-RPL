@@ -47,21 +47,26 @@
                                 {{-- Pembayaran dapat
                                 dilaksanakan mulai tanggal <b>{{ @$pembayaran->tanggal_mulai }} pukul 12:01 s/d
                                     {{ @$pembayaran->tanggal_selesai }} pukul 14:00</b>. --}}
-                                Batas pembayaran maksimal 7 hari dari VA ini aktif.
-                                Jika anda telah melakukan pembayaran, silahkan konfirmasi pada link berikut <a
+                                VA otomatis aktif paling cepat 5 menit. Batas pembayaran di tanggal {{ @$pembayaran->tanggal_selesai }}.
+                                Pembayaran otomatis dikonfirmasi 1x24 jam. Atau bisa konfirmasi pembayaran pada link berikut <a
                                     href="#" data-toggle="modal" data-target="#modal">Konfirmasi Pembayaran</a>
                             </p>
                         @elseif($pembayaran->status == 1)
                             <p class="mt-4">
-                                Terimakasih telah melakukan konfirmasi pembayaran. Kami akan segera melakukan verifikasi
-                                maksimal 1 x 24 jam setelah pembayaran.
+                                Terimakasih telah melakukan konfirmasi pembayaran. Pembayaran otomatis dikonfirmasi 1x24 jam
                                 Jika Anda ingin mengupload ulang bukti bayar, silahkan klik <a data-toggle="modal"
                                     data-target="#modal" href="#">Upload Ulang</a>
                             </p>
                         @elseif($pembayaran->status == 2)
                             <p class="mt-4">
                                 Terimakasih, status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> telah dikonfirmasi.
-                                Kamu dapat melanjutkan ke tahap selanjutnya.
+                                Anda dapat melanjutkan ke tahap selanjutnya.
+                            </p>
+                        @elseif($pembayaran->status == 3)
+                            <p class="mt-4">
+                                Status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> belum dikonfirmasi. Anda perlu membayar
+                                sisanya untuk masuk ke tahap selanjutnya. Jika Anda ingin mengupload ulang bukti bayar, silahkan klik <a data-toggle="modal"
+                                data-target="#modal" href="#">Upload Bukti Bayar</a>
                             </p>
                         @endif
                     </div>
@@ -91,8 +96,8 @@
                             <thead>
                                 <tr>
                                     <th class="bg-dark text-white">Jadwal</th>
-                                    <th class="bg-dark text-white">Mulai</th>
-                                    <th class="bg-dark text-white">Selesai</th>
+                                    <th width="15%" class="bg-dark text-white">Mulai</th>
+                                    <th width="15%" class="bg-dark text-white">Selesai</th>
                                     <th class="bg-dark text-white">Keterangan</th>
                                 </tr>
                             </thead>

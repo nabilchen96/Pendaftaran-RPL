@@ -2,11 +2,11 @@
     
     <div class="row mt-4">
         <div class="col-lg-12">
-            <div class="alert alert-info alert-has-icon">
+            {{-- <div class="alert alert-info alert-has-icon">
                 Upload berkas dengan format jpg, jpeg, png atau pdf. Ukuran dokumen tidak lebih dari 1024kb. Download template SK belum menikah 
                 <a class="text-danger" href="">link</a> dan 
                 SP taruna <a class="text-danger" href="">Link</a>
-            </div>
+            </div> --}}
         </div>
         <div class="col-lg-6">
             <div class="form-group">

@@ -21,7 +21,7 @@ class PembayaranController extends Controller
 
         }elseif(Request('p') == null || Request('p') == '0' || Request('p') == '0'){
 
-            $status = ['0', '1'];
+            $status = ['0', '1', '3'];
         }
 
         $data = DB::table('virtual_accounts as va')
@@ -40,7 +40,8 @@ class PembayaranController extends Controller
                     'j.jadwal',
                     'j.biaya',
                     'va.id as va_id',
-                    'va.bukti_bayar'
+                    'va.bukti_bayar',
+                    'va.kurang_bayar'
                 )->whereIn('va.status', $status);
 
         if(Auth::user()->role == 'Pendaftar'){

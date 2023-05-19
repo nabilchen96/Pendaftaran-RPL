@@ -25,6 +25,10 @@ Route::post('/loginProses', 'App\Http\Controllers\AuthController@loginProses');
 Route::get('/register', 'App\Http\Controllers\AuthController@register');
 Route::post('/registerProses', 'App\Http\Controllers\AuthController@registerProses');
 
+Route::get('/upload', 'App\Http\Controllers\UploadTXTController@uploadVA');
+Route::get('/get-notif', 'App\Http\Controllers\UploadTXTController@getNotif');
+Route::get('/baca-file', 'App\Http\Controllers\UploadTXTController@bacaFile');
+
 //BACKEND
 Route::group(['middleware' => 'auth'], function () {
 

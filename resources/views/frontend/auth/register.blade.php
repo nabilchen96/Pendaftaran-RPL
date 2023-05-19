@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="login-form-02/css/style.css">
     <link rel="shortcut icon" href="https://poltekbangplg.ac.id/wp-content/uploads/2020/06/favicon.ico"
     type="image/x-icon" />
-    <title>Sipencatar Mandiri Politeknik Penerbangan Palembang</title>
+    <title>Sipencatar Mandiri Poltekbang Palembang</title>
     <style>
       .half .container > .row {
         height: unset !important;
@@ -31,7 +31,6 @@
 </head>
 
 <body>
-
 
     <div class="d-lg-flex half">
         <div class="bg order-1 order-md-2" style="background-image: url('natural.png');"></div>
@@ -118,7 +117,7 @@
                                         class="btn btn-info btn-moodle text-white btn-lg btn-block" type="button" disabled>
                                         <span class="spinner-border spinner-border-sm" role="status"
                                             aria-hidden="true"></span>
-
+                                        Tunggu Sebentar ....
                                     </button>
                                 </div>
                                 <br>
@@ -143,6 +142,16 @@
             e.preventDefault();
 
             const formData = new FormData(formLogin);
+            document.getElementById(`btnLogin`).style.display = "none";
+            document.getElementById(`btnLoginLoading`).style.display = "block";
+
+            Swal.fire({
+                icon: 'info',
+                title: 'Tunggu Sebentar, pendaftaran anda sedang disiapkan ...',
+                showConfirmButton: false,
+                allowOutsideClick: false,
+                // text: res.data.respon
+            })
 
             axios({
                     method: 'post',

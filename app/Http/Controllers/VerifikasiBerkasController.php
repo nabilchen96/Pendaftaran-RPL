@@ -7,6 +7,7 @@ use DB;
 use Auth;
 use App\Models\Catar;
 use Illuminate\Support\Facades\Validator;
+use App\Http\Controllers\UploadTXTController;
 
 class VerifikasiBerkasController extends Controller
 {
@@ -93,9 +94,23 @@ class VerifikasiBerkasController extends Controller
                 'respon'        => $validator->errors()
             ];
         }else{
+
+            // dd('tes');
             
             //update berkas pendaftar
-            $catar = Catar::find($request->id);
+            // $catar = Catar::find($request->id);
+            $catar = DB::table('catars as c')
+                        ->leftjoin('prodis as p', 'p.id', '=', 'c.prodi_id')
+                        ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
+                        ->select(
+                            'c.*',
+                            'p.nama_prodi',
+                            'u.name'
+                        )
+                        ->where('c.id', $request->id)
+                        ->first();
+
+                        // dd($catar);
 
             //get data jadwal
             $jadwal = DB::table('jadwals as j')
@@ -112,38 +127,91 @@ class VerifikasiBerkasController extends Controller
                         // dd($jadwal);
 
             if($request->status_berkas == 'Lolos Berkas'){
-                $tahapan_id = @$jadwal->id;
-                
-                //update tahapan catar
-                $data = $catar->update([
-                   'status_berkas'  => $request->status_berkas, 
-                   'alasan_ditolak' => $request->alasan_ditolak,
-                   'tahapan_id'     => $tahapan_id ?? $catar->tahapan_id
-                ]);
-    
-                //create va jika tahapan seleksi memiliki biaya
-                if($jadwal->biaya != '0' || $jadwal->biaya != null){
-    
-                    //CREATE VA
-                    DB::table('virtual_accounts')->insert([
-                        'catar_id'      => $request->id,
-                        'tahapan_id'    => $tahapan_id,
-                        'created_at'    => date('Y-m-d h:i:s')
+
+                DB::beginTransaction();
+
+                try{
+
+                    $tahapan_id = @$jadwal->id;
+                    
+                    //update tahapan catar
+                    $data = DB::table('catars')
+                    ->where('id', $catar->id)
+                    ->update([
+                        'status_berkas'  => $request->status_berkas, 
+                        'alasan_ditolak' => $request->alasan_ditolak,
+                        'tahapan_id'     => $tahapan_id ?? $catar->tahapan_id
                     ]);
+
+                    // die;
+        
+                    //create va jika tahapan seleksi memiliki biaya
+                    if(@$jadwal->biaya != '0' || @$jadwal->biaya != null){
+
+                        // //CREATE VA TXT
+                        // $nama_file = "89684".time().$catar->no_pendaftaran.".txt";
+                        // $isi_file = "".$catar->no_va."|||IDR|".$catar->name."|-|".$catar->nama_prodi."|".@$jadwal->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
+
+
+                        // // Mendapatkan path ke direktori "asset"
+                        // $directory = public_path('va_txt');
+
+                        // // Membuat direktori jika belum ada
+                        // if (!file_exists($directory)) {
+                        //     mkdir($directory, 0777, true);
+                        // }
+
+                        // // Mendapatkan path lengkap ke file yang akan dibuat
+                        // $path = $directory . '/' . $nama_file;
+
+                        // // Menulis isi ke dalam file
+                        // file_put_contents($path, $isi_file);
+
+
+                        // $otherController = new UploadTXTController();
+                        // $otherController->uploadVA($nama_file);
+
+        
+                        //CREATE VA
+                        DB::table('virtual_accounts')->insert([
+                            'catar_id'      => $request->id,
+                            'tahapan_id'    => $tahapan_id ?? $catar->tahapan_id,
+                            'created_at'    => date('Y-m-d h:i:s')
+                        ]);
+                    }
+
+                    DB::commit();
+
+                    $data = [
+                        'responCode'    => 1,
+                        'respon'        => 'Data Sukses Disimpan'
+                    ];
+
+                }catch(\Exception $e){
+
+                    DB::rollback();
+    
+                    $response_data = [
+                        'responCode' => 0,
+                        'respon'     => 'Gagal Daftar! '.$e
+                    ];
                 }
+
             }else{
 
                 //update tahapan catar jika tidak lolos berkas
-                $data = $catar->update([
+                $data = DB::table('catars')
+                ->where('id', $catar->id)
+                ->update([
                     'status_berkas'  => $request->status_berkas, 
                     'alasan_ditolak' => $request->alasan_ditolak,
                  ]);
-            }
 
-            $data = [
-                'responCode'    => 1,
-                'respon'        => 'Data Sukses Disimpan'
-            ];
+                 $data = [
+                    'responCode'    => 1,
+                    'respon'        => 'Data Sukses Disimpan'
+                ];
+            }
         }
 
         return response()->json($data);

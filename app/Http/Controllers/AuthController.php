@@ -6,8 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use App\Models\User;
+use App\Models\Catar;
 use Illuminate\Support\Facades\Hash;
 use DB;
+use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\UploadTXTController;
+
 
 class AuthController extends Controller
 {
@@ -56,6 +60,8 @@ class AuthController extends Controller
     }
 
     public function register(){
+
+        // dd();
 
         return view('frontend.auth.register');
     }
@@ -112,7 +118,7 @@ class AuthController extends Controller
             try{
 
                 //INSERT INTO USER TABLE
-                $user = DB::table('users')->insertGetId([
+                $user = User::create([
                     'name'          => $request->name,
                     'role'          => 'Pendaftar',
                     'email'         => $request->email,
@@ -125,13 +131,16 @@ class AuthController extends Controller
                             ->join('tahun_akademiks as ta', 'ta.id', '=', 'a.tahun_akademik_id')
                             ->select(
                                 'a.id',
-                                'a.tahun_akademik_id'
+                                'a.tahun_akademik_id',
+                                'a.jadwal',
+                                'a.biaya',
+                                'a.tanggal_selesai'
                             )
                             ->first();
 
                 //INSERT CATAR
-                $catar = DB::table('catars')->insertGetId([
-                    'user_id'           => $user,
+                $catar = Catar::create([
+                    'user_id'           => $user->id,
                     'nik'               => $request->nik,
                     'tahun_akademik_id' => $tahapan->tahun_akademik_id,
                     'tanggal_lahir'     => $request->tanggal_lahir,
@@ -142,10 +151,38 @@ class AuthController extends Controller
                     'status_berkas'     => 'Belum Dicek'
                 ]);
 
+                //GET PRODI
+                $prodi = DB::table('prodis')->where('id', $request->prodi_id)->first();
+
+                // CREATE VA TXT
+                $nama_file = "89684".time().$catar->no_pendaftaran.".txt";
+$isi_file = "".$catar->no_va."|||IDR|".$user->name."|-|".$prodi->nama_prodi."|".$tahapan->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($tahapan->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$tahapan->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
+
+
+                // Mendapatkan path ke direktori "asset"
+                $directory = public_path('va_txt');
+
+                // Membuat direktori jika belum ada
+                if (!file_exists($directory)) {
+                    mkdir($directory, 0777, true);
+                }
+
+                // Mendapatkan path lengkap ke file yang akan dibuat
+                $path = $directory . '/' . $nama_file;
+
+                // Menulis isi ke dalam file
+                file_put_contents($path, $isi_file);
+
+
+                $otherController = new UploadTXTController();
+                $otherController->uploadVA($nama_file);
+
+
                 //CREATE VA
                 DB::table('virtual_accounts')->insert([
-                    'catar_id'      => $catar,
+                    'catar_id'      => $catar->id,
                     'tahapan_id'    => $tahapan->id,
+                    'va_txt'        => $nama_file,
                     'created_at'    => date('Y-m-d h:i:s')
                 ]);
 

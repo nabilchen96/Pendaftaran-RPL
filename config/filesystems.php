@@ -64,6 +64,15 @@ return [
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
         ],
+        'sftp' => [
+            'driver' => 'sftp',
+            'host' => 'mft.bankmandiri.co.id',
+            'port' => 2226,
+            'username' => 'SFTP.BPLM684.MAKER',
+            'password' => 'BD35507C',
+            'root' => '/My Subscriptions/BPLM684#AccountStatement', // Ganti dengan root folder yang sesuai di SFTP server
+            'timeout' => 60,
+        ],
 
     ],
 

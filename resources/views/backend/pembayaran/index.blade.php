@@ -50,17 +50,23 @@
                         </li>
                     </ul>
                     <div class="table-responsive mt-4">
+                        @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Keuangan')
+                            <a href="{{ url('get-notif') }}" type="button" class="btn btn-primary mb-4">
+                                Cek Pembayaran
+                            </a>
+                        @endif
                         <table id="myTable" class="table table-striped" style="width: 100%;">
                             <thead>
                                 <tr>
                                     <th class="bg-dark text-white" width="5%">No</th>
-                                    <th class="bg-dark text-white">No. Daftar</th>
+                                    <th class="bg-dark text-white">No. VA</th>
                                     <th class="bg-dark text-white">Nama</th>
                                     <th class="bg-dark text-white">Email</th>
                                     <th class="bg-dark text-white">Prodi</th>
                                     <th class="bg-dark text-white">Tahapan</th>
                                     <th class="bg-dark text-white">Status</th>
                                     <th class="bg-dark text-white">Biaya</th>
+                                    <th class="bg-dark text-white">Kurang Bayar</th>
                                     <th class="bg-dark text-white">Bukti Bayar</th>
                                     @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Keuangan')
                                         <th class="bg-dark text-white">Konfirmasi</th>
@@ -71,7 +77,7 @@
                                 @foreach ($data as $k => $item)
                                     <tr>
                                         <td class="bg-info text-white">{{ $k + 1 }}</td>
-                                        <td class="bg-info text-white">{{ $item->no_pendaftaran }}</td>
+                                        <td class="bg-info text-white">{{ $item->no_va }}</td>
                                         <td style="white-space: nowrap;" class="bg-info text-white">{{ $item->name }}</td>
                                         <td>{{ $item->email }}</td>
                                         <td style="white-space: nowrap;">{{ $item->nama_prodi }}</td>
@@ -83,9 +89,20 @@
                                                 Sudah Upload Bukti Bayar
                                             @elseif($item->status == '2')
                                                 <span class="text-success">Sudah Dikonfirmasi</span>
+                                            @elseif($item->status == '3')
+                                                Masih Kurang Bayar
                                             @endif
                                         </td>
                                         <td style="white-space: nowrap;">Rp {{ number_format($item->biaya, 2, ',', '.') }}
+                                        </td>
+                                        <td style="white-space: nowrap;">
+                                            @if ($item->kurang_bayar != null)
+                                                Rp {{ number_format($item->kurang_bayar, 2, ',', '.') }}
+                                            @elseif($item->status == '2')
+                                                Rp 0
+                                            @else
+                                                Rp {{ number_format($item->biaya, 2, ',', '.') }}
+                                            @endif
                                         </td>
                                         <td class="text-center">
                                             @if ($item->bukti_bayar != null)
