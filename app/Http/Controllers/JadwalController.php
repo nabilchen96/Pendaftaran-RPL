@@ -23,7 +23,7 @@ class JadwalController extends Controller
                 )
                 ->get();
 
-        return view('backend.jadwal.index', [
+        return view('backend.Jadwal.index', [
             'data'  => $data
         ]);
     }
