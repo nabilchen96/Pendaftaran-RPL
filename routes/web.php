@@ -86,8 +86,8 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/verifikasi-berkas-ulang', 'App\Http\Controllers\VerifikasiBerkasController@verifikasiUlang');
 
     //DATA SELEKSI
-    Route::get('/seleksi', 'App\Http\Controllers\seleksiController@index');
-    Route::post('/update-seleksi', 'App\Http\Controllers\seleksiController@update');
+    Route::get('/seleksi', 'App\Http\Controllers\SeleksiController@index');
+    Route::post('/update-seleksi', 'App\Http\Controllers\SeleksiController@update');
 
     //INPUT NILAI
     Route::get('/penilaian', 'App\Http\Controllers\PenilaianController@index');
