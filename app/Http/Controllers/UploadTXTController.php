@@ -221,22 +221,47 @@ class UploadTXTController extends Controller
 
                     }elseif($value['nominal'] < $item->biaya){
 
-                        if(date('d-m-Y', strtotime($item->updated_at)) != date('d-m-Y', strtotime(now()))){
+                        if($item->kurang_bayar){
 
-                            //jika jumlah bayar kurang
-                            DB::table('virtual_accounts as va')
-                            ->where('va.id', $item->va_id)
-                            ->update([
-                                'kurang_bayar'  => $item->biaya - $value['nominal'],
-                                'status'        => "3",
-                                'updated_at'    => now()
+                            if(date('d-m-Y', strtotime($item->updated_at)) != date('d-m-Y', strtotime(now()))){
     
-                            ]);
+                                $total_kurang = $item->kurang_bayar - $value['nominal'];
+
+                                //jika jumlah bayar kurang
+                                DB::table('virtual_accounts as va')
+                                ->where('va.id', $item->va_id)
+                                ->update([
+                                    'kurang_bayar'  => $total_kurang,
+                                    'status'        => $total_kurang <= 0 ? '2' : '3',
+                                    'updated_at'    => now()
+        
+                                ]);
+                            }else{
+                                echo $value['no_va'].'<br>';
+                                echo $value['nominal'].'<br>';
+                                echo $item->updated_at.'<br>';
+                            }
+
                         }else{
-                            echo $value['no_va'].'<br>';
-                            echo $value['nominal'].'<br>';
-                            echo $item->updated_at.'<br>';
+
+                            if(date('d-m-Y', strtotime($item->updated_at)) != date('d-m-Y', strtotime(now()))){
+    
+                                //jika jumlah bayar kurang
+                                DB::table('virtual_accounts as va')
+                                ->where('va.id', $item->va_id)
+                                ->update([
+                                    'kurang_bayar'  => $item->biaya - $value['nominal'],
+                                    'status'        => "3",
+                                    'updated_at'    => now()
+        
+                                ]);
+                            }else{
+                                echo $value['no_va'].'<br>';
+                                echo $value['nominal'].'<br>';
+                                echo $item->updated_at.'<br>';
+                            }
                         }
+
 
                     }
 
