@@ -63,7 +63,7 @@ class UploadTXTController extends Controller
             throw new RuntimeException("Could not authenticate with the SFTP server.");
         }
 
-        // $localFilePath = public_path(basename($remoteFilePath));
+        //$localFilePath = public_path(basename('va-notif/'.$remoteFilePath));
         $localFilePath = public_path('va-notif\\' . basename($remoteFilePath));
 
 
@@ -76,8 +76,6 @@ class UploadTXTController extends Controller
 
     public function getNotif(){
 
-        // echo date('Ymd', strtotime("-1 day"));
-        // die;
 
         $sftpHost = 'mft.bankmandiri.co.id';
         $sftpPort = 2226;
@@ -89,7 +87,7 @@ class UploadTXTController extends Controller
         try {
             $localFilePath = $this->downloadSftpFile($sftpHost, $sftpPort, $sftpUsername, $sftpPassword, $remoteFilePath, $localFilePath);
             // echo "File downloaded successfully to: $localFilePath";
-            $this->bacaFile($localFilePath);
+             $this->bacaFile($localFilePath);
 
         } catch (RuntimeException $e) {
             echo "An error occurred: " . $e->getMessage();
