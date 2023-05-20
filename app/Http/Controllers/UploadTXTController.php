@@ -45,6 +45,8 @@ class UploadTXTController extends Controller
                 rewind($verbose);
                 $verboseLog = stream_get_contents($verbose);
                 echo "Verbose information:\n" . $verboseLog . "\n";
+
+                dd($verboseLog);
             }
         }
     }
