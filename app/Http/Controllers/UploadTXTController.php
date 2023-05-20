@@ -17,37 +17,54 @@ class UploadTXTController extends Controller
         $sftpUsername  = 'SFTP.BPLM684.MAKER';
         $sftpPassword  = 'BD35507C';
         $sftpPort      = '2226';
-        $sftpRemoteDir = '/Upload/Users/UBP';
+        $sftpRemoteDir = '/Upload/Users/UBP/'.$nama_file;
 
-        $ch = curl_init('sftp://' . $sftpServer . ':' . $sftpPort . $sftpRemoteDir . '/' . basename($dataFile));
+        // $ch = curl_init('sftp://' . $sftpServer . ':' . $sftpPort . $sftpRemoteDir . '/' . basename($dataFile));
 
-        $fh = fopen($dataFile, 'r');
+        // $fh = fopen($dataFile, 'r');
 
-        if ($fh) {
-            curl_setopt($ch, CURLOPT_USERPWD, $sftpUsername . ':' . $sftpPassword);
-            curl_setopt($ch, CURLOPT_UPLOAD, true);
-            curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_SFTP);
-            curl_setopt($ch, CURLOPT_INFILE, $fh);
-            curl_setopt($ch, CURLOPT_INFILESIZE, filesize($dataFile));
-            curl_setopt($ch, CURLOPT_VERBOSE, true);
+        // if ($fh) {
+        //     curl_setopt($ch, CURLOPT_USERPWD, $sftpUsername . ':' . $sftpPassword);
+        //     curl_setopt($ch, CURLOPT_UPLOAD, true);
+        //     curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_SFTP);
+        //     curl_setopt($ch, CURLOPT_INFILE, $fh);
+        //     curl_setopt($ch, CURLOPT_INFILESIZE, filesize($dataFile));
+        //     curl_setopt($ch, CURLOPT_VERBOSE, true);
 
-            $verbose = fopen('php://temp', 'w+');
-            curl_setopt($ch, CURLOPT_STDERR, $verbose);
+        //     $verbose = fopen('php://temp', 'w+');
+        //     curl_setopt($ch, CURLOPT_STDERR, $verbose);
 
-            $response = curl_exec($ch);
-            $error = curl_error($ch);
-            curl_close($ch);
+        //     $response = curl_exec($ch);
+        //     $error = curl_error($ch);
+        //     curl_close($ch);
 
-            if ($response) {
-                //echo "Success";
-            } else {
-                echo "Failure";
-                rewind($verbose);
-                $verboseLog = stream_get_contents($verbose);
-                echo "Verbose information:\n" . $verboseLog . "\n";
+        //     if ($response) {
+        //         //echo "Success";
+        //     } else {
+        //         echo "Failure";
+        //         rewind($verbose);
+        //         $verboseLog = stream_get_contents($verbose);
+        //         echo "Verbose information:\n" . $verboseLog . "\n";
 
-                dd($verboseLog);
-            }
+        //         dd($verboseLog);
+        //     }
+
+        // }
+
+        $sftp = new SFTP($sftpServer, $sftpPort, 60);
+        if (!$sftp->login($sftpUsername, $sftpPassword)) {
+            // exit('Login Failed');
+            dd('error login');
+        }
+
+        // $localFilePath = '/path/to/local/file.txt';
+        // $remoteFilePath = '/path/on/sftp/file.txt';
+
+        // dd(basename($dataFile));
+
+        if (!$sftp->put($sftpRemoteDir, $dataFile, SFTP::SOURCE_LOCAL_FILE)) {
+            // exit('File Upload Failed');
+            dd('error upload '.$nama_file);
         }
     }
 
