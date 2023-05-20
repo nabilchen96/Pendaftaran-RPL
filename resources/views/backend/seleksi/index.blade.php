@@ -30,7 +30,7 @@
     </div>
     <div class="row">
         <div class="col-12 mt-4">
-            <div class="card w-100">
+            <div class="card shadow w-100">
                 <div class="card-body">
                     <?php $p = @$_GET['p'] ? $_GET['p'] : @$data[0]->jadwal_id; ?>
                     <ul class="nav nav-tabs" id="myTab" role="tablist">

@@ -45,9 +45,15 @@
             <div class="col-md-12 mb-4">
                 <div class="card shadow">
                     <div class="card-body">
+                        {{-- <h3>Informasi Seleksi</h3>
+                        <p class="mt-3">
+                            Selamat anda dinyatakan lolos seleksi .... dan masuk ke tahap seleksi .....
+                            Silahkan membaca detail persyaratan dan 
+                        </p>
+                        <hr> --}}
                         <h3>Informasi Pembayaran</h3>
                         @if ($pembayaran->status == 0)
-                            <p class="mt-4">
+                            <p class="mt-3">
                                 Silahkan melakukan pembayaran <b>biaya {{ $pembayaran->jadwal }}</b> sebesar
                                 <b>{{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> melalui Mandiri Virtual Account.
                                 Nomor Virtual Account anda adalah: <b>{{ $pembayaran->no_va }}</b>.
@@ -60,18 +66,18 @@
                                 <a href="#" data-toggle="modal" data-target="#modal">Konfirmasi Pembayaran</a>
                             </p>
                         @elseif($pembayaran->status == 1)
-                            <p class="mt-4">
+                            <p class="mt-3">
                                 Terimakasih telah melakukan konfirmasi pembayaran. Pembayaran otomatis dikonfirmasi 1x24 jam
                                 Jika Anda ingin mengupload ulang bukti bayar, silahkan klik <a data-toggle="modal"
                                     data-target="#modal" href="#">Upload Ulang</a>
                             </p>
                         @elseif($pembayaran->status == 2)
-                            <p class="mt-4">
+                            <p class="mt-3">
                                 Terimakasih, status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> telah dikonfirmasi.
                                 Anda dapat melanjutkan ke tahap selanjutnya.
                             </p>
                         @elseif($pembayaran->status == 3)
-                            <p class="mt-4">
+                            <p class="mt-3">
                                 Status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> belum dikonfirmasi. Anda perlu
                                 membayar
                                 sisanya untuk masuk ke tahap selanjutnya. Jika Anda ingin mengupload ulang bukti bayar,
@@ -84,14 +90,14 @@
             </div>
         @else
             <div class="col-lg-6 mb-4">
-                <div class="card">
+                <div class="card shadow">
                     <div class="card-body">
                         <div id="prodiPilihan"></div>
                     </div>
                 </div>
             </div>
             <div class="col-lg-6 mb-4">
-                <div class="card">
+                <div class="card shadow">
                     <div class="card-body">
                         <div id="statusPendaftar"></div>
                     </div>
@@ -99,7 +105,7 @@
             </div>
         @endif
         <div class="col-lg-12">
-            <div class="card">
+            <div class="card shadow">
                 <div class="card-body">
                     <div class="table-responsive">
                         <table id="myTable" class="table table-striped table-bordered" width="100%">

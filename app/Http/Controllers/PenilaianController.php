@@ -17,6 +17,7 @@ class PenilaianController extends Controller
             'Seleksi Berkas',
             'Seleksi Administrasi',
             'Seleksi Dokumen',
+            'Pendaftaran (tahap I Seleksi Administrasi)'
         ];
 
         $data = DB::table('jadwals as j')

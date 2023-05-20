@@ -79,14 +79,14 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">Provinsi <sup class="text-danger">*</sup></label>
-                <input name="" id="" type="text" placeholder="Provinsi"
+                <input name="provinsi" id="provinsi" value="{{ $data->provinsi }}" type="text" placeholder="Provinsi"
                     class="form-control form-control-sm" readonly>
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
                 <label>Kota/Kabupaten <sup class="text-danger">*</sup></label>
-                <input name="" id="" type="text" placeholder="Kota/Kabupaten" class="form-control" readonly>
+                <input name="kota" id="kota" value="{{ $data->kota }}" type="text" placeholder="Kota/Kabupaten" class="form-control" readonly>
             </div>
         </div>
     </div>
@@ -95,7 +95,7 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">Kelurahan <sup class="text-danger">*</sup></label>
-                <input name="" id="" type="text" placeholder="Kelurahan"
+                <input name="kelurahan" id="kelurahan" value="{{ $data->kelurahan }}" type="text" placeholder="Kelurahan"
                     class="form-control form-control-sm" readonly>
             </div>
         </div>

@@ -79,14 +79,14 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">Provinsi <sup class="text-danger">*</sup></label>
-                <input name="" id="" type="text" placeholder="Provinsi"
+                <input name="provinsi" id="provinsi" value="{{ $data->provinsi }}" type="text" placeholder="Provinsi"
                     class="form-control form-control-sm">
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
                 <label>Kota/Kabupaten <sup class="text-danger">*</sup></label>
-                <input name="" id="" type="text" placeholder="Kota/Kabupaten" class="form-control">
+                <input name="kota" id="kota" value="{{ $data->kota }}" type="text" placeholder="Kota/Kabupaten" class="form-control">
             </div>
         </div>
     </div>
@@ -95,14 +95,14 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">Kelurahan <sup class="text-danger">*</sup></label>
-                <input name="" id="" type="text" placeholder="Kelurahan"
+                <input name="kelurahan" id="kelurahan" value="{{ $data->kelurahan }}" type="text" placeholder="Kelurahan"
                     class="form-control form-control-sm">
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
                 <label>RT <sup class="text-danger">*</sup></label>
-                <input name="RT" id="RT" type="text" placeholder="RT" class="form-control"
+                <input name="RT" id="RT" type="number" placeholder="RT" class="form-control"
                     value="{{ $data->RT }}">
             </div>
         </div>
@@ -112,7 +112,7 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">RW <sup class="text-danger">*</sup></label>
-                <input name="RW" id="RW" type="text" placeholder="RW"
+                <input name="RW" id="RW" type="number" placeholder="RW"
                     class="form-control form-control-sm" value="{{ $data->RW }}">
             </div>
         </div>

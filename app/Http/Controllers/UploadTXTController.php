@@ -194,7 +194,8 @@ class UploadTXTController extends Controller
                 'c.no_va',
                 'j.biaya',
                 'va.id as va_id',
-                'va.updated_at'
+                'va.updated_at',
+                'va.kurang_bayar'
             )
             ->where('ta.status', 'Aktif')
             ->whereIn('va.status', ['0', '1', '3'])
