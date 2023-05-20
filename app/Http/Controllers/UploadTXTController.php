@@ -64,7 +64,19 @@ class UploadTXTController extends Controller
         }
 
         //$localFilePath = public_path(basename('va-notif/'.$remoteFilePath));
-        $localFilePath = public_path('va-notif\\' . basename($remoteFilePath));
+        // $localFilePath = public_path('va-notif\\' . basename($remoteFilePath));
+        // $fileContent = file_get_contents($remoteFilePath);
+        // file_put_contents($localFilePath, $fileContent);
+
+        $localFilePath = public_path('va-notif' . DIRECTORY_SEPARATOR . basename($remoteFilePath));
+
+        // Menyesuaikan jalur penyimpanan di lingkungan Windows
+        if (DIRECTORY_SEPARATOR === '\\') {
+            $localFilePath = public_path('va-notif\\' . basename($remoteFilePath));
+        }
+
+        // $fileContent = file_get_contents($remoteFilePath);
+        file_put_contents($localFilePath, $remoteFilePath);
 
 
         if (!$sftp->get($remoteFilePath, $localFilePath)) {
