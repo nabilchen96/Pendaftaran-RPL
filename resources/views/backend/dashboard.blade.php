@@ -1,5 +1,6 @@
 @extends('backend.app')
 @push('style')
+    <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/4.2.2/css/fixedColumns.dataTables.min.css">
     <style>
         #myTable_filter input {
             height: 29.67px !important;
@@ -15,6 +16,12 @@
 
         .table-striped tbody tr:nth-of-type(odd) {
             background-color: #9e9e9e21 !important;
+        }
+
+        th,
+        td {
+            white-space: nowrap;
+            vertical-align: top !important;
         }
     </style>
 @endpush
@@ -43,13 +50,14 @@
                             <p class="mt-4">
                                 Silahkan melakukan pembayaran <b>biaya {{ $pembayaran->jadwal }}</b> sebesar
                                 <b>{{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> melalui Mandiri Virtual Account.
-                                Nomor Virtual Account anda adalah: <b>{{ $pembayaran->no_va }}</b>. 
+                                Nomor Virtual Account anda adalah: <b>{{ $pembayaran->no_va }}</b>.
                                 {{-- Pembayaran dapat
                                 dilaksanakan mulai tanggal <b>{{ @$pembayaran->tanggal_mulai }} pukul 12:01 s/d
                                     {{ @$pembayaran->tanggal_selesai }} pukul 14:00</b>. --}}
-                                VA otomatis aktif paling cepat 5 menit. Batas pembayaran di tanggal {{ @$pembayaran->tanggal_selesai }}.
-                                Pembayaran otomatis dikonfirmasi 1x24 jam. Atau bisa konfirmasi pembayaran pada link berikut <a
-                                    href="#" data-toggle="modal" data-target="#modal">Konfirmasi Pembayaran</a>
+                                VA otomatis aktif paling cepat 5 menit. Batas pembayaran di tanggal
+                                {{ @$pembayaran->tanggal_selesai }}.
+                                Pembayaran otomatis dikonfirmasi 1x24 jam. Atau bisa konfirmasi pembayaran pada link berikut
+                                <a href="#" data-toggle="modal" data-target="#modal">Konfirmasi Pembayaran</a>
                             </p>
                         @elseif($pembayaran->status == 1)
                             <p class="mt-4">
@@ -64,9 +72,11 @@
                             </p>
                         @elseif($pembayaran->status == 3)
                             <p class="mt-4">
-                                Status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> belum dikonfirmasi. Anda perlu membayar
-                                sisanya untuk masuk ke tahap selanjutnya. Jika Anda ingin mengupload ulang bukti bayar, silahkan klik <a data-toggle="modal"
-                                data-target="#modal" href="#">Upload Bukti Bayar</a>
+                                Status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> belum dikonfirmasi. Anda perlu
+                                membayar
+                                sisanya untuk masuk ke tahap selanjutnya. Jika Anda ingin mengupload ulang bukti bayar,
+                                silahkan klik <a data-toggle="modal" data-target="#modal" href="#">Upload Bukti
+                                    Bayar</a>
                             </p>
                         @endif
                     </div>
@@ -92,13 +102,13 @@
             <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table id="myTable" class="table table-striped">
+                        <table id="myTable" class="table table-striped table-bordered" width="100%">
                             <thead>
                                 <tr>
-                                    <th class="bg-dark text-white">Jadwal</th>
-                                    <th width="15%" class="bg-dark text-white">Mulai</th>
-                                    <th width="15%" class="bg-dark text-white">Selesai</th>
-                                    <th class="bg-dark text-white">Keterangan</th>
+                                    <th width="150px" class="bg-dark text-white">Jadwal</th>
+                                    <th width="15%" style="white-space: nowrap;" class="bg-dark text-white">Mulai</th>
+                                    <th width="15%" style="white-space: nowrap;" class="bg-dark text-white">Selesai</th>
+                                    <th width="200px"class="bg-dark text-white">Keterangan</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -112,10 +122,19 @@
                                 ?>
                                 @foreach ($jadwal as $item)
                                     <tr>
-                                        <td>{{ $item->jadwal }}</td>
-                                        <td>{{ date('d-m-Y', strtotime($item->tanggal_mulai)) }}</td>
-                                        <td>{{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}</td>
-                                        <td>{{ $item->keterangan }}</td>
+                                        <td width="150px">{{ $item->jadwal }}</td>
+                                        <td style="white-space: nowrap;">
+                                            {{ date('d-m-Y', strtotime($item->tanggal_mulai)) }}</td>
+                                        <td style="white-space: nowrap;">
+                                            {{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}</td>
+                                        <td width="200px">
+                                            {{ $item->keterangan }} <br><br>
+
+                                            @if ($item->biaya > 0)
+                                                <b>Biaya</b><br>
+                                                Rp {{ number_format($item->biaya, 2, ',', '.') }}
+                                            @endif
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -175,6 +194,7 @@
 @endsection
 @push('script')
     <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://cdn.datatables.net/fixedcolumns/4.2.2/js/dataTables.fixedColumns.min.js"></script>
     <script>
         axios.get('/pilihan-prodi').then(function(res) {
 
@@ -291,6 +311,8 @@
     <script>
         $("#myTable").DataTable({
             "ordering": false,
+            scrollX: true,
+            scrollCollapse: true,
         })
 
         checkFile = () => {

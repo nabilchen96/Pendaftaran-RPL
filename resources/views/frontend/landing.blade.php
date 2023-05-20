@@ -193,12 +193,12 @@
                 </div>
                 <div class="d-md-flex">
                     <div class="table-responsive">
-                        <table id="myTable" class="table table-striped mt-4" width="100%">
+                        <table id="myTable" class="table table-striped mt-4 table-bordered" width="100%">
                             <thead>
                                 <tr>
                                     <th class="bg-dark text-white">Jadwal</th>
-                                    <th class="bg-dark text-white">Mulai</th>
-                                    <th class="bg-dark text-white">Selesai</th>
+                                    <th  class="bg-dark text-white">Mulai</th>
+                                    <th  class="bg-dark text-white">Selesai</th>
                                     <th class="bg-dark text-white">Keterangan</th>
                                 </tr>
                             </thead>
@@ -213,10 +213,20 @@
                                 ?>
                                 @foreach ($jadwal as $item)
                                     <tr>
-                                        <td>{{ $item->jadwal }}</td>
-                                        <td>{{ date('d-m-Y', strtotime($item->tanggal_mulai)) }}</td>
-                                        <td>{{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}</td>
-                                        <td>{{ $item->keterangan }}</td>
+                                        <td width="30%">
+                                            {{ $item->jadwal }}
+                                        </td>
+                                        <td width="15%">{{ date('d-m-Y', strtotime($item->tanggal_mulai)) }}</td>
+                                        <td width="15%">{{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}</td>
+                                        <td>
+                                            {{ $item->keterangan }} <br><br>
+                                        
+                                            @if ($item->biaya > 0)
+                                                <b>Biaya</b><br>
+                                                Rp {{ number_format($item->biaya, 2, ',', '.') }}
+                                            @endif
+                                        </td>
+
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -353,7 +363,7 @@
 
             let postData = ''
             let stop = false
-           
+
             res.data.forEach((e, i) => {
 
                 if (i === 6) {
