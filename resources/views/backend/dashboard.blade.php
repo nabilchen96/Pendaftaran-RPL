@@ -45,17 +45,18 @@
             <div class="col-md-12 mb-4">
                 <div class="card shadow">
                     <div class="card-body">
-                        {{-- <h3>Informasi Seleksi</h3>
+                        <h3>Informasi Seleksi</h3>
                         <p class="mt-3">
-                            Selamat anda dinyatakan lolos seleksi .... dan masuk ke tahap seleksi .....
-                            Silahkan membaca detail persyaratan dan 
+                            Anda saat ini berada pada tahap <b>{{ $pembayaran->jadwal }}</b>.
+                            Silahkan mempersiapkan syarat dan ketentuan yang ada pada pengumuman sipencatar mandiri Politeknik Penerangan Palembang
+                            di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
                         </p>
-                        <hr> --}}
+                        <hr>
                         <h3>Informasi Pembayaran</h3>
                         @if ($pembayaran->status == 0)
                             <p class="mt-3">
                                 Silahkan melakukan pembayaran <b>biaya {{ $pembayaran->jadwal }}</b> sebesar
-                                <b>{{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> melalui Mandiri Virtual Account.
+                                <b>Rp {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> melalui Mandiri Virtual Account.
                                 Nomor Virtual Account anda adalah: <b>{{ $pembayaran->no_va }}</b>.
                                 {{-- Pembayaran dapat
                                 dilaksanakan mulai tanggal <b>{{ @$pembayaran->tanggal_mulai }} pukul 12:01 s/d
@@ -67,14 +68,13 @@
                             </p>
                         @elseif($pembayaran->status == 1)
                             <p class="mt-3">
-                                Terimakasih telah melakukan konfirmasi pembayaran. Pembayaran otomatis dikonfirmasi 1x24 jam
+                                Terimakasih telah melakukan konfirmasi pembayaran <b>biaya {{ $pembayaran->jadwal }}</b>. Pembayaran otomatis dikonfirmasi 1x24 jam.
                                 Jika Anda ingin mengupload ulang bukti bayar, silahkan klik <a data-toggle="modal"
                                     data-target="#modal" href="#">Upload Ulang</a>
                             </p>
                         @elseif($pembayaran->status == 2)
                             <p class="mt-3">
-                                Terimakasih, status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> telah dikonfirmasi.
-                                Anda dapat melanjutkan ke tahap selanjutnya.
+                                Terimakasih, status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> anda sebesar <b>Rp {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> telah dikonfirmasi.
                             </p>
                         @elseif($pembayaran->status == 3)
                             <p class="mt-3">

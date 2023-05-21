@@ -68,6 +68,7 @@
                                     <th class="bg-dark text-white">Biaya</th>
                                     <th class="bg-dark text-white">Kurang Bayar</th>
                                     <th class="bg-dark text-white">Bukti Bayar</th>
+                                    <th class="bg-dark text-white">Update Terakhir</th>
                                     @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Keuangan')
                                         <th class="bg-dark text-white">Konfirmasi</th>
                                     @endif
@@ -111,6 +112,9 @@
                                                         class="text-info bi bi-file-earmark-text"></i>
                                                 </a>
                                             @endif
+                                        </td>
+                                        <td style="white-space: nowrap;">
+                                            {{ $item->updated_at }}
                                         </td>
                                         @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Keuangan')
                                             <td class="text-center">
