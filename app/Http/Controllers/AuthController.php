@@ -148,7 +148,8 @@ class AuthController extends Controller
                     'no_va'             => $this->generateVa(),
                     'tahapan_id'        => $tahapan->id,
                     'prodi_id'          => $request->prodi_id,
-                    'status_berkas'     => 'Belum Dicek'
+                    'status_berkas'     => 'Belum Dicek',
+                    'no_hp'             => $request->no_hp
                 ]);
 
                 //GET PRODI

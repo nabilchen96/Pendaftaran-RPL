@@ -65,6 +65,11 @@
                                     <input type="text" class="form-control" placeholder="your-email@gmail.com"
                                         id="email" name="email" required>
                                 </div>
+                                <div class="form-group first">
+                                    <label for="username">No HP/WA</label>
+                                    <input type="number" class="form-control" placeholder="No HP/WA"
+                                        id="no_hp" name="no_hp" required>
+                                </div>
                                 <div class="form-group">
                                     <label for="">Nama Lengkap</label>
                                     <input type="text" name="name" class="form-control" id="name"
