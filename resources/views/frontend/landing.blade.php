@@ -153,7 +153,7 @@
     <div class="banner">
         <div class="container">
             <div class="row">
-                <div class="col-lg-6">
+                <div class="col-lg-6 mb-5">
                     <h2 class="font-weight-semibold text-left mb-2 mt-4" data-aos="zoom-in" data-aos-delay="100">
                         Sipencatar Mandiri Poltekbang Palembang
                         {{-- Aplikasi Penerimaan Calon Taruna Baru --}}
@@ -164,7 +164,7 @@
                         Penerbangan Palembang
                     </p>
                     <div class="d-flex justify-content-start">
-                        <a href="{{ url('login') }}" class="btn btn-info mx-3">
+                        <a href="{{ url('login') }}" class="btn btn-info mr-3">
                             <span class="mdi mdi-lock"></span> Login</a>
 
                         <a href="{{ url('register') }}" class="btn btn-warning">
@@ -174,7 +174,8 @@
                 </div>
                 <div class="col-lg-6">
                     <img id="img-fluid" class="h-auto mw-100"
-                        src="http://api.elements.buildwithangga.com/storage/files/2/assets/Header/Header2/Header-2-1.png"
+                        src="{{ asset('slider2.jpg') }}"
+                        {{-- src="http://api.elements.buildwithangga.com/storage/files/2/assets/Header/Header2/Header-2-1.png" --}}
                         alt="" />
                 </div>
             </div>
