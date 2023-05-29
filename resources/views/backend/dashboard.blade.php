@@ -75,6 +75,11 @@
                         @elseif($pembayaran->status == 2)
                             <p class="mt-3">
                                 Terimakasih, status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> anda sebesar <b>Rp {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> telah dikonfirmasi.
+                                @if ($pembayaran->jadwal == 'Pendaftaran (tahap I Seleksi Administrasi)')
+                                    Silahkan mengisi kelengkapan data dan berkas di menu data catar
+                                @else 
+                                    Silahkan mengikuti tata cara seleksi yang ada di pengumuman
+                                @endif
                             </p>
                         @elseif($pembayaran->status == 3)
                             <p class="mt-3">

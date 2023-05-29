@@ -4,14 +4,14 @@
             <div class="form-group">
                 <label for="exampleInputEmail1">NIK <sup class="text-danger">*</sup></label>
                 <input name="nik" id="nik" type="number" placeholder="NIK" class="form-control form-control-sm"
-                    aria-describedby="emailHelp" value="{{ $data->nik }}" required readonly>
+                    aria-describedby="emailHelp" value="{{ $data->nik }}" required>
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">Nama Lengkap <sup class="text-danger">*</sup></label>
                 <input name="name" id="name" type="text" placeholder="Nama Lengkap"
-                    class="form-control form-control-sm" value="{{ $data->name }}" readonly aria-describedby="emailHelp"
+                    class="form-control form-control-sm" value="{{ $data->name }}" aria-describedby="emailHelp"
                     required>
             </div>
         </div>
@@ -21,14 +21,14 @@
             <div class="form-group">
                 <label>Tanggal Lahir <sup class="text-danger">*</sup></label>
                 <input name="tanggal_lahir" id="tanggal_lahir" type="date" placeholder="Tanggal Lahir"
-                    class="form-control form-control-sm" value="{{ $data->tanggal_lahir }}" readonly required>
+                    class="form-control form-control-sm" value="{{ $data->tanggal_lahir }}" required>
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
                 <label>Tempat Lahir <sup class="text-danger">*</sup></label>
                 <input name="tempat_lahir" id="tempat_lahir" type="text" placeholder="Tempat Lahir"
-                    class="form-control form-control-sm" value="{{ $data->tempat_lahir }}" readonly required>
+                    class="form-control form-control-sm" value="{{ $data->tempat_lahir }}" required>
             </div>
         </div>
     </div>
@@ -36,22 +36,26 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label>Jenis Kelamin <sup class="text-danger">*</sup></label>
-                <select name="jenis_kelamin" id="jenis_kelamin" class="form-control" readonly >
-                    <option {{ $data->jenis_kelamin ? 'Laki-laki' : '' }}>Laki-laki</option>
-                    <option {{ $data->jenis_kelamin ? 'Perempuan' : '' }}>Perempuan</option>
+                <select name="jenis_kelamin" id="jenis_kelamin" class="form-control">
+                    <option value="">--PILIH JENIS KELAMIN--</option>
+                    <option {{ $data->jenis_kelamin == 'Laki-laki' ? 'selected' : '' }} name='L'>Laki-laki
+                    </option>
+                    <option {{ $data->jenis_kelamin == 'Perempuan' ? 'selected' : '' }} name='P'>Perempuan
+                    </option>
                 </select>
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
                 <label>Agama <sup class="text-danger">*</sup></label>
-                <select name="agama" id="agama" class="form-control" readonly >
-                    <option {{ $data->jenis_kelamin ? 'Islam' : '' }}>Islam</option>
-                    <option {{ $data->jenis_kelamin ? 'Kristen' : '' }}>Kristen</option>
-                    <option {{ $data->jenis_kelamin ? 'Katolik' : '' }}>Katolik</option>
-                    <option {{ $data->jenis_kelamin ? 'Hindu' : '' }}>Hindu</option>
-                    <option {{ $data->jenis_kelamin ? 'Budha' : '' }}>Budha</option>
-                    <option {{ $data->jenis_kelamin ? 'Konghucu' : '' }}>Konghucu</option>
+                <select name="agama" id="agama" class="form-control">
+                    <option value="">--PILIH AGAMA--</option>
+                    <option {{ $data->agama == 'Islam' ? 'selected' : '' }}>Islam</option>
+                    <option {{ $data->agama == 'Kristen' ? 'selected' : '' }}>Kristen</option>
+                    <option {{ $data->agama == 'Katolik' ? 'selected' : '' }}>Katolik</option>
+                    <option {{ $data->agama == 'Hindu' ? 'selected' : '' }}>Hindu</option>
+                    <option {{ $data->agama == 'Budha' ? 'selected' : '' }}>Budha</option>
+                    <option {{ $data->agama == 'Konghucu' ? 'selected' : '' }}>Konghucu</option>
                 </select>
             </div>
         </div>
@@ -60,16 +64,16 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">Email address <sup class="text-danger">*</sup></label>
-                <input name="email" id="email" type="email" placeholder="email"
-                    class="form-control form-control-sm" value="{{ $data->email }}" readonly aria-describedby="emailHelp"
+                <input readonly name="email" id="email" type="email" placeholder="email"
+                    class="form-control form-control-sm" value="{{ $data->email }}" aria-describedby="emailHelp"
                     required>
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
                 <label>No Telpon/HP <sup class="text-danger">*</sup></label>
-                <input name="no_hp" id="no_hp" type="text" placeholder="Nomor HP"
-                    class="form-control form-control-sm" value="{{ $data->no_hp }}" readonly required>
+                <input name="no_hp" id="no_hp" type="number" placeholder="Nomor HP"
+                    class="form-control form-control-sm" value="{{ $data->no_hp }}" required>
             </div>
         </div>
     </div>
@@ -79,14 +83,15 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">Provinsi <sup class="text-danger">*</sup></label>
-                <input name="provinsi" id="provinsi" value="{{ $data->provinsi }}" type="text" placeholder="Provinsi"
-                    class="form-control form-control-sm" readonly>
+                <input name="provinsi" id="provinsi" value="{{ $data->provinsi }}" type="text"
+                    placeholder="Provinsi" class="form-control form-control-sm">
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
                 <label>Kota/Kabupaten <sup class="text-danger">*</sup></label>
-                <input name="kota" id="kota" value="{{ $data->kota }}" type="text" placeholder="Kota/Kabupaten" class="form-control" readonly>
+                <input name="kota" id="kota" value="{{ $data->kota }}" type="text"
+                    placeholder="Kota/Kabupaten" class="form-control">
             </div>
         </div>
     </div>
@@ -95,15 +100,15 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">Kelurahan <sup class="text-danger">*</sup></label>
-                <input name="kelurahan" id="kelurahan" value="{{ $data->kelurahan }}" type="text" placeholder="Kelurahan"
-                    class="form-control form-control-sm" readonly>
+                <input name="kelurahan" id="kelurahan" value="{{ $data->kelurahan }}" type="text"
+                    placeholder="Kelurahan" class="form-control form-control-sm">
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
                 <label>RT <sup class="text-danger">*</sup></label>
-                <input name="RT" id="RT" type="text" placeholder="RT" class="form-control"
-                    value="{{ $data->RT }}" readonly>
+                <input name="RT" id="RT" type="number" placeholder="RT" class="form-control"
+                    value="{{ $data->RT }}">
             </div>
         </div>
     </div>
@@ -112,15 +117,15 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">RW <sup class="text-danger">*</sup></label>
-                <input name="RW" id="RW" type="text" placeholder="RW"
-                    class="form-control form-control-sm" value="{{ $data->RW }}" readonly>
+                <input name="RW" id="RW" type="number" placeholder="RW"
+                    class="form-control form-control-sm" value="{{ $data->RW }}">
             </div>
         </div>
         <div class="col-lg-6">
             <div class="form-group">
                 <label>Nama Jalan <sup class="text-danger">*</sup></label>
                 <input name="jalan" id="jalan" type="text" value="{{ $data->jalan }}"
-                    placeholder="Nama Jalan" class="form-control" readonly>
+                    placeholder="Nama Jalan" class="form-control">
             </div>
         </div>
     </div>

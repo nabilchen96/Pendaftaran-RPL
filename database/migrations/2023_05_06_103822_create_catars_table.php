@@ -22,10 +22,10 @@ class CreateCatarsTable extends Migration
             $table->string('tempat_lahir')->nullable();  
             $table->date('tanggal_lahir')->nullable();            
             $table->unsignedBigInteger('tahun_akademik_id');
-            $table->unsignedBigInteger('agama')->nullable();
+            $table->string('agama')->nullable();
             $table->string('no_hp', 13)->nullable();
             $table->string('gol_darah', 1)->nullable();  
-            $table->enum('jenis_kelamin', ['L', 'P'])->nullable();
+            $table->string('jenis_kelamin')->nullable();
             $table->string('id_wilayah', 6)->nullable();
             $table->string('kelurahan')->nullable();
             $table->string('jalan')->nullable();

@@ -62,6 +62,8 @@ class CatarController extends Controller
 
     public function storeBiodata(Request $request){
 
+        // dd($request->all());
+
         DB::beginTransaction();
 
         try{
@@ -76,7 +78,6 @@ class CatarController extends Controller
                     'tanggal_lahir' => $request->tanggal_lahir,
                     'jenis_kelamin' => $request->jenis_kelamin,
                     'agama'         => $request->agama,
-                    // 'id_wilayah'    => $request->kecamatan,
                     'provinsi'      => $request->provinsi, 
                     'kota'          => $request->kota,
                     'kelurahan'     => $request->kelurahan,
@@ -121,17 +122,18 @@ class CatarController extends Controller
                 'user_id'   => Auth::id()
             ],
             [
-                'jenis_sekolah'     => $request->jenis_sekolah,
-                'asal_sekolah'      => $request->asal_sekolah,
-                'asal_jurusan'      => $request->asal_jurusan,
-                'kota_sekolah'      => $request->kota_sekolah,
-                'tahun_lulus'       => $request->tahun_lulus,
-                'nomor_ijazah'      => $request->nomor_ijazah,
-                'nilai_bhs_inggris' => $request->nilai_bhs_inggris,
-                'nilai_mtk'         => $request->nilai_mtk,
-                'nilai_fisika'      => $request->nilai_fisika,
-                'prodi_id'          => $request->prodi_id,
-                'alasan_memilih_prodi' => $request->alasan_memilih_prodi
+                'jenis_sekolah'         => $request->jenis_sekolah,
+                'asal_sekolah'          => $request->asal_sekolah,
+                'asal_jurusan'          => $request->asal_jurusan,
+                'kota_sekolah'          => $request->kota_sekolah,
+                'tahun_lulus'           => $request->tahun_lulus,
+                'nomor_ijazah'          => $request->nomor_ijazah,
+                'nilai_bhs_inggris'     => $request->nilai_bhs_inggris,
+                'nilai_mtk'             => $request->nilai_mtk,
+                'nilai_fisika'          => $request->nilai_fisika,
+                'prodi_id'              => $request->prodi_id,
+                'alasan_memilih_prodi'  => $request->alasan_memilih_prodi,
+                'nilai_ijazah_rapot'    => $request->nilai_ijazah_rapot
             ]
         );
 

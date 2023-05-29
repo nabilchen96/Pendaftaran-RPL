@@ -37,8 +37,9 @@
             <div class="form-group">
                 <label>Jenis Kelamin <sup class="text-danger">*</sup></label>
                 <select name="jenis_kelamin" id="jenis_kelamin" class="form-control">
-                    <option {{ $data->jenis_kelamin ? 'Laki-laki' : '' }}>Laki-laki</option>
-                    <option {{ $data->jenis_kelamin ? 'Perempuan' : '' }}>Perempuan</option>
+                    <option value="">--PILIH JENIS KELAMIN--</option>
+                    <option {{ $data->jenis_kelamin == 'Laki-laki' ? 'selected' : '' }} name='L'>Laki-laki</option>
+                    <option {{ $data->jenis_kelamin == 'Perempuan' ? 'selected' : '' }} name='P'>Perempuan</option>
                 </select>
             </div>
         </div>
@@ -46,12 +47,13 @@
             <div class="form-group">
                 <label>Agama <sup class="text-danger">*</sup></label>
                 <select name="agama" id="agama" class="form-control">
-                    <option {{ $data->jenis_kelamin ? 'Islam' : '' }}>Islam</option>
-                    <option {{ $data->jenis_kelamin ? 'Kristen' : '' }}>Kristen</option>
-                    <option {{ $data->jenis_kelamin ? 'Katolik' : '' }}>Katolik</option>
-                    <option {{ $data->jenis_kelamin ? 'Hindu' : '' }}>Hindu</option>
-                    <option {{ $data->jenis_kelamin ? 'Budha' : '' }}>Budha</option>
-                    <option {{ $data->jenis_kelamin ? 'Konghucu' : '' }}>Konghucu</option>
+                    <option value="">--PILIH AGAMA--</option>
+                    <option {{ $data->agama == 'Islam' ? 'selected' : '' }}>Islam</option>
+                    <option {{ $data->agama == 'Kristen' ? 'selected' : '' }}>Kristen</option>
+                    <option {{ $data->agama == 'Katolik' ? 'selected' : '' }}>Katolik</option>
+                    <option {{ $data->agama == 'Hindu' ? 'selected' : '' }}>Hindu</option>
+                    <option {{ $data->agama == 'Budha' ? 'selected' : '' }}>Budha</option>
+                    <option {{ $data->agama == 'Konghucu' ? 'selected' : '' }}>Konghucu</option>
                 </select>
             </div>
         </div>
@@ -60,7 +62,7 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">Email address <sup class="text-danger">*</sup></label>
-                <input name="email" id="email" type="email" placeholder="email"
+                <input readonly name="email" id="email" type="email" placeholder="email"
                     class="form-control form-control-sm" value="{{ $data->email }}" aria-describedby="emailHelp"
                     required>
             </div>
