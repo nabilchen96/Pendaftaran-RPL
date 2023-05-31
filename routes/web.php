@@ -38,25 +38,25 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/status-pendaftar', 'App\Http\Controllers\DashboardController@statusPendaftar');
 
     //USER
-    Route::get('/user', 'App\Http\Controllers\UserController@index');
-    Route::get('/data-user', 'App\Http\Controllers\UserController@data');
-    Route::post('/store-user', 'App\Http\Controllers\UserController@store');
-    Route::post('/update-user', 'App\Http\Controllers\UserController@update');
-    Route::post('/delete-user', 'App\Http\Controllers\UserController@delete');
+    Route::get('/user', 'App\Http\Controllers\UserController@index')->middleware('checkRole:Admin');
+    Route::get('/data-user', 'App\Http\Controllers\UserController@data')->middleware('checkRole:Admin');
+    Route::post('/store-user', 'App\Http\Controllers\UserController@store')->middleware('checkRole:Admin');
+    Route::post('/update-user', 'App\Http\Controllers\UserController@update')->middleware('checkRole:Admin');
+    Route::post('/delete-user', 'App\Http\Controllers\UserController@delete')->middleware('checkRole:Admin');
 
     //TAHUN AKADEMIK
-    Route::get('/tahun', 'App\Http\Controllers\TahunAkademikController@index');
-    Route::get('/data-tahun', 'App\Http\Controllers\TahunAkademikController@data');
-    Route::post('/store-tahun', 'App\Http\Controllers\TahunAkademikController@store');
-    Route::post('/update-tahun', 'App\Http\Controllers\TahunAkademikController@update');
-    Route::post('/delete-tahun', 'App\Http\Controllers\TahunAkademikController@delete');
+    Route::get('/tahun', 'App\Http\Controllers\TahunAkademikController@index')->middleware('checkRole:Admin');
+    Route::get('/data-tahun', 'App\Http\Controllers\TahunAkademikController@data')->middleware('checkRole:Admin');
+    Route::post('/store-tahun', 'App\Http\Controllers\TahunAkademikController@store')->middleware('checkRole:Admin');
+    Route::post('/update-tahun', 'App\Http\Controllers\TahunAkademikController@update')->middleware('checkRole:Admin');
+    Route::post('/delete-tahun', 'App\Http\Controllers\TahunAkademikController@delete')->middleware('checkRole:Admin');
 
-    //JADWAL
-    Route::get('/prodi', 'App\Http\Controllers\ProdiController@index');
-    Route::get('/data-prodi', 'App\Http\Controllers\ProdiController@data');
-    Route::post('/store-prodi', 'App\Http\Controllers\ProdiController@store');
-    Route::post('/update-prodi', 'App\Http\Controllers\ProdiController@update');
-    Route::post('/delete-prodi', 'App\Http\Controllers\ProdiController@delete');
+    //PRODI
+    Route::get('/prodi', 'App\Http\Controllers\ProdiController@index')->middleware('checkRole:Admin');
+    Route::get('/data-prodi', 'App\Http\Controllers\ProdiController@data')->middleware('checkRole:Admin');
+    Route::post('/store-prodi', 'App\Http\Controllers\ProdiController@store')->middleware('checkRole:Admin');
+    Route::post('/update-prodi', 'App\Http\Controllers\ProdiController@update')->middleware('checkRole:Admin');
+    Route::post('/delete-prodi', 'App\Http\Controllers\ProdiController@delete')->middleware('checkRole:Admin');
 
     //JADWAL
     Route::get('/jadwal', 'App\Http\Controllers\JadwalController@index');
@@ -79,20 +79,20 @@ Route::group(['middleware' => 'auth'], function () {
     Route::post('/store-dokumen-catar', 'App\Http\Controllers\CatarController@storeDokumen');
 
     //VERIFIKASI BERKAS
-    Route::get('/verifikasi-berkas', 'App\Http\Controllers\VerifikasiBerkasController@index');
-    Route::get('/verifikasi-berkas/{id}', 'App\Http\Controllers\VerifikasiBerkasController@detail');
+    Route::get('/verifikasi-berkas', 'App\Http\Controllers\VerifikasiBerkasController@index')->middleware('checkRole:Admin,Panitia');
+    Route::get('/verifikasi-berkas/{id}', 'App\Http\Controllers\VerifikasiBerkasController@detail')->middleware('checkRole:Admin,Panitia');
 
     Route::post('/update-verifikasi-berkas', 'App\Http\Controllers\VerifikasiBerkasController@update');
     Route::get('/verifikasi-berkas-ulang', 'App\Http\Controllers\VerifikasiBerkasController@verifikasiUlang');
 
     //DATA SELEKSI
-    Route::get('/seleksi', 'App\Http\Controllers\SeleksiController@index');
-    Route::post('/update-seleksi', 'App\Http\Controllers\SeleksiController@update');
+    Route::get('/seleksi', 'App\Http\Controllers\SeleksiController@index')->middleware('checkRole:Admin,Panitia');
+    Route::post('/update-seleksi', 'App\Http\Controllers\SeleksiController@update')->middleware('checkRole:Admin,Panitia');
 
     //INPUT NILAI
-    Route::get('/penilaian', 'App\Http\Controllers\PenilaianController@index');
-    Route::get('/rekap-penilaian', 'App\Http\Controllers\PenilaianController@detail');
-    Route::post('/store-penilaian', 'App\Http\Controllers\PenilaianController@store');
+    Route::get('/penilaian', 'App\Http\Controllers\PenilaianController@index')->middleware('checkRole:Admin,Panitia');
+    Route::get('/rekap-penilaian', 'App\Http\Controllers\PenilaianController@detail')->middleware('checkRole:Admin,Panitia');
+    Route::post('/store-penilaian', 'App\Http\Controllers\PenilaianController@store')->middleware('checkRole:Admin,Panitia');
 
 
     //PEMBAYRAN
