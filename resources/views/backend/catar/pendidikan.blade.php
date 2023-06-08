@@ -43,10 +43,13 @@
         <div class="col-lg-6">
             <div class="form-group">
                 <label for="exampleInputEmail1">Nilai Rata-rata Ijazah / Rapor<sup class="text-danger">*</sup></label>
-                <input name="nilai_ijazah_rapot" id="nilai_ijazah_rapot" type="number" placeholder="Nilai Rata Rata Ijazah Atau Rapot"
+                <input name="nilai_ijazah_rapot" id="nilai_ijazah_rapot"  step="0.01" type="number" placeholder="Nilai Rata Rata Ijazah Atau Rapot"
                     class="form-control form-control-sm" value="{{ @$data->nilai_ijazah_rapot }}" required>
 
                 <ul class="text-info mt-2" style="font-size: 11px;">
+                    <li>
+                        Gunakan titik jika nilai memiliki koma
+                    </li>
                     <li>
                         Jika tahun lulus di bawah {{ date('Y') }} gunakan nilai rata-rata ijazah
                     </li>

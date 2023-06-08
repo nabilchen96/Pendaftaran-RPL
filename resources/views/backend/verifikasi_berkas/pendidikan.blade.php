@@ -56,28 +56,6 @@
                 </ul>
 
             </div>
-            {{-- <div class="form-group">
-                <label for="exampleInputEmail1">Tahun Lulus <sup
-                        class="text-danger">*</sup></label>
-                <input name="tahun_lulus" id="tahun_lulus" type="number"
-                    placeholder="tahun lulus" class="form-control form-control-sm"
-                    value="{{ $data->tahun_lulus }}" required>
-            </div> --}}
-            {{-- <div class="form-group">
-                <label for="exampleInputEmail1">Nilai Bahasa Inggris <sup class="text-danger">*</sup></label>
-                <input name="nilai_bhs_inggris" id="nilai_bhs_inggris" type="number" placeholder="Nilai Bahasa Inggris"
-                    class="form-control" value="{{ $data->nilai_bhs_inggris }}" required>
-
-                <ul class="text-info mt-2" style="font-size: 11px;">
-                    <li>
-                        Jika tahun lulus di bawah {{ date('Y') }} gunakan nilai rata-rata ijazah B. Inggris
-                    </li>
-                    <li>
-                        Jika tahun lulus {{ date('Y') }} gunakan nilai rata-rata rapot B. Inggris semester 4(kelas 11 semester genap) dan
-                        semester 5(kelas 12 semester ganjil) Dan rata-ratakan kedua nilai B. Inggris.
-                    </li>
-                </ul>
-            </div> --}}
         </div>
         <div class="col-lg-6">
             <div class="form-group">
@@ -100,13 +78,6 @@
 
     <div class="row">
         <div class="col-lg-6">
-            {{-- <div class="form-group">
-                <label for="exampleInputEmail1">Nilai Bahasa Inggris <sup
-                        class="text-danger">*</sup></label>
-                <input name="nilai_bhs_inggris" id="nilai_bhs_inggris" type="number"
-                    placeholder="Nilai Bahasa Inggris" class="form-control"
-                    value="{{ $data->nilai_bhs_inggris }}" required>
-            </div> --}}
             <div class="form-group">
                 <label for="exampleInputEmail1">Alasan Memilih Prodi <sup class="text-danger">*</sup></label>
                 <textarea name="alasan_memilih_prodi" placeholder="Alasan Memilih Prodi" id="alasan_memilih_prodi" cols="30"
@@ -114,18 +85,8 @@
             </div>
         </div>
         <div class="col-lg-6">
-            {{-- <div class="form-group">
-                <label for="exampleInputEmail1">Nilai Rata-rata Ijazah<sup
-                        class="text-danger">*</sup></label>
-                <input name="nilai_mtk" id="nilai_mtk" type="number"
-                    placeholder="Nilai Rata Rata Ijazah" class="form-control form-control-sm"
-                    value="{{ $data->nilai_mtk }}" required>
-            </div> --}}
-            
         </div>
     </div>
-
-    <button id="tombol_kirim" class="btn btn-primary">Submit</button>
 </form>
 
 @push('script')

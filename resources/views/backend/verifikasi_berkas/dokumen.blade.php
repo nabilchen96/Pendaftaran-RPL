@@ -106,11 +106,6 @@
             </div>
         </div>
     </div>
-    <div class="row">
-        
-    </div>
-
-    <button id="tombol_kirim" class="btn btn-primary">Submit</button>
 </form>
 
 @push('script')
