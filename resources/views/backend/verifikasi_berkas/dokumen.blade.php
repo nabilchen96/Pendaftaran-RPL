@@ -78,10 +78,10 @@
     <div class="row">
         <div class="col-lg-6">
             <div class="form-group">
-                <label for="exampleInputEmail1">Surat Pernyataan SPTJM <sup class="text-danger">*</sup></label>
+                <label for="exampleInputEmail1">Surat Pernyataan SPTJM Tidak Buta Warna<sup class="text-danger">*</sup></label>
                 <input type="file" id="sptjm_tidak_buta_warna" style="padding: 9px;" class="form-control" name="sptjm_tidak_buta_warna" >
                 @if ($dokumen->sptjm_tidak_buta_warna)
-                    <a href="{{ asset('sp_taruna') }}/{{ $dokumen->sptjm_tidak_buta_warna }}"><i class="bi bi-file-earmark-text"></i> Lihat Surat Pernyataan Mutlak menyetujui hasil SIPENCATAR</a>
+                    <a href="{{ asset('sptjm_tidak_buta_warna') }}/{{ $dokumen->sptjm_tidak_buta_warna }}"><i class="bi bi-file-earmark-text"></i> Lihat Surat Pernyataan Mutlak Tidak Buta Warna</a>
                 @endif
                 <ul class="mt-2 text-info" style="font-size: 11px;">
                     <li>Download template surat pernyataan SPTJM <a href="{{ asset('SPTJM.docx') }}" class="text-danger">Link Download</a></li>
