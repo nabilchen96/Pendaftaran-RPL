@@ -70,15 +70,7 @@
                                             Rp {{ number_format($item->biaya, 2, ',', '.') }}
                                         </td>
                                         <td>
-                                            <a data-toggle="modal" data-target="#modal" data-bs-id='{{ $item->id }}'
-                                                data-bs-jadwal='{{ $item->jadwal }}'
-                                                data-bs-tanggal_mulai='{{ $item->tanggal_mulai }}'
-                                                data-bs-tanggal_selesai='{{ $item->tanggal_selesai }}'
-                                                data-bs-keterangan='{{ $item->keterangan }}'
-                                                data-bs-biaya='{{ $item->biaya }}'
-                                                data-bs-kategori='{{ $item->kategori }}' href="javascript:void(0)">
-                                                <i style="font-size: 1.5rem;" class="text-success bi bi-grid"></i>
-                                            </a>
+                                            
                                         </td>
                                         <td>
                                             <a href="javascript:void(0)" onclick="hapusData('{{ $item->id }}')">

@@ -62,7 +62,7 @@
                             <form id="formLogin">
                                 <div class="form-group first">
                                     <label for="username">Email</label>
-                                    <input type="text" class="form-control" placeholder="your-email@gmail.com"
+                                    <input type="email" class="form-control" placeholder="your-email@gmail.com"
                                         id="email" name="email" required>
                                 </div>
                                 <div class="form-group first">
