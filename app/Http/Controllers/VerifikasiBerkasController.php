@@ -83,6 +83,8 @@ class VerifikasiBerkasController extends Controller
 
     public function update(Request $request){
 
+        // dd('tes');
+
         $validator = Validator::make($request->all(), [
             'id'            => 'required',
             'status_berkas' => 'required'
@@ -120,7 +122,9 @@ class VerifikasiBerkasController extends Controller
                         ->where('j.id', '>', $catar->tahapan_id)
                         ->select(
                             'j.id',
-                            'j.biaya'
+                            'j.biaya', 
+                            'j.tanggal_selesai',
+                            'j.jadwal'
                         )
                         ->first();
 
@@ -132,8 +136,10 @@ class VerifikasiBerkasController extends Controller
 
                 try{
 
+                    
                     $tahapan_id = @$jadwal->id;
                     
+                    // dd($tahapan_id ?? $catar->tahapan_id);
                     //update tahapan catar
                     $data = DB::table('catars')
                     ->where('id', $catar->id)
@@ -144,33 +150,37 @@ class VerifikasiBerkasController extends Controller
                     ]);
 
                     // die;
+                    // dd('tes');
         
                     //create va jika tahapan seleksi memiliki biaya
                     if(@$jadwal->biaya != '0' || @$jadwal->biaya != null){
 
-                        // //CREATE VA TXT
-                        // $nama_file = "89684".time().$catar->no_pendaftaran.".txt";
-                        // $isi_file = "".$catar->no_va."|||IDR|".$catar->name."|-|".$catar->nama_prodi."|".@$jadwal->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
+                        // dd($jadwal);
+
+                        //CREATE VA TXT
+                        $nama_file = "89684".time().$catar->no_pendaftaran.".txt";
+$isi_file = "".$catar->no_va."|||IDR|".$catar->name."|-|".$catar->nama_prodi."|".@$jadwal->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
 
 
-                        // // Mendapatkan path ke direktori "asset"
-                        // $directory = public_path('va_txt');
+                        // Mendapatkan path ke direktori "asset"
+                        $directory = public_path('va_txt');
 
-                        // // Membuat direktori jika belum ada
-                        // if (!file_exists($directory)) {
-                        //     mkdir($directory, 0777, true);
-                        // }
+                        // Membuat direktori jika belum ada
+                        if (!file_exists($directory)) {
+                            mkdir($directory, 0777, true);
+                        }
 
-                        // // Mendapatkan path lengkap ke file yang akan dibuat
-                        // $path = $directory . '/' . $nama_file;
+                        // Mendapatkan path lengkap ke file yang akan dibuat
+                        $path = $directory . '/' . $nama_file;
 
-                        // // Menulis isi ke dalam file
-                        // file_put_contents($path, $isi_file);
+                        // Menulis isi ke dalam file
+                        file_put_contents($path, $isi_file);
 
 
-                        // $otherController = new UploadTXTController();
-                        // $otherController->uploadVA($nama_file);
+                        $otherController = new UploadTXTController();
+                        $otherController->uploadVA($nama_file);
 
+                        // dd('tes');
         
                         //CREATE VA
                         DB::table('virtual_accounts')->insert([
@@ -178,6 +188,8 @@ class VerifikasiBerkasController extends Controller
                             'tahapan_id'    => $tahapan_id ?? $catar->tahapan_id,
                             'created_at'    => date('Y-m-d h:i:s')
                         ]);
+
+
                     }
 
                     DB::commit();

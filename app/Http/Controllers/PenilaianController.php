@@ -74,7 +74,9 @@ class PenilaianController extends Controller
                     ->where('j.id', '>', $catar->tahapan_id)
                     ->select(
                         'j.id',
-                        'j.biaya'
+                        'j.biaya', 
+                        'j.tanggal_selesai', 
+                        'j.jadwal'
                     )
                     ->first();
 

@@ -174,8 +174,8 @@
                 </div>
                 <div class="col-lg-6">
                     <img id="img-fluid" class="h-auto mw-100"
-                        src="{{ asset('slider2.jpg') }}"
-                        {{-- src="http://api.elements.buildwithangga.com/storage/files/2/assets/Header/Header2/Header-2-1.png" --}}
+                        {{-- src="{{ asset('slider2.jpg') }}" --}}
+                        src="http://api.elements.buildwithangga.com/storage/files/2/assets/Header/Header2/Header-2-1.png"
                         alt="" />
                 </div>
             </div>
