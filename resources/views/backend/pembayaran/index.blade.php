@@ -71,6 +71,7 @@
                                     {{-- <th class="bg-dark text-white">Update Terakhir</th> --}}
                                     @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Keuangan')
                                         <th class="bg-dark text-white">Konfirmasi</th>
+                                        <th class="bg-dark text-white">Aktivasi VA</th>
                                     @endif
                                 </tr>
                             </thead>
@@ -127,6 +128,12 @@
                                                             class="text-success bi bi-check-circle-fill"></i>
                                                     </a>
                                                 @endif
+                                            </td>
+                                            <td class="text-center">
+                                                <a href="{{ url('aktivasi-va') }}/{{ $item->va_id }}">
+                                                    <i style="font-size: 1.5rem;"
+                                                        class="text-primary bi bi-check-circle-fill"></i>
+                                                </a>
                                             </td>
                                         @endif
                                     </tr>

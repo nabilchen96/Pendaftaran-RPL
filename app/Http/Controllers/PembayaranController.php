@@ -124,4 +124,50 @@ class PembayaranController extends Controller
         return response()->json($data);
 
     }
+
+    public function aktivasiVA($id){
+        
+        $data = DB::table('virtual_accounts as va')
+                ->join('catars as c', 'c.id', '=', 'va.catar_id')
+                ->join('prodis as p', 'p.id', '=', 'prodi_id')
+                ->join('users as u', 'u.id', '=', 'c.user_id')
+                ->join('jadwals as j', 'j.id', '=', 'c.tahapan_id')
+                ->select(
+                    'c.no_pendaftaran', 
+                    'c.no_va', 
+                    'u.name',
+                    'p.nama_prodi', 
+                    'c.tahapan_id', 
+                    'j.tanggal_selesai', 
+                    'j.biaya',
+                    'j.jadwal'
+                )
+                ->where('va.id', $id)
+                ->first();
+        
+        //CREATE VA TXT
+        $nama_file = "89684".time().$data->no_pendaftaran.".txt";
+$isi_file = "".$data->no_va."|||IDR|".$data->name."|-|".$data->nama_prodi."|".@$data->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($data->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$data->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
+        
+        
+        // Mendapatkan path ke direktori "asset"
+        $directory = public_path('va_txt');
+
+        // Membuat direktori jika belum ada
+        if (!file_exists($directory)) {
+            mkdir($directory, 0777, true);
+        }
+
+        // Mendapatkan path lengkap ke file yang akan dibuat
+        $path = $directory . '/' . $nama_file;
+
+        // Menulis isi ke dalam file
+        file_put_contents($path, $isi_file);
+
+
+        $otherController = new UploadTXTController();
+        $otherController->uploadVA($nama_file);
+
+        return back();
+    }
 }

@@ -98,6 +98,9 @@ Route::group(['middleware' => 'auth'], function () {
     //PEMBAYRAN
     Route::get('/pembayaran', 'App\Http\Controllers\PembayaranController@index');
 
+    //AKTIVASI VA
+    Route::get('/aktivasi-va/{id}', 'App\Http\Controllers\PembayaranController@aktivasiVA');
+
     //STORE BUKTI BAYAR
     Route::post('/store-bukti-bayar', 'App\Http\Controllers\PembayaranController@storeBuktiBayar');
 
