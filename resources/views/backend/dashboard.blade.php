@@ -83,9 +83,7 @@
                             </p>
                         @elseif($pembayaran->status == 3)
                             <p class="mt-3">
-                                Status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> belum dikonfirmasi. Anda perlu
-                                membayar
-                                sisanya untuk masuk ke tahap selanjutnya. Jika Anda ingin mengupload ulang bukti bayar,
+                                Status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> belum dikonfirmasi, karena anda masih kurang bayar sebesar Rp {{ number_format($pembayaran->kurang_bayar) }}. Jika Anda ingin mengupload ulang bukti bayar,
                                 silahkan klik <a data-toggle="modal" data-target="#modal" href="#">Upload Bukti
                                     Bayar</a>
                             </p>
