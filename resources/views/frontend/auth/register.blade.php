@@ -41,6 +41,7 @@
                 $is_buka = DB::table('jadwals as j')
                             ->join('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
                             ->where('ta.status', 'Aktif')
+                            ->where('ta.status_pendaftaran', 'Aktif')
                             ->count();
 
             ?>

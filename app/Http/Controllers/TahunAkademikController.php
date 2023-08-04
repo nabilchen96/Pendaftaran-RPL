@@ -30,7 +30,8 @@ class TahunAkademikController extends Controller
         DB::table('tahun_akademiks')->insert([
 
             'tahun'     => $request->tahun,
-            'status'    => $request->status
+            'status'    => $request->status, 
+            'status_pendaftaran'    => $request->status_pendaftaran
             
         ]);
 
@@ -69,7 +70,8 @@ class TahunAkademikController extends Controller
 
         $update = DB::table('tahun_akademiks')->where('id', $request->id)->update([
             'tahun'     => $request->tahun,
-            'status'    => $request->status
+            'status'    => $request->status, 
+            'status_pendaftaran'    => $request->status_pendaftaran
         ]);        
 
         if($update){

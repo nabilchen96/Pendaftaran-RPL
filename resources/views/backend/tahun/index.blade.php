@@ -42,6 +42,7 @@
                                     <th class="bg-dark text-white" width="5%">No</th>
                                     <th class="bg-dark text-white">Tahun</th>
                                     <th class="bg-dark text-white">Status</th>
+                                    <th class="bg-dark text-white">Pendaftaran</th>
                                     <th class="bg-dark text-white" width="5%"></th>
                                     <th class="bg-dark text-white" width="5%"></th>
                                 </tr>
@@ -74,7 +75,13 @@
                                 <option>Tidak Aktif</option>
                             </select>
                         </div>
-                        
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Apakah Bisa Melakukan Pendaftaran?</label>
+                            <select name="status_pendaftaran" class="form-control" id="status_pendaftaran" required>
+                                <option>Aktif</option>
+                                <option>Tidak Aktif</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="modal-footer p-3">
                         <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">Close</button>
@@ -111,7 +118,9 @@
                     {
                         data: "status"
                     },
-                    
+                    {
+                        data: "status_pendaftaran"
+                    },
                     {
                         render: function(data, type, row, meta) {
                             return `<a data-toggle="modal" data-target="#modal"
@@ -150,6 +159,7 @@
                 modal.find('#id').val(cokData[0].id)
                 modal.find('#tahun').val(cokData[0].tahun)
                 modal.find('#status').val(cokData[0].status)
+                modal.find('#status_pendaftaran').val(cokData[0].status_pendaftaran)
             }
         })
 
