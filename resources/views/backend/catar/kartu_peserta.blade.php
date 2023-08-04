@@ -70,22 +70,22 @@
                         <tr>
                             <td style="vertical-align: top;">No. Formulir</td>
                             <td>:</td>
-                            <td>{{ $data->no_pendaftaran }}</td>
+                            <td>{{ @$data->no_pendaftaran }}</td>
                         </tr>
                         <tr>
                             <td style="vertical-align: top;">No. KTP/NIK</td>
                             <td>:</td>
-                            <td>{{ $data->nik }}</td>
+                            <td>{{ @$data->nik }}</td>
                         </tr>
                         <tr>
                             <td style="vertical-align: top;">Nama Peserta</td>
                             <td>:</td>
-                            <td>{{ $data->name }}</td>
+                            <td>{{ @$data->name }}</td>
                         </tr>
                         <tr>
                             <td style="vertical-align: top;">Jenis Kelamin</td>
                             <td>:</td>
-                            <td>{{ $data->jenis_kelamin }}</td>
+                            <td>{{ @$data->jenis_kelamin }}</td>
                         </tr>
                         <tr>
                             <td style="vertical-align: top;">Sekolah Tujuan</td>
@@ -95,7 +95,7 @@
                         <tr>
                             <td style="vertical-align: top;">Program Studi Tujuan</td>
                             <td>:</td>
-                            <td>{{ $data->nama_prodi }}</td>
+                            <td>{{ @$data->nama_prodi }}</td>
                         </tr>
                         <tr>
                             <td style="vertical-align: top;">Jalur</td>
@@ -149,22 +149,22 @@
                         <tr>
                             <td style="vertical-align: top;">No. Formulir</td>
                             <td>:</td>
-                            <td>{{ $data->no_pendaftaran }}</td>
+                            <td>{{ @$data->no_pendaftaran }}</td>
                         </tr>
                         <tr>
                             <td style="vertical-align: top;">No. KTP/NIK</td>
                             <td>:</td>
-                            <td>{{ $data->nik }}</td>
+                            <td>{{ @$data->nik }}</td>
                         </tr>
                         <tr>
                             <td style="vertical-align: top;">Nama Peserta</td>
                             <td>:</td>
-                            <td>{{ $data->name }}</td>
+                            <td>{{ @$data->name }}</td>
                         </tr>
                         <tr>
                             <td style="vertical-align: top;">Jenis Kelamin</td>
                             <td>:</td>
-                            <td>{{ $data->jenis_kelamin }}</td>
+                            <td>{{ @$data->jenis_kelamin }}</td>
                         </tr>
                         <tr>
                             <td style="vertical-align: top;">Sekolah Tujuan</td>
@@ -174,7 +174,7 @@
                         <tr>
                             <td style="vertical-align: top;">Program Studi Tujuan</td>
                             <td>:</td>
-                            <td>{{ $data->nama_prodi }}</td>
+                            <td>{{ @$data->nama_prodi }}</td>
                         </tr>
                         <tr>
                             <td style="vertical-align: top;">Jalur</td>
