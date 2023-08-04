@@ -49,7 +49,11 @@
                         <p class="mt-3">
                             Anda saat ini berada pada tahap <b>{{ $pembayaran->jadwal }}</b>.
                             Silahkan mempersiapkan syarat dan ketentuan yang ada pada pengumuman sipencatar mandiri Politeknik Penerangan Palembang
-                            di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
+                            di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>. Silahkan mengunduh dan mengisi 
+                            <a target="_blank" href="https://docs.google.com/document/d/1pP5ggj5q0fQQr_J_rT29C_GSgfc9JKz9/edit?usp=sharing&ouid=107546405099012563425&rtpof=true&sd=true">
+                                file Surat Pernyataan Persetujuan Kesehatan Calon Taruna.
+                            </a>
+                            Dan dibawa sewaktu mengikuti tes kesehatan
                         </p>
                         <hr>
                         <h3>Informasi Pembayaran</h3>

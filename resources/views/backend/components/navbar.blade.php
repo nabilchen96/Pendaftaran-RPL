@@ -87,6 +87,12 @@
                     <span class="menu-title" style="margin-top: 7px;">Data Catar</span>
                 </a>
             </li>  
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url('kartu-peserta') }}/{{ Auth::id() }}">
+                    <i class="bi bi-file-earmark-text menu-icon"></i>
+                    <span class="menu-title" style="margin-top: 7px;">Kartu Peserta</span>
+                </a>
+            </li>
         @endif
     </ul>
 </nav>

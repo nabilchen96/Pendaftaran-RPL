@@ -68,6 +68,7 @@ Route::group(['middleware' => 'auth'], function () {
     //DATA CATAR
     Route::get('/catar', 'App\Http\Controllers\CatarController@index');
     Route::get('/data-catar', 'App\Http\Controllers\CatarController@data');
+    Route::get('/kartu-peserta/{id}', 'App\Http\Controllers\CatarController@kartuPeserta');
 
     //BIODATA CATAR
     Route::post('/store-biodata-catar', 'App\Http\Controllers\CatarController@storeBiodata');

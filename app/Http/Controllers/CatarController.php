@@ -10,6 +10,8 @@ use App\Models\User;
 use Auth;
 use File;
 use Illuminate\Support\Facades\Validator;
+use PDF; //library pdf
+
 
 
 class CatarController extends Controller
@@ -274,5 +276,31 @@ class CatarController extends Controller
         }
 
         return response()->json($data);
+    }
+
+    public function kartuPeserta($id){
+
+        $data = DB::table('users as u')
+                ->join('catars as c', 'c.user_id', '=', 'u.id')
+                ->join('prodis as p', 'p.id', '=', 'c.prodi_id')
+                ->where('u.id', $id)
+                ->select(
+                    'u.name', 
+                    'c.*', 
+                    'p.nama_prodi', 
+                )
+                ->first();
+
+                // dd($data);
+
+        $data = PDF::loadview('backend.catar.kartu_peserta', ['data' => $data]);
+        // $panitia = PDF::loadview('backend.catar.kartu_peserta', ['data' => $data, 'salinan' => 'Panitia']);
+
+        // $peserta->addPage($panitia->output());
+        
+        //mendownload laporan.pdf
+    	return $data->download('laporan.pdf');
+        // return $peserta->stream('Kartu Peserta.pdf');
+
     }
 }
