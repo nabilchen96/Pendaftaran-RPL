@@ -299,7 +299,7 @@ class CatarController extends Controller
         // $peserta->addPage($panitia->output());
         
         //mendownload laporan.pdf
-    	return $data->download('laporan.pdf');
+    	return $data->download('Kartu Peserta.pdf');
         // return $peserta->stream('Kartu Peserta.pdf');
 
     }
