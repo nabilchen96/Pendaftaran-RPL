@@ -150,15 +150,38 @@ class UploadTXTController extends Controller
         // $no_va = array();
 
         foreach ($filtered_data as $data) {
+
+            $data_array = [
+                "NTRF", 
+                "NMSC"
+            ];
             
-            $text = str_replace("NTRF", "", $data[0]);
+            $text = str_replace($data_array, "", $data[0]);
             $pos_c = strpos($text, 'C');
 
             if ($pos_c !== false) {
                 // Memisahkan tanggal dan nominal transfer
                 $tanggal = substr($text, 0, 6);
-                $nominal = substr($text, $pos_c + 1, 6);
-
+                
+                // Mencari posisi awal nominal setelah huruf 'C'
+                $pos_nominal = $pos_c + 1;
+                
+                // Mencari posisi akhir nominal sebelum huruf 'C' berikutnya (jika ada)
+                $pos_c_next = strpos($text, 'C', $pos_c + 1);
+                if ($pos_c_next !== false) {
+                    $panjang_nominal = $pos_c_next - $pos_nominal;
+                } else {
+                    // Jika tidak ada huruf 'C' berikutnya, artinya nominal berakhir di akhir teks
+                    $panjang_nominal = strlen($text) - $pos_nominal;
+                }
+                
+                // Mengambil nominal dari teks menggunakan panjang nominal yang sudah didapatkan
+                $nominal = substr($text, $pos_nominal, $panjang_nominal);
+                
+                // Jika panjang nominal kurang dari 6, tambahkan nol di depannya
+                if (strlen($nominal) < 6) {
+                    $nominal = str_pad($nominal, 6, '0', STR_PAD_LEFT);
+                }
             } else {
                 echo "Format teks tidak sesuai.";
                 exit();
@@ -177,7 +200,7 @@ class UploadTXTController extends Controller
 
             // Menampilkan hasil
             // echo "Tanggal: " . $tanggal . "<br>";
-            // echo "Nominal Transfer: " . $nominal . "<br>";
+            // echo "Nominal Transfer: " .@number_format($nominal). "<br>";
             // echo "Virtual Number: " . $result . "<br><br>";
             $detail_va[] = [
                 'tanggal'   => $tanggal, 
@@ -185,6 +208,8 @@ class UploadTXTController extends Controller
                 'no_va'     => str_replace("\r", "", $result)
             ];
         }
+
+        // die;
 
         $data = DB::table('catars as c')
             ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'c.tahun_akademik_id')
