@@ -236,43 +236,27 @@ class UploadTXTController extends Controller
 
                     if($value['nominal'] == $item->biaya){
 
-                        if(date('d-m-Y', strtotime($item->updated_at)) != date('d-m-Y', strtotime(now()))){
+                        //jika jumlah bayar sama
+                        DB::table('virtual_accounts as va')
+                        ->where('va.id', $item->va_id)
+                        ->update([
+                            'status'        => '2',
+                            'kurang_bayar'  => 0,
+                            'updated_at'    => now(),
 
-                            //jika jumlah bayar sama
-                            DB::table('virtual_accounts as va')
-                            ->where('va.id', $item->va_id)
-                            ->update([
-                                'status'        => '2',
-                                'kurang_bayar'  => 0,
-                                'updated_at'    => now(),
-    
-                            ]);
-                        }else{
-
-                            echo $value['no_va'].'<br>';
-                            echo $value['nominal'].'<br>';
-                            echo $item->updated_at.'<br>';
-                        }
+                        ]);
 
                     }elseif($value['nominal'] > $item->biaya){
 
-                        if(date('d-m-Y', strtotime($item->updated_at)) != date('d-m-Y', strtotime(now()))){
+                        //jika jumlah bayar lebih
+                        DB::table('virtual_accounts as va')
+                        ->where('va.id', $item->va_id)
+                        ->update([
+                            'status'        => '2',
+                            'kurang_bayar'  => 0,
+                            'updated_at'    => now(),
 
-                            //jika jumlah bayar lebih
-                            DB::table('virtual_accounts as va')
-                            ->where('va.id', $item->va_id)
-                            ->update([
-                                'status'        => '2',
-                                'kurang_bayar'  => 0,
-                                'updated_at'    => now(),
-    
-                            ]);
-                        }else{
-                            echo $value['no_va'].'<br>';
-                            echo $value['nominal'].'<br>';
-                            echo $item->updated_at.'<br>';
-                        }
-
+                        ]);
 
                     }elseif($value['nominal'] < $item->biaya){
 
@@ -317,14 +301,14 @@ class UploadTXTController extends Controller
                             }
                         }
 
-
                     }
 
-                    // echo $item->no_va.'<br>';
+                    // echo $value['nominal'].'<br>';
                 }
 
             }
         }
+        // die;
 
     }
 }
