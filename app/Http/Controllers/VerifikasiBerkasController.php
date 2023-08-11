@@ -114,6 +114,8 @@ class VerifikasiBerkasController extends Controller
 
                         // dd($catar);
 
+            $tahapanLama = $catar->tahapan_id;
+
             //get data jadwal
             $jadwal = DB::table('jadwals as j')
                         ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
@@ -126,6 +128,7 @@ class VerifikasiBerkasController extends Controller
                             'j.tanggal_selesai',
                             'j.jadwal'
                         )
+                        ->where('j.biaya', '==', 0)
                         ->first();
 
                         // dd($jadwal);
@@ -140,7 +143,7 @@ class VerifikasiBerkasController extends Controller
                     $tahapan_id = @$jadwal->id;
                     
                     // dd($tahapan_id ?? $catar->tahapan_id);
-                    //update tahapan catar
+                    // update tahapan catar
                     $data = DB::table('catars')
                     ->where('id', $catar->id)
                     ->update([
@@ -149,17 +152,30 @@ class VerifikasiBerkasController extends Controller
                         'tahapan_id'     => $tahapan_id ?? $catar->tahapan_id
                     ]);
 
-                    // die;
-                    // dd('tes');
+                    $jadwal2 = DB::table('jadwals as j')
+                        ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                        ->where('ta.status', 'Aktif')
+                        ->where('j.Kategori', 'Seleksi')
+                        ->where('j.id', '>', $tahapanLama)
+                        ->select(
+                            'j.id',
+                            'j.biaya', 
+                            'j.tanggal_selesai',
+                            'j.jadwal'
+                        )
+                        ->first();
+
+                        // dd($jadwal2);
+
         
                     //create va jika tahapan seleksi memiliki biaya
-                    if(@$jadwal->biaya != '0' || @$jadwal->biaya != null){
+                    if(@$jadwal2->biaya != '0' || @$jadwal2->biaya != null){
 
                         // dd($jadwal);
 
                         //CREATE VA TXT
                         $nama_file = "89684".time().$catar->no_pendaftaran.".txt";
-$isi_file = "".$catar->no_va."|||IDR|".$catar->name."|-|".$catar->nama_prodi."|".@$jadwal->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
+$isi_file = "".$catar->no_va."|||IDR|".$catar->name."|-|".$catar->nama_prodi."|".@$jadwal2->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal2->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal2->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
 
 
                         // Mendapatkan path ke direktori "asset"
@@ -185,7 +201,7 @@ $isi_file = "".$catar->no_va."|||IDR|".$catar->name."|-|".$catar->nama_prodi."|"
                         //CREATE VA
                         DB::table('virtual_accounts')->insert([
                             'catar_id'      => $request->id,
-                            'tahapan_id'    => $tahapan_id ?? $catar->tahapan_id,
+                            'tahapan_id'    => @$jadwal2->id ?? $catar->tahapan_id,
                             'created_at'    => date('Y-m-d h:i:s')
                         ]);
 

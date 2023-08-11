@@ -29,6 +29,7 @@ class PenilaianController extends Controller
                 )
                 ->whereNotIn('j.jadwal', $daftar)
                 ->where('ta.status', 'Aktif')
+                ->where('j.biaya', '==', 0)
                 ->get();
 
                 // dd($data);
@@ -66,6 +67,9 @@ class PenilaianController extends Controller
         
         $catar = Catar::find($request->id_catar);
 
+        // dd($catar);
+        $jadwalLama = $catar->tahapan_id;
+
         //get data jadwal
         $jadwal = DB::table('jadwals as j')
                     ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
@@ -78,7 +82,10 @@ class PenilaianController extends Controller
                         'j.tanggal_selesai', 
                         'j.jadwal'
                     )
+                    ->where('j.biaya', '==', 0)
                     ->first();
+
+        // dd($jadwal);
 
         // dd(@$jadwal->id ?? $catar->tahapan_id);
         // dd(@$jadwal->biaya != null);
@@ -106,13 +113,30 @@ class PenilaianController extends Controller
                 ]);
             }
 
+            //get data jadwal
+            $jadwal2 = DB::table('jadwals as j')
+                    ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                    ->where('ta.status', 'Aktif')
+                    ->where('j.Kategori', 'Seleksi')
+                    ->where('j.id', '>', $jadwalLama)
+                    ->select(
+                        'j.id',
+                        'j.biaya', 
+                        'j.tanggal_selesai', 
+                        'j.jadwal'
+                    )
+                    ->first();
+
+                    // dd($jadwalLama);
+                    // dd(@$jadwal2->id);
+
             //create va jika tahapan seleksi memiliki biaya
-            if(@$jadwal->biaya != null && @$jadwal->biaya != '0'){
+            if(@$jadwal2->biaya != null && @$jadwal2->biaya != '0'){
         
                 //CREATE VA
                 DB::table('virtual_accounts')->insert([
                     'catar_id'      => $request->id_catar,
-                    'tahapan_id'    => @$jadwal->id,
+                    'tahapan_id'    => $jadwal2->id,
                     'created_at'    => date('Y-m-d h:i:s')
                 ]);
             }
