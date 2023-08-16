@@ -29,7 +29,7 @@ class PenilaianController extends Controller
                 )
                 ->whereNotIn('j.jadwal', $daftar)
                 ->where('ta.status', 'Aktif')
-                ->where('j.biaya', '==', 0)
+                // ->where('j.biaya', '==', 0)
                 ->get();
 
                 // dd($data);
@@ -82,7 +82,7 @@ class PenilaianController extends Controller
                         'j.tanggal_selesai', 
                         'j.jadwal'
                     )
-                    ->where('j.biaya', '==', 0)
+                    // ->where('j.biaya', '==', 0)
                     ->first();
 
         // dd($jadwal);
@@ -132,6 +132,28 @@ class PenilaianController extends Controller
 
             //create va jika tahapan seleksi memiliki biaya
             if(@$jadwal2->biaya != null && @$jadwal2->biaya != '0'){
+
+                //CREATE VA TXT
+                $nama_file = "89684".time().$catar->no_pendaftaran.".txt";
+                $isi_file = "".$catar->no_va."|||IDR|".$catar->name."|-|".$catar->nama_prodi."|".@$jadwal2->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal2->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal2->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
+                
+                // Mendapatkan path ke direktori "asset"
+                $directory = public_path('va_txt');
+
+                // Membuat direktori jika belum ada
+                if (!file_exists($directory)) {
+                    mkdir($directory, 0777, true);
+                }
+
+                // Mendapatkan path lengkap ke file yang akan dibuat
+                $path = $directory . '/' . $nama_file;
+
+                // Menulis isi ke dalam file
+                file_put_contents($path, $isi_file);
+
+
+                $otherController = new UploadTXTController();
+                $otherController->uploadVA($nama_file);
         
                 //CREATE VA
                 DB::table('virtual_accounts')->insert([

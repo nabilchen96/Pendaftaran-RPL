@@ -175,7 +175,7 @@ class VerifikasiBerkasController extends Controller
 
                         //CREATE VA TXT
                         $nama_file = "89684".time().$catar->no_pendaftaran.".txt";
-$isi_file = "".$catar->no_va."|||IDR|".$catar->name."|-|".$catar->nama_prodi."|".@$jadwal2->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal2->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal2->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
+    $isi_file = "".$catar->no_va."|||IDR|".$catar->name."|-|".$catar->nama_prodi."|".@$jadwal2->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal2->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal2->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
 
 
                         // Mendapatkan path ke direktori "asset"
