@@ -17,6 +17,7 @@ class SeleksiController extends Controller
                         'j.id as jadwal_id'
                     )
                     ->where('ta.status', 'Aktif')
+                    ->where('j.biaya', '==', 0)
                     ->get();
 
         // dd($data);
