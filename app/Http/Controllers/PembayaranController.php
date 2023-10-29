@@ -130,22 +130,28 @@ class PembayaranController extends Controller
     public function aktivasiVA($id){
         
         $data = DB::table('virtual_accounts as va')
-                ->join('catars as c', 'c.id', '=', 'va.catar_id')
-                ->join('prodis as p', 'p.id', '=', 'prodi_id')
-                ->join('users as u', 'u.id', '=', 'c.user_id')
-                ->join('jadwals as j', 'j.id', '=', 'c.tahapan_id')
+                ->leftjoin('catars as c', 'c.id', '=', 'va.catar_id')
+                ->leftjoin('prodis as p', 'p.id', '=', 'prodi_id')
+                ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
+                // ->leftjoin('jadwals as j', 'j.id', '=', 'c.tahapan_id')
+                ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'c.tahun_akademik_id')
+                ->leftjoin('jadwals as j', 'j.tahun_akademik_id', '=', 'ta.id')
+                ->where('ta.status', 'Aktif')
                 ->select(
                     'c.no_pendaftaran', 
                     'c.no_va', 
                     'u.name',
                     'p.nama_prodi', 
                     'c.tahapan_id', 
+                    'j.tanggal_mulai',
                     'j.tanggal_selesai', 
                     'j.biaya',
                     'j.jadwal'
                 )
                 ->where('va.id', $id)
                 ->first();
+
+                // dd($data);
         
         //CREATE VA TXT
         $nama_file = "89684".time().$data->no_pendaftaran.".txt";
