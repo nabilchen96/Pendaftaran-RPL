@@ -29,7 +29,7 @@ class PembayaranController extends Controller
                 ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
                 ->leftjoin('jadwals as j', 'j.id', '=', 'va.tahapan_id')
                 ->leftjoin('prodis as p', 'p.id', '=', 'c.prodi_id')
-                ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'c.tahun_akademik_id')
                 ->where('ta.status', 'Aktif')
                 ->select(
                     'c.*',
@@ -52,6 +52,8 @@ class PembayaranController extends Controller
 
             $data = $data->get();
         }
+
+        // dd($data);
 
         return view('backend.pembayaran.index', [
             'data'  => $data

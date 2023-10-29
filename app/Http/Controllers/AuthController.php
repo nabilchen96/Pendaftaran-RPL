@@ -129,6 +129,7 @@ class AuthController extends Controller
                 //GET TAHAPAN
                 $tahapan = DB::table('jadwals as a')
                             ->join('tahun_akademiks as ta', 'ta.id', '=', 'a.tahun_akademik_id')
+                            ->where('ta.status', 'Aktif')
                             ->select(
                                 'a.id',
                                 'a.tahun_akademik_id',
