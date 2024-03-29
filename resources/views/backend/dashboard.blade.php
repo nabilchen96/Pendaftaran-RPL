@@ -48,9 +48,11 @@
                         <h3>Informasi Seleksi</h3>
                         <p class="mt-3">
                             Anda saat ini berada pada tahap <b>{{ $pembayaran->jadwal }}</b>.
-                            Silahkan mempersiapkan syarat dan ketentuan yang ada pada pengumuman sipencatar mandiri Politeknik Penerangan Palembang
-                            di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>. Silahkan mengunduh dan mengisi 
-                            <a target="_blank" href="https://docs.google.com/document/d/1pP5ggj5q0fQQr_J_rT29C_GSgfc9JKz9/edit?usp=sharing&ouid=107546405099012563425&rtpof=true&sd=true">
+                            Silahkan mempersiapkan syarat dan ketentuan yang ada pada pengumuman sipencatar mandiri
+                            Politeknik Penerangan Palembang
+                            di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>. Silahkan mengunduh dan mengisi
+                            <a target="_blank"
+                                href="https://docs.google.com/document/d/1pP5ggj5q0fQQr_J_rT29C_GSgfc9JKz9/edit?usp=sharing&ouid=107546405099012563425&rtpof=true&sd=true">
                                 file Surat Pernyataan Persetujuan Kesehatan Calon Taruna.
                             </a>
                             Dan dibawa sewaktu mengikuti tes kesehatan
@@ -60,7 +62,8 @@
                         @if ($pembayaran->status == 0)
                             <p class="mt-3">
                                 Silahkan melakukan pembayaran <b>biaya {{ $pembayaran->jadwal }}</b> sebesar
-                                <b>Rp {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> melalui Mandiri Virtual Account.
+                                <b>Rp {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> melalui Mandiri Virtual
+                                Account.
                                 Nomor Virtual Account anda adalah: <b>{{ $pembayaran->no_va }}</b>.
                                 {{-- Pembayaran dapat
                                 dilaksanakan mulai tanggal <b>{{ @$pembayaran->tanggal_mulai }} pukul 12:01 s/d
@@ -72,22 +75,26 @@
                             </p>
                         @elseif($pembayaran->status == 1)
                             <p class="mt-3">
-                                Terimakasih telah melakukan konfirmasi pembayaran <b>biaya {{ $pembayaran->jadwal }}</b>. Pembayaran otomatis dikonfirmasi 1x24 jam.
+                                Terimakasih telah melakukan konfirmasi pembayaran <b>biaya {{ $pembayaran->jadwal }}</b>.
+                                Pembayaran otomatis dikonfirmasi 1x24 jam.
                                 Jika Anda ingin mengupload ulang bukti bayar, silahkan klik <a data-toggle="modal"
                                     data-target="#modal" href="#">Upload Ulang</a>
                             </p>
                         @elseif($pembayaran->status == 2)
                             <p class="mt-3">
-                                Terimakasih, status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> anda sebesar <b>Rp {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> telah dikonfirmasi.
+                                Terimakasih, status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> anda sebesar <b>Rp
+                                    {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> telah dikonfirmasi.
                                 @if ($pembayaran->jadwal == 'Pendaftaran (tahap I Seleksi Administrasi)')
                                     Silahkan mengisi kelengkapan data dan berkas di menu data catar
-                                @else 
+                                @else
                                     Silahkan mengikuti tata cara seleksi yang ada di pengumuman
                                 @endif
                             </p>
                         @elseif($pembayaran->status == 3)
                             <p class="mt-3">
-                                Status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> belum dikonfirmasi, karena anda masih kurang bayar sebesar Rp {{ number_format($pembayaran->kurang_bayar) }}. Jika Anda ingin mengupload ulang bukti bayar,
+                                Status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> belum dikonfirmasi, karena anda
+                                masih kurang bayar sebesar Rp {{ number_format($pembayaran->kurang_bayar) }}. Jika Anda
+                                ingin mengupload ulang bukti bayar,
                                 silahkan klik <a data-toggle="modal" data-target="#modal" href="#">Upload Bukti
                                     Bayar</a>
                             </p>
@@ -110,6 +117,13 @@
                     </div>
                 </div>
             </div>
+            <div class="col-lg-12 mb-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <div id="statistikPendaftar"></div>
+                    </div>
+                </div>
+            </div>
         @endif
         <div class="col-lg-12">
             <div class="card shadow">
@@ -127,10 +141,7 @@
                             <tbody>
                                 <?php
                                 
-                                $jadwal = DB::table('jadwals as j')
-                                    ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
-                                    ->where('ta.status', 'Aktif')
-                                    ->get();
+                                $jadwal = DB::table('jadwals as j')->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')->where('ta.status', 'Aktif')->get();
                                 
                                 ?>
                                 @foreach ($jadwal as $item)
@@ -235,6 +246,19 @@
             statusPendaftar(jadwal, total_catar)
         })
 
+        axios.get('/statistik-pendaftar').then(function(res) {
+
+            let tanggal = res.data.map(function(e) {
+                return e.created_date
+            })
+
+            let total_pendaftar = res.data.map(function(e) {
+                return e.total_pendaftar
+            })
+
+            statistikPendaftar(tanggal, total_pendaftar)
+        })
+
         function pilihanProdi(prodi, total) {
             Highcharts.chart('prodiPilihan', {
                 chart: {
@@ -316,6 +340,49 @@
                 series: [{
                     name: 'Tahapan',
                     data: total_catar
+
+                }]
+            });
+        }
+
+        function statistikPendaftar(tanggal, total_pendaftar) {
+            Highcharts.chart('statistikPendaftar', {
+                chart: {
+                    type: 'line'
+                },
+                title: {
+                    text: 'Statistik Pendaftar'
+                },
+                subtitle: {
+                    text: 'Politeknik Penerbangan Palembang'
+                },
+                xAxis: {
+                    categories: tanggal,
+                    crosshair: true
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: ''
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                        '<td style="padding:0"><b>{point.y:.1f} mm</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                plotOptions: {
+                    column: {
+                        pointPadding: 0.2,
+                        borderWidth: 0
+                    }
+                },
+                series: [{
+                    name: 'Statistik Pendaftar Harian',
+                    data: total_pendaftar
 
                 }]
             });

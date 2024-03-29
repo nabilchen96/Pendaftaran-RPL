@@ -46,6 +46,7 @@
                                     <th class="bg-dark text-white">Name</th>
                                     <th class="bg-dark text-white">Email</th>
                                     <th class="bg-dark text-white">Role</th>
+                                    <th class="bg-dark text-white">Created At</th>
                                     <th class="bg-dark text-white" width="5%"></th>
                                     <th class="bg-dark text-white" width="5%"></th>
                                 </tr>
@@ -146,7 +147,9 @@
                             return `${row.role}`
                         }
                     },
-                    
+                    {
+                        data: 'created_at'
+                    },
                     {
                         render: function(data, type, row, meta) {
                             return `<a data-toggle="modal" data-target="#modal"

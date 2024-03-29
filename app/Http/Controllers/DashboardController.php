@@ -10,6 +10,7 @@ use App\Models\PengujianKadarLumpur;
 use App\Models\PengujianLosAngeles;
 use App\Models\PengujianSsdAgregateKasar;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 use DB;
 use Auth;
 
@@ -36,6 +37,8 @@ class DashboardController extends Controller
                             'va.kurang_bayar'
                         )
                         ->first();
+
+                        // dd($pembayaran);
 
         return view('backend.dashboard', [
             'pembayaran' => $pembayaran
@@ -69,6 +72,25 @@ class DashboardController extends Controller
                 )
                 ->where('ta.status', 'Aktif')
                 ->groupBy('c.tahapan_id')
+                ->get();
+
+        return response()->json($data);
+    }
+
+    public function statistikPendaftar(){
+
+        $year = Carbon::now()->year;
+
+        $data = DB::table('users')
+                ->join('catars', 'catars.user_id', '=', 'users.id')
+                ->join('tahun_akademiks', 'tahun_akademiks.id', '=', 'catars.tahun_akademik_id')
+                ->select(
+                    DB::raw('DATE_FORMAT(users.created_at, "%d-%m") as created_date'),
+                    DB::raw('COUNT(*) as total_pendaftar')
+                )
+                ->where('role', 'Pendaftar')
+                ->where('tahun_akademiks.status', 'Aktif')
+                ->groupBy('created_date')
                 ->get();
 
         return response()->json($data);

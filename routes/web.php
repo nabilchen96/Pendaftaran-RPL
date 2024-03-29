@@ -32,10 +32,14 @@ Route::get('/baca-file', 'App\Http\Controllers\UploadTXTController@bacaFile');
 //BACKEND
 Route::group(['middleware' => 'auth'], function () {
 
+    //LOG
+    Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
+
     //DASHBOARD
     Route::get('/dashboard', 'App\Http\Controllers\DashboardController@index');
     Route::get('/pilihan-prodi', 'App\Http\Controllers\DashboardController@pilihanProdi');
     Route::get('/status-pendaftar', 'App\Http\Controllers\DashboardController@statusPendaftar');
+    Route::get('/statistik-pendaftar', 'App\Http\Controllers\DashboardController@statistikPendaftar');
 
     //USER
     Route::get('/user', 'App\Http\Controllers\UserController@index')->middleware('checkRole:Admin');
