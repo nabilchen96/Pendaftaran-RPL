@@ -85,7 +85,7 @@ class DashboardController extends Controller
                 ->join('catars', 'catars.user_id', '=', 'users.id')
                 ->join('tahun_akademiks', 'tahun_akademiks.id', '=', 'catars.tahun_akademik_id')
                 ->select(
-                    DB::raw('DATE_FORMAT(users.created_at, "%d-%m") as created_date'),
+                    DB::raw('DATE_FORMAT(users.created_at, "%m-%d") as created_date'),
                     DB::raw('COUNT(*) as total_pendaftar')
                 )
                 ->where('role', 'Pendaftar')
