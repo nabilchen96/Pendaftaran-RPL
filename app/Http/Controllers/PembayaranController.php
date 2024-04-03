@@ -64,10 +64,38 @@ class PembayaranController extends Controller
 
         $validator = Validator::make($request->all(), [
             'jumlah_pembayaran' => 'required',
-            // 'bukti_bayar'       => 'file|image|max:1024',
+            // 'bukti_bayar'       => 'required|file|mimes:jpg,jpeg,png,JPG',
         ]);
 
+        // dd($request->bukti_bayar);
+
         if($request->bukti_bayar){
+            $file = $request->file('bukti_bayar');
+
+            // Validasi ekstensi file
+            $allowedExtensions = ['jpg', 'jpeg', 'png'];
+            $extension = $file->getClientOriginalExtension();
+
+            if(!in_array(strtolower($extension), $allowedExtensions)) {
+                $data = [
+                    'responCode' => 0,
+                    'respon' => 'Bukti pembayaran harus berupa file gambar dengan ekstensi JPG, JPEG, atau PNG.'
+                ];
+                return response()->json($data);
+            }
+
+            // Lakukan validasi ukuran file
+            $maxSize = 2048; // Ukuran maksimum dalam KB
+            $fileSize = $file->getSize();
+
+            if($fileSize > $maxSize * 1024) {
+                $data = [
+                    'responCode' => 0,
+                    'respon' => 'Ukuran bukti pembayaran tidak boleh melebihi 2 MB.'
+                ];
+                return response()->json($data);
+            }
+
             $bukti_bayar = time().'.'.$request->bukti_bayar->extension();  
             $request->bukti_bayar->move(public_path('bukti_bayar'), $bukti_bayar);
         }
@@ -77,7 +105,7 @@ class PembayaranController extends Controller
         if($validator->fails()){
             $data = [
                 'responCode'    => 0,
-                'respon'        => $validator->errors()
+                'respon'        => 'ERROR COK '.$validator->errors()
             ];
 
         }else{
