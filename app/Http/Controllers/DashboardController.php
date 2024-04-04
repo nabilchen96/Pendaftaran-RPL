@@ -95,4 +95,56 @@ class DashboardController extends Controller
 
         return response()->json($data);
     }
+
+    public function statistikPendaftarTahunan(){
+
+        $year = Carbon::now()->year;
+
+        // Mendapatkan data dari query
+        $data = DB::table('users')
+        ->join('catars', 'catars.user_id', '=', 'users.id')
+        ->join('prodis', 'prodis.id', '=', 'catars.prodi_id')
+        ->select(
+            DB::raw('YEAR(users.created_at) as created_year'), // Mengambil tahun dari created_at
+            DB::raw('prodis.nama_prodi'),
+            DB::raw('COUNT(*) as total_pendaftar')
+        )
+        ->where('role', 'Pendaftar')
+        ->groupBy('created_year', 'catars.prodi_id') // Grouping berdasarkan tahun
+        ->get();
+
+        // // Array untuk menyimpan hasil transformasi
+        // $result = [];
+
+        // // Memproses data hasil query
+        // foreach ($data as $item) {
+        // $created_year = $item->created_year;
+        // $nama_prodi = $item->nama_prodi;
+        // $total_pendaftar = $item->total_pendaftar;
+
+        // // Jika belum ada tahun ini dalam hasil transformasi, buat array baru untuk tahun ini
+        // if (!isset($result[$created_year])) {
+        //     $result[$created_year] = [
+        //         'created_year' => $created_year,
+        //         'pendaftar' => []
+        //     ];
+        // }
+
+        // // Menambahkan data pendaftar untuk prodi tertentu ke dalam array pendaftar tahun ini
+        // $result[$created_year]['pendaftar'][] = [
+        //     'nama_prodi' => $nama_prodi,
+        //     'total_pendaftar' => $total_pendaftar
+        // ];
+        // }
+
+        // // Mengonversi array asosiatif menjadi array indeks
+        // $result = array_values($result);
+
+        // // Outputkan hasil transformasi
+        // // echo json_encode($result, JSON_UNESCAPED_UNICODE);
+
+        
+
+        return response()->json($data);
+    }
 }

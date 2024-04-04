@@ -124,6 +124,13 @@
                     </div>
                 </div>
             </div>
+            <div class="col-lg-12 mb-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <div id="statistikPendaftarTahunan"></div>
+                    </div>
+                </div>
+            </div>
         @endif
         <div class="col-lg-12">
             <div class="card shadow">
@@ -258,6 +265,76 @@
 
             statistikPendaftar(tanggal, total_pendaftar)
         })
+        var seriesData = [];
+        var categories = [];
+        axios.get('/statistik-pendaftar-tahunan').then(function(res) {
+            res.data.forEach(function(item) {
+                if (!categories.includes(item.created_year)) {
+                    categories.push(item.created_year);
+                }
+                if (!seriesData[item.nama_prodi]) {
+                    seriesData[item.nama_prodi] = {};
+                }
+                seriesData[item.nama_prodi][item.created_year] = item.total_pendaftar;
+            });
+
+            // Mengurutkan kategori tahun
+            categories.sort();
+
+            // Membuat series data untuk Highcharts
+            var series = [];
+            for (var prodi in seriesData) {
+                var data = [];
+                for (var i = 0; i < categories.length; i++) {
+                    var year = categories[i];
+                    data.push(seriesData[prodi][year] || 0);
+                }
+                series.push({
+                    name: prodi,
+                    data: data
+                });
+            }
+
+            // Membuat grafik dengan Highcharts
+            Highcharts.chart('statistikPendaftarTahunan', {
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: 'Perbandingan Pendaftar Tahunan'
+                },
+                subtitle: {
+                    text: 'Politeknik Penerbangan Palembang'
+                },
+                xAxis: {
+                    categories: categories.map(String) // Menggunakan kategori tahun yang dinamis
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: 'Total Pendaftar'
+                    },
+                    stackLabels: {
+                        enabled: true
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                        '<td style="padding:0"><b>{point.y:.1f}</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                plotOptions: {
+                    column: {
+                        stacking: 'normal',
+
+                    }
+                },
+                series: series
+            });
+        })
 
         function pilihanProdi(prodi, total) {
             Highcharts.chart('prodiPilihan', {
@@ -283,7 +360,7 @@
                 tooltip: {
                     headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
                     pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
-                        '<td style="padding:0"><b>{point.y:.1f} mm</b></td></tr>',
+                        '<td style="padding:0"><b>{point.y:.1f}</b></td></tr>',
                     footerFormat: '</table>',
                     shared: true,
                     useHTML: true
@@ -291,8 +368,11 @@
                 plotOptions: {
                     column: {
                         pointPadding: 0.2,
-                        borderWidth: 0
-                    }
+                        borderWidth: 0,
+                        dataLabels: {
+                            enabled: true
+                        }
+                    },
                 },
                 series: [{
                     name: 'Program Studi',
@@ -326,7 +406,7 @@
                 tooltip: {
                     headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
                     pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
-                        '<td style="padding:0"><b>{point.y:.1f} mm</b></td></tr>',
+                        '<td style="padding:0"><b>{point.y:.1f}</b></td></tr>',
                     footerFormat: '</table>',
                     shared: true,
                     useHTML: true
@@ -334,7 +414,10 @@
                 plotOptions: {
                     column: {
                         pointPadding: 0.2,
-                        borderWidth: 0
+                        borderWidth: 0,
+                        dataLabels: {
+                            enabled: true
+                        }
                     }
                 },
                 series: [{
@@ -369,7 +452,51 @@
                 tooltip: {
                     headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
                     pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
-                        '<td style="padding:0"><b>{point.y:.1f} mm</b></td></tr>',
+                        '<td style="padding:0"><b>{point.y:.1f}</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                plotOptions: {
+                    line: {
+                        dataLabels: {
+                            enabled: true
+                        },
+                    }
+                },
+                series: [{
+                    name: 'Statistik Pendaftar Harian',
+                    data: total_pendaftar
+
+                }]
+            });
+        }
+
+        function statistikPendaftarTahunan(tanggal, total_pendaftar) {
+            Highcharts.chart('statistikPendaftarTahunan', {
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: 'Perbandingan Pendaftar Tahunan'
+                },
+                subtitle: {
+                    text: 'Politeknik Penerbangan Palembang'
+                },
+                xAxis: {
+                    categories: categories,
+                    crosshair: true
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: ''
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                        '<td style="padding:0"><b>{point.y:.1f}</b></td></tr>',
                     footerFormat: '</table>',
                     shared: true,
                     useHTML: true
@@ -378,13 +505,12 @@
                     column: {
                         pointPadding: 0.2,
                         borderWidth: 0
+                    },
+                    series: {
+                        stacking: 'normal' // Menyatakan bahwa series akan di-stacked
                     }
                 },
-                series: [{
-                    name: 'Statistik Pendaftar Harian',
-                    data: total_pendaftar
-
-                }]
+                series: seriesData
             });
         }
     </script>

@@ -40,6 +40,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/pilihan-prodi', 'App\Http\Controllers\DashboardController@pilihanProdi');
     Route::get('/status-pendaftar', 'App\Http\Controllers\DashboardController@statusPendaftar');
     Route::get('/statistik-pendaftar', 'App\Http\Controllers\DashboardController@statistikPendaftar');
+    Route::get('/statistik-pendaftar-tahunan', 'App\Http\Controllers\DashboardController@statistikPendaftarTahunan');
 
     //USER
     Route::get('/user', 'App\Http\Controllers\UserController@index')->middleware('checkRole:Admin');
