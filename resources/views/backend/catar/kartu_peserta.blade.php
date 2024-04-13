@@ -127,7 +127,7 @@
                     KEMENTERIAN PERHUBUNGAN REPUBLIK INDONESIA
                     BADAN PENGEMBANGAN SUMBER DAYA MANUSIA PERHUBUNGAN
                     SELEKSI PENERIMAAN CALON TARUNA/TARUNI JALUR NON REGULER (MANDIRI)
-                    TAHUN AKADEMIK 2023/2024
+                    TAHUN AKADEMIK 2024/2025
                 </td>
             </tr>
             <tr>
