@@ -208,6 +208,13 @@
 
                     } else {
 
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Gagal',
+                            text: res.data.respon,
+                            timer: 3000,
+                            showConfirmButton: false
+                        })
                     }
 
                     document.getElementById("tombol_kirim").disabled = false;

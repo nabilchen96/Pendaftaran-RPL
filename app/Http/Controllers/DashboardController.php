@@ -34,7 +34,9 @@ class DashboardController extends Controller
                             'c.id as catar_id',
                             'j.tanggal_mulai',
                             'j.tanggal_selesai', 
-                            'va.kurang_bayar'
+                            'va.kurang_bayar',
+                            'c.status_berkas',
+                            'c.alasan_ditolak'
                         )
                         ->first();
 

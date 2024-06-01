@@ -219,7 +219,7 @@ class VerifikasiBerkasController extends Controller
 
                     DB::rollback();
     
-                    $response_data = [
+                    $data = [
                         'responCode' => 0,
                         'respon'     => 'Gagal Daftar! '.$e
                     ];
@@ -241,6 +241,8 @@ class VerifikasiBerkasController extends Controller
                 ];
             }
         }
+
+        // dd($data);
 
         return response()->json($data);
     }

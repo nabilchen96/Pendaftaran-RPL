@@ -55,7 +55,14 @@
                                 href="https://docs.google.com/document/d/1pP5ggj5q0fQQr_J_rT29C_GSgfc9JKz9/edit?usp=sharing&ouid=107546405099012563425&rtpof=true&sd=true">
                                 file Surat Pernyataan Persetujuan Kesehatan Calon Taruna.
                             </a>
-                            Dan dibawa sewaktu mengikuti tes kesehatan
+                            Dan dibawa sewaktu mengikuti tes kesehatan.
+                            @if ($pembayaran->status_berkas == 'Lolos Berkas' && $pembayaran->alasan_ditolak != null)
+                            <br>
+                            <p>
+                                <b><i>Catatan Tambahan: </i></b>
+                                <br> {{ $pembayaran->alasan_ditolak }}
+                            </p>
+                            @endif
                         </p>
                         <hr>
                         <h3>Informasi Pembayaran</h3>
