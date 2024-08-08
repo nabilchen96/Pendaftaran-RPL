@@ -51,9 +51,14 @@
                     @if ($is_buka == 0)
                         <div class="col-md-8 mt-5">
                             <h3>Register to <br><strong>Sipencatar Mandiri <br> Poltekbang Palembang</strong></h3>
-                            <p>
+                            {{-- <p>
                                 Halo Sobat Airmen, Pendaftaran Sipencatar Mandiri Poltekbang Palembang bulum dibuka.
                                 Pantengin terus informasinya di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
+                            </p> --}}
+                            <p>
+                                Halo Sobat Airmen, Pendaftaran Sipencatar Mandiri Poltekbang Palembang gelombang 1 sudah ditutup. Silahkan
+                                mengakses <a href="https://sipencatar.gel2.poltekbangplg.ac.id">Sipencatar Gelombang 2</a>
+                                informasi lainnya dapat anda lihat di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
                             </p>
                         </div>
                     @else

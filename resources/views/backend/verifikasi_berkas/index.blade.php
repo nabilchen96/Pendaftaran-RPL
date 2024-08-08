@@ -61,6 +61,7 @@
                                     <th class="bg-dark text-white">No. Daftar</th>
                                     <th class="bg-dark text-white">Nama</th>
                                     <th class="bg-dark text-white">Email</th>
+                                    <th class="bg-dark text-white">No Telp</th>
                                     <th class="bg-dark text-white">Prodi Pilihan</th>
                                     <th class="bg-dark text-white">Status Berkas</th>
                                     <th class="bg-dark text-white" width="5%"></th>
@@ -76,6 +77,7 @@
                                             {{ $item->name }}
                                         </td>
                                         <td>{{ $item->email }}</td>
+                                        <td>{{ $item->no_hp }}</td>
                                         <td style="white-space: nowrap;">{{ $item->nama_prodi }}</td>
                                         <td>
                                             @if ($item->status_berkas == null)
