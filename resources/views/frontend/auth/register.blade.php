@@ -57,8 +57,8 @@
                             </p> --}}
                             <p>
                                 Halo Sobat Airmen, Pendaftaran Sipencatar Mandiri Poltekbang Palembang gelombang 1 sudah ditutup. Silahkan
-                                mengakses <a href="https://sipencatar.gel2.poltekbangplg.ac.id">Sipencatar Gelombang 2</a>
-                                informasi lainnya dapat anda lihat di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
+                                mengakses <a href="https://sipencatar.gel2.poltekbangplg.ac.id">Sipencatar Gelombang 2</a>.
+                                Informasi lainnya dapat anda lihat di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
                             </p>
                         </div>
                     @else
