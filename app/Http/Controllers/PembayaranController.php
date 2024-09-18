@@ -171,19 +171,21 @@ class PembayaranController extends Controller
                     'u.name',
                     'p.nama_prodi', 
                     'c.tahapan_id', 
-                    'j.tanggal_mulai',
-                    'j.tanggal_selesai', 
-                    'j.biaya',
-                    'j.jadwal'
+                    // 'j.tanggal_mulai',
+                    // 'j.tanggal_selesai', 
+                    // 'j.biaya',
+                    // 'j.jadwal'
                 )
                 ->where('va.id', $id)
                 ->first();
 
-                // dd($data);
+                $jadwal = DB::table('jadwals')->where('id', $data->tahapan_id)->first();
+
+                // dd($jadwal);
         
         //CREATE VA TXT
         $nama_file = "89684".time().$data->no_pendaftaran.".txt";
-$isi_file = "".$data->no_va."|||IDR|".$data->name."|-|".$data->nama_prodi."|".@$data->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($data->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$data->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
+$isi_file = "".$data->no_va."|||IDR|".$data->name."|-|".$data->nama_prodi."|".@$jadwal->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
         
         
         // Mendapatkan path ke direktori "asset"
