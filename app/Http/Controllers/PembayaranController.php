@@ -185,7 +185,7 @@ class PembayaranController extends Controller
         
         //CREATE VA TXT
         $nama_file = "89684".time().$data->no_pendaftaran.".txt";
-$isi_file = "".$data->no_va."|||IDR|".$data->name."|-|".$data->nama_prodi."|".@$jadwal->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
+$isi_file = "".$data->no_va."|||IDR|".$data->name."|-|".$data->nama_prodi."|".@$jadwal->jadwal."||||||||||||||||||||||".date('Ymd', strtotime($jadwal->tanggal_mulai))."|".date('Ymd', strtotime($jadwal->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
         
         
         // Mendapatkan path ke direktori "asset"
