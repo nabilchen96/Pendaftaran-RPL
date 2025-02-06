@@ -36,7 +36,8 @@ class DashboardController extends Controller
                             'j.tanggal_selesai', 
                             'va.kurang_bayar',
                             'c.status_berkas',
-                            'c.alasan_ditolak'
+                            'c.alasan_ditolak',
+                            'c.gelombang_id'
                         )
                         ->first();
 
@@ -68,12 +69,14 @@ class DashboardController extends Controller
         $data = DB::table('catars as c')
                 ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'c.tahun_akademik_id')
                 ->leftjoin('jadwals as j', 'j.id', '=', 'c.tahapan_id')
+                ->leftjoin('gelombangs as g', 'g.id', '=', 'j.gelombang_id')
                 ->select(
                     'j.jadwal',
+                    'g.gelombang',
                     DB::raw('count(c.id) as total_catar'),
                 )
                 ->where('ta.status', 'Aktif')
-                ->groupBy('c.tahapan_id')
+                ->groupBy('j.gelombang_id')
                 ->get();
 
         return response()->json($data);

@@ -17,16 +17,16 @@
     <!-- Style -->
     <link rel="stylesheet" href="login-form-02/css/style.css">
     <link rel="shortcut icon" href="https://poltekbangplg.ac.id/wp-content/uploads/2020/06/favicon.ico"
-    type="image/x-icon" />
+        type="image/x-icon" />
     <title>Sipencatar Mandiri Poltekbang Palembang</title>
     <style>
-      .half .container > .row {
-        height: unset !important;
-      }
+        .half .container>.row {
+            height: unset !important;
+        }
 
-      .half{
-        height: unset;
-      }
+        .half {
+            height: unset;
+        }
     </style>
 </head>
 
@@ -37,12 +37,12 @@
         <div class="contents order-2 order-md-1">
 
             <?php
-                
-                $is_buka = DB::table('jadwals as j')
-                            ->join('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
-                            ->where('ta.status', 'Aktif')
-                            ->where('ta.status_pendaftaran', 'Aktif')
-                            ->count();
+
+$is_buka = DB::table('jadwals as j')
+    ->join('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+    ->where('ta.status', 'Aktif')
+    ->where('ta.status_pendaftaran', 'Aktif')
+    ->count();
 
             ?>
 
@@ -53,12 +53,15 @@
                             <h3>Register to <br><strong>Sipencatar Mandiri <br> Poltekbang Palembang</strong></h3>
                             {{-- <p>
                                 Halo Sobat Airmen, Pendaftaran Sipencatar Mandiri Poltekbang Palembang bulum dibuka.
-                                Pantengin terus informasinya di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
+                                Pantengin terus informasinya di <a
+                                    href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
                             </p> --}}
                             <p>
-                                Halo Sobat Airmen, Pendaftaran Sipencatar Mandiri Poltekbang Palembang gelombang 1 sudah ditutup. Silahkan
+                                Halo Sobat Airmen, Pendaftaran Sipencatar Mandiri Poltekbang Palembang gelombang 1 sudah
+                                ditutup. Silahkan
                                 mengakses <a href="https://sipencatar.gel2.poltekbangplg.ac.id">Sipencatar Gelombang 2</a>.
-                                Informasi lainnya dapat anda lihat di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
+                                Informasi lainnya dapat anda lihat di <a
+                                    href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
                             </p>
                         </div>
                     @else
@@ -68,28 +71,28 @@
                             <form id="formLogin">
                                 <div class="form-group first">
                                     <label for="username">Email</label>
-                                    <input type="email" class="form-control" placeholder="your-email@gmail.com"
-                                        id="email" name="email" required>
+                                    <input type="email" class="form-control" placeholder="your-email@gmail.com" id="email"
+                                        name="email" required>
                                 </div>
                                 <div class="form-group first">
                                     <label for="username">No HP/WA</label>
-                                    <input type="number" class="form-control" placeholder="No HP/WA"
-                                        id="no_hp" name="no_hp" required>
+                                    <input type="number" class="form-control" placeholder="No HP/WA" id="no_hp" name="no_hp"
+                                        required>
                                 </div>
                                 <div class="form-group">
                                     <label for="">Nama Lengkap</label>
-                                    <input type="text" name="name" class="form-control" id="name"
-                                        placeholder="Name" required>
+                                    <input type="text" name="name" class="form-control" id="name" placeholder="Name"
+                                        required>
                                 </div>
                                 <div class="form-group">
                                     <label for="">NIK</label>
-                                    <input type="number" name="nik" class="form-control" id="nik"
-                                        placeholder="NIK" required>
+                                    <input type="number" name="nik" class="form-control" id="nik" placeholder="NIK"
+                                        required>
                                 </div>
                                 <div class="form-group">
                                     <label for="">Tanggal Lahir</label>
-                                    <input type="date" name="tanggal_lahir" class="form-control"
-                                        id="tanggal_lahir" placeholder="Tanggal Lahir" required>
+                                    <input type="date" name="tanggal_lahir" class="form-control" id="tanggal_lahir"
+                                        placeholder="Tanggal Lahir" required>
                                 </div>
                                 <div class="form-group last mb-3">
                                     <label for="password">Password (Minimal 8 Karakter)</label>
@@ -98,26 +101,49 @@
                                 </div>
                                 <div class="form-group last mb-3">
                                     <label for="password">Password Confirmation</label>
-                                    <input type="password" class="form-control" name="password_confirmation" placeholder="Your Password"
-                                        id="password" required>
+                                    <input type="password" class="form-control" name="password_confirmation"
+                                        placeholder="Your Password" id="password" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="">Prodi Pilihan</label>
                                     <select name="prodi_id" class="form-control" id="prodi_id" required>
-                                    <?php $data = DB::table('prodis')->where('status', 'Aktif')->get(); ?>
+                                        <?php    $data = DB::table('prodis')->where('status', 'Aktif')->get(); ?>
 
-                                    @foreach ($data as $item)
-                                        <option value="{{ $item->id }}">{{ $item->nama_prodi }}</option>
-                                    @endforeach
+                                        @foreach ($data as $item)
+                                            <option value="{{ $item->id }}">{{ $item->nama_prodi }}</option>
+                                        @endforeach
 
                                     </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="">Tahap/Gelombang Pilihan</label>
+                                    <select name="gelombang_id" class="form-control" id="gelombang_id" required>
+                                        @php
+                                            $gelombang = DB::table('gelombangs')
+                                                ->join('tahun_akademiks', 'tahun_akademiks.id', '=', 'gelombangs.tahun_akademik_id')
+                                                ->select(
+                                                    'gelombangs.*'
+                                                )
+                                                ->where('tahun_akademiks.status', 'Aktif')
+                                                ->get();
+                                        @endphp
+
+                                        @foreach ($gelombang as $i)
+                                            <option value="{{ $i->id }}">{{ $i->gelombang }}</option>
+                                        @endforeach
+
+                                    </select>
+                                    <small>Anda dapat melihat jadwal tahap/gelombang pada link berikut <a
+                                            href="{{ url('/') }}#jadwal">Jadwal Tahap/Gelombang Sipencatar</a></small>
+                                    <br><br>
                                 </div>
                                 <div class="d-flex mb-5 align-items-center">
                                     <label class="control control--checkbox mb-0"><span class="caption">Remember me</span>
                                         <input type="checkbox" checked="checked" />
                                         <div class="control__indicator"></div>
                                     </label>
-                                    {{-- <span class="ml-auto"><a href="login-form-02/#" class="forgot-pass">Forgot Password</a></span>  --}}
+                                    {{-- <span class="ml-auto"><a href="login-form-02/#" class="forgot-pass">Forgot
+                                            Password</a></span> --}}
                                 </div>
 
                                 <div class="d-grid">
@@ -165,11 +191,11 @@
             })
 
             axios({
-                    method: 'post',
-                    url: '/registerProses',
-                    data: formData,
-                })
-                .then(function(res) {
+                method: 'post',
+                url: '/registerProses',
+                data: formData,
+            })
+                .then(function (res) {
                     //handle success
                     if (res.data.responCode == 1) {
 
@@ -194,10 +220,10 @@
                         })
                     }
                 })
-                .catch(function(res) {
+                .catch(function (res) {
                     //handle error
                     console.log(res);
-                }).then(function() {
+                }).then(function () {
                     // always executed              
                     document.getElementById(`btnLogin`).style.display = "block";
                     document.getElementById(`btnLoginLoading`).style.display = "none";

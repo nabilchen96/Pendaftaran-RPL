@@ -101,7 +101,7 @@
 
 <body id="body" data-spy="scroll" data-target=".navbar" data-offset="100">
     <header id="header-section">
-        <nav class="navbar navbar-expand-lg pl-3 pl-sm-0" id="navbar">
+        <nav class="navbar navbar-expand-lg pl-3 pl-sm-0" style="background-color: #d3d8e2;" id="navbar">
             <div class="container" data-aos="fade-down">
                 <div class="navbar-brand-wrapper d-flex w-100">
                     <img class="icon-image d-none d-lg-block" src="{{ asset('frontend/images/logo.png') }}"
@@ -128,15 +128,13 @@
                             </button>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @if (Request::is('/')) active @endif"
-                                href="{{ url('/') }}"></a>
+                            <a class="nav-link @if (Request::is('/')) active @endif" href="{{ url('/') }}"></a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#jadwal"></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @if (Request::is('/')) active @endif"
-                                href="{{ url('/') }}">Home</a>
+                            <a class="nav-link @if (Request::is('/')) active @endif" href="{{ url('/') }}">Home</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#jadwal">Jadwal</a>
@@ -144,13 +142,16 @@
                         <li class="nav-item">
                             <a class="nav-link" href="#berita">Informasi</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#faq">FAQ</a>
+                        </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
 
-    <div class="banner">
+    <div class="banner" style="background: #d3d8e2;">
         <div class="container">
             <div class="row">
                 <div class="col-lg-6 mb-5">
@@ -164,7 +165,7 @@
                         Penerbangan Palembang
                     </p>
                     <div class="d-flex justify-content-start">
-                        <a href="{{ url('login') }}" class="btn btn-info mr-3">
+                        <a href="{{ url('login') }}" class="btn btn-primary mr-3">
                             <span class="mdi mdi-lock"></span> Login</a>
 
                         <a href="{{ url('register') }}" class="btn btn-warning">
@@ -173,10 +174,10 @@
 
                 </div>
                 <div class="col-lg-6">
-                    <img id="img-fluid" class="h-auto mw-100"
-                        {{-- src="{{ asset('slider2.jpg') }}" --}}
-                        src="http://api.elements.buildwithangga.com/storage/files/2/assets/Header/Header2/Header-2-1.png"
-                        alt="" />
+                    <iframe width="100%" height="350" src="https://www.youtube.com/embed/qTLzrxZliMw"
+                        title="Video Profil Politeknik Penerbangan Palembang 2024" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
             </div>
             <br><br>
@@ -192,26 +193,57 @@
                         Jadwal Sipencatar Mandiri <br> Politeknik Penerbangan Palembang
                     </h6>
                 </div>
+
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    @php
+                        $gelombang = DB::table('gelombangs')
+                            ->join('tahun_akademiks', 'tahun_akademiks.id', '=', 'gelombangs.tahun_akademik_id')
+                            ->select(
+                                'gelombangs.*'
+                            )
+                            ->where('tahun_akademiks.status', 'Aktif')
+                            ->get();
+                    @endphp
+                    @foreach ($gelombang as $k => $i)
+                        <li class="nav-item" role="presentation">
+                            <a href="?id_gelombang={{ $i->id }}#jadwal" class="nav-link 
+                                    @if(Request('id_gelombang'))
+                                        {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
+                                    @elseif($k == 0)
+                                        bg-info text-white 
+                                    @endif
+                                    ">
+                                🗓️ Jadwal {{ $i->gelombang }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+                <br><br>
                 <div class="d-md-flex">
                     <div class="table-responsive">
                         <table id="myTable" class="table table-striped mt-4 table-bordered" width="100%">
                             <thead>
                                 <tr>
                                     <th class="bg-dark text-white">Jadwal</th>
-                                    <th  class="bg-dark text-white">Mulai</th>
-                                    <th  class="bg-dark text-white">Selesai</th>
+                                    <th class="bg-dark text-white">Mulai</th>
+                                    <th class="bg-dark text-white">Selesai</th>
                                     <th class="bg-dark text-white">Keterangan</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php
-                                
-                                $jadwal = DB::table('jadwals as j')
-                                    ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
-                                    ->where('ta.status', 'Aktif')
-                                    ->get();
-                                
-                                ?>
+                                @php
+
+                                    $jadwal = DB::table('jadwals as j')
+                                        ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                                        ->where('ta.status', 'Aktif');
+
+                                    if (Request('id_gelombang')) {
+                                        $jadwal = $jadwal->where('gelombang_id', Request('id_gelombang'))->get();
+                                    } else {
+                                        $jadwal = $jadwal->where('gelombang_id', $jadwal->get()[0]->gelombang_id)->get();
+                                    }
+
+                                @endphp
                                 @foreach ($jadwal as $item)
                                     <tr>
                                         <td width="30%">
@@ -221,7 +253,7 @@
                                         <td width="15%">{{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}</td>
                                         <td>
                                             {{ $item->keterangan }} <br><br>
-                                        
+
                                             @if ($item->biaya > 0)
                                                 <b>Biaya</b><br>
                                                 Rp {{ number_format($item->biaya, 2, ',', '.') }}
@@ -267,8 +299,7 @@
         <section class="contact-details" id="contact-details-section">
             <div class="row text-center text-md-left mt-5">
                 <div class="col-12 col-md-6 col-lg-3 grid-margin">
-                    <img src="{{ asset('frontend/images/logo.png') }}" width="30%" alt=""
-                        class="pb-2">
+                    <img src="{{ asset('frontend/images/logo.png') }}" width="30%" alt="" class="pb-2">
                     <div class="pt-2">
                         <p class="text-muted m-0">Jl. Adi Sucipto No.3012, Sukodadi, Kec. Sukarami, Palembang, Sumatera
                             Selatan, 30961</p>
@@ -336,15 +367,17 @@
     </div>
 
     <script src="{{ asset('frontend/vendors/jquery/jquery.min.js') }}"></script>
-    {{-- <script src="{{ asset('frontend/vendors/bootstrap/bootstrap.min.js') }}"></script> --}}
+    {{--
+    <script src="{{ asset('frontend/vendors/bootstrap/bootstrap.min.js') }}"></script> --}}
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
         integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous">
-    </script>
+        </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-Piv4xVNRyMGpqkS2by6br4gNJ7DXjqk09RmUpJ8jgGtD7zP9yug3goQfGII0yAns" crossorigin="anonymous">
-    </script>
+        </script>
     <script src="{{ asset('frontend/vendors/owl-carousel/js/owl.carousel.min.js') }}"></script>
-    {{-- <script src="{{ asset('frontend/vendors/aos/js/aos.js') }}"></script> --}}
+    {{--
+    <script src="{{ asset('frontend/vendors/aos/js/aos.js') }}"></script> --}}
     <script src="{{ asset('frontend/js/landingpage.js') }}"></script>
     <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js "></script>
@@ -358,7 +391,7 @@
     </script>
     <script src="https://unpkg.com/axios@0.27.2/dist/axios.min.js"></script>
     <script>
-        axios.get('https://poltekbangplg.ac.id/wp-json/wp/v2/posts?categories=107').then(function(res) {
+        axios.get('https://poltekbangplg.ac.id/wp-json/wp/v2/posts?categories=107').then(function (res) {
 
             console.log(res.data);
 

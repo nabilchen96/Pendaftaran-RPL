@@ -50,12 +50,7 @@
                             Anda saat ini berada pada tahap <b>{{ $pembayaran->jadwal }}</b>.
                             Silahkan mempersiapkan syarat dan ketentuan yang ada pada pengumuman sipencatar mandiri
                             Politeknik Penerangan Palembang
-                            di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>. Silahkan mengunduh dan mengisi
-                            <a target="_blank"
-                                href="https://docs.google.com/document/d/1pP5ggj5q0fQQr_J_rT29C_GSgfc9JKz9/edit?usp=sharing&ouid=107546405099012563425&rtpof=true&sd=true">
-                                file Surat Pernyataan Persetujuan Kesehatan Calon Taruna.
-                            </a>
-                            Dan dibawa sewaktu mengikuti tes kesehatan.
+                            di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>.
                             @if ($pembayaran->status_berkas == 'Lolos Berkas' && $pembayaran->alasan_ditolak != null)
                             <br>
                             <p>
@@ -109,6 +104,53 @@
                     </div>
                 </div>
             </div>
+            <div class="col-lg-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="myTable" class="table table-striped table-bordered" width="100%">
+                            <thead>
+                                <tr>
+                                    <th width="150px" class="bg-dark text-white">Jadwal</th>
+                                    <th width="15%" style="white-space: nowrap;" class="bg-dark text-white">Mulai</th>
+                                    <th width="15%" style="white-space: nowrap;" class="bg-dark text-white">Selesai</th>
+                                    <th width="200px"class="bg-dark text-white">Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @php
+                                
+                                $jadwal = DB::table('jadwals as j')
+                                        ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                                        ->leftjoin('gelombangs as g', 'g.id', '=', 'j.gelombang_id')
+                                        ->where('ta.status', 'Aktif')
+                                        ->where('j.gelombang_id', $pembayaran->gelombang_id)
+                                        ->get();
+                                
+                                @endphp
+                                @foreach ($jadwal as $item)
+                                    <tr>
+                                        <td width="150px">{{ $item->jadwal }}</td>
+                                        <td style="white-space: nowrap;">
+                                            {{ date('d-m-Y', strtotime($item->tanggal_mulai)) }}</td>
+                                        <td style="white-space: nowrap;">
+                                            {{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}</td>
+                                        <td width="200px">
+                                            {{ $item->keterangan }} <br><br>
+
+                                            @if ($item->biaya > 0)
+                                                <b>Biaya</b><br>
+                                                Rp {{ number_format($item->biaya, 2, ',', '.') }}
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
         @else
             <div class="col-lg-6 mb-4">
                 <div class="card shadow">
@@ -139,48 +181,6 @@
                 </div>
             </div>
         @endif
-        <div class="col-lg-12">
-            <div class="card shadow">
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table id="myTable" class="table table-striped table-bordered" width="100%">
-                            <thead>
-                                <tr>
-                                    <th width="150px" class="bg-dark text-white">Jadwal</th>
-                                    <th width="15%" style="white-space: nowrap;" class="bg-dark text-white">Mulai</th>
-                                    <th width="15%" style="white-space: nowrap;" class="bg-dark text-white">Selesai</th>
-                                    <th width="200px"class="bg-dark text-white">Keterangan</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php
-                                
-                                $jadwal = DB::table('jadwals as j')->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')->where('ta.status', 'Aktif')->get();
-                                
-                                ?>
-                                @foreach ($jadwal as $item)
-                                    <tr>
-                                        <td width="150px">{{ $item->jadwal }}</td>
-                                        <td style="white-space: nowrap;">
-                                            {{ date('d-m-Y', strtotime($item->tanggal_mulai)) }}</td>
-                                        <td style="white-space: nowrap;">
-                                            {{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}</td>
-                                        <td width="200px">
-                                            {{ $item->keterangan }} <br><br>
-
-                                            @if ($item->biaya > 0)
-                                                <b>Biaya</b><br>
-                                                Rp {{ number_format($item->biaya, 2, ',', '.') }}
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
     <!-- Modal -->
     <div class="modal fade" id="modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -250,7 +250,7 @@
         axios.get('/status-pendaftar').then(function(res) {
 
             let jadwal = res.data.map(function(e) {
-                return e.jadwal
+                return e.gelombang
             })
 
             let total_catar = res.data.map(function(e) {
@@ -395,7 +395,7 @@
                     type: 'column'
                 },
                 title: {
-                    text: 'Status Pendaftar'
+                    text: 'Tahapan Pilihan'
                 },
                 subtitle: {
                     text: 'Politeknik Penerbangan Palembang'
@@ -428,7 +428,7 @@
                     }
                 },
                 series: [{
-                    name: 'Tahapan',
+                    name: 'Tahapan/Gelombang',
                     data: total_catar
 
                 }]

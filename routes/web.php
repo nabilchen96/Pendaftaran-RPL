@@ -56,6 +56,14 @@ Route::group(['middleware' => 'auth'], function () {
     Route::post('/update-tahun', 'App\Http\Controllers\TahunAkademikController@update')->middleware('checkRole:Admin');
     Route::post('/delete-tahun', 'App\Http\Controllers\TahunAkademikController@delete')->middleware('checkRole:Admin');
 
+    //TAHUN AKADEMIK
+    Route::get('/gelombang', 'App\Http\Controllers\GelombangController@index')->middleware('checkRole:Admin');
+    Route::get('/data-gelombang', 'App\Http\Controllers\GelombangController@data')->middleware('checkRole:Admin');
+    Route::post('/store-gelombang', 'App\Http\Controllers\GelombangController@store')->middleware('checkRole:Admin');
+    Route::post('/update-gelombang', 'App\Http\Controllers\GelombangController@update')->middleware('checkRole:Admin');
+    Route::post('/delete-gelombang', 'App\Http\Controllers\GelombangController@delete')->middleware('checkRole:Admin');
+
+
     //PRODI
     Route::get('/prodi', 'App\Http\Controllers\ProdiController@index')->middleware('checkRole:Admin');
     Route::get('/data-prodi', 'App\Http\Controllers\ProdiController@data')->middleware('checkRole:Admin');

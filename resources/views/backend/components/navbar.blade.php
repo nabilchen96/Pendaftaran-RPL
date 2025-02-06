@@ -22,6 +22,9 @@
                             <a class="nav-link" href="{{ url('/tahun') }}">Tahun Akademik</a>
                         </li>
                         <li class="nav-item"> 
+                            <a class="nav-link" href="{{ url('/gelombang') }}">Tahap</a>
+                        </li>
+                        <li class="nav-item"> 
                             <a class="nav-link" href="{{ url('/prodi') }}">Prodi</a>
                         </li>
                     </ul>

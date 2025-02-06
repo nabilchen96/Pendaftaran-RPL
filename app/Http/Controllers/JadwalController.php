@@ -11,6 +11,7 @@ class JadwalController extends Controller
 
         $data = DB::table('jadwals as j')
                 ->join('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                ->join('gelombangs as g', 'g.id', '=', 'j.gelombang_id')
                 ->where('ta.status', 'Aktif')
                 ->select(
                     'j.id',
@@ -19,9 +20,17 @@ class JadwalController extends Controller
                     'j.tanggal_selesai',
                     'j.keterangan',
                     'j.biaya',
-                    'j.kategori'
-                )
-                ->get();
+                    'j.kategori',
+                    'g.gelombang',
+                    'j.gelombang_id'
+                );
+
+        if(Request('id_gelombang')){
+            $data = $data->where('gelombang_id', Request('id_gelombang'))->get();
+        }else{
+            $data = $data->where('gelombang_id', $data->get()[0]->gelombang_id)->get();
+        }
+
 
         return view('backend.Jadwal.index', [
             'data'  => $data
@@ -39,7 +48,8 @@ class JadwalController extends Controller
             'tanggal_selesai'   => $request->tanggal_selesai,
             'keterangan'        => $request->keterangan,
             'biaya'             => $request->biaya,
-            'kategori'        => $request->kategori
+            'kategori'          => $request->kategori,
+            'gelombang_id'      => $request->gelombang_id
         ]);
 
         $data = [
@@ -60,7 +70,8 @@ class JadwalController extends Controller
             'tanggal_selesai'   => $request->tanggal_selesai,
             'keterangan'        => $request->keterangan,
             'biaya'             => $request->biaya,
-            'kategori'          => $request->kategori
+            'kategori'          => $request->kategori,
+            'gelombang_id'      => $request->gelombang_id
         ]);
 
 
