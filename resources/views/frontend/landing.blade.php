@@ -175,8 +175,8 @@
 
                 </div>
                 <div class="col-lg-6">
-                    <iframe width="100%" height="350" src="https://www.youtube.com/embed/qTLzrxZliMw"
-                        title="Video Profil Politeknik Penerbangan Palembang 2024" frameborder="0"
+                    <iframe width="100%" height="350" src="https://www.youtube.com/embed/ILT7Pm54f7U"
+                        title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
@@ -208,12 +208,12 @@
                     @foreach ($gelombang as $k => $i)
                         <li class="nav-item" role="presentation">
                             <a href="?id_gelombang={{ $i->id }}#jadwal" class="nav-link 
-                                                                                @if(Request('id_gelombang'))
-                                                                                    {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
-                                                                                @elseif($k == 0)
-                                                                                    bg-info text-white 
-                                                                                @endif
-                                                                                ">
+                                                                                    @if(Request('id_gelombang'))
+                                                                                        {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
+                                                                                    @elseif($k == 0)
+                                                                                        bg-info text-white 
+                                                                                    @endif
+                                                                                    ">
                                 🗓️ Jadwal {{ $i->gelombang }}
                             </a>
                         </li>
