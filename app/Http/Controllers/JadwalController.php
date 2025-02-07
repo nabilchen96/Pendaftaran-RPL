@@ -28,7 +28,7 @@ class JadwalController extends Controller
         if(Request('id_gelombang')){
             $data = $data->where('gelombang_id', Request('id_gelombang'))->get();
         }else{
-            $data = $data->where('gelombang_id', $data->get()[0]->gelombang_id)->get();
+            $data = $data->where('gelombang_id', @$data->get()[0]->gelombang_id)->get();
         }
 
 

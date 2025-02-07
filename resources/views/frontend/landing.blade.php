@@ -240,7 +240,7 @@
                                     if (Request('id_gelombang')) {
                                         $jadwal = $jadwal->where('gelombang_id', Request('id_gelombang'))->get();
                                     } else {
-                                        $jadwal = $jadwal->where('gelombang_id', $jadwal->get()[0]->gelombang_id)->get();
+                                        $jadwal = $jadwal->where('gelombang_id', @$jadwal->get()[0]->gelombang_id)->get();
                                     }
 
                                 @endphp
