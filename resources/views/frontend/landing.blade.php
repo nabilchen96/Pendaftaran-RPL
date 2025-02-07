@@ -97,6 +97,7 @@
       } */
         }
     </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body id="body" data-spy="scroll" data-target=".navbar" data-offset="100">
@@ -207,12 +208,12 @@
                     @foreach ($gelombang as $k => $i)
                         <li class="nav-item" role="presentation">
                             <a href="?id_gelombang={{ $i->id }}#jadwal" class="nav-link 
-                                    @if(Request('id_gelombang'))
-                                        {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
-                                    @elseif($k == 0)
-                                        bg-info text-white 
-                                    @endif
-                                    ">
+                                                                                @if(Request('id_gelombang'))
+                                                                                    {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
+                                                                                @elseif($k == 0)
+                                                                                    bg-info text-white 
+                                                                                @endif
+                                                                                ">
                                 🗓️ Jadwal {{ $i->gelombang }}
                             </a>
                         </li>
@@ -288,6 +289,339 @@
                     </div>
                 </div>
             </section>
+        </div>
+    </div>
+
+    <div id="faq"></div>
+    <div class="container mb-5">
+        <div class="text-center">
+            <h2>FAQ</h2>
+            <h6 class="section-subtitle text-muted mb-4">
+                Frequently Asked Question
+                <br>Sipencatar Mandiri Poltekbang Palembang
+            </h6>
+        </div>
+        <div class="accordion" id="accordionExample">
+            <div class="card">
+                <div class="card-header" id="headingOne">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left" type="button"
+                            data-toggle="collapse" data-target="#collapseOne" aria-expanded="true"
+                            aria-controls="collapseOne">
+                            <span>Bagaimanakah cara mendaftar SIPENCATAR Mandiri Poltekbang Palembang?</span>
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <ul>
+                            <li>Daftar melalui <a href="https://sipencatar.poltekbangplg.ac.id/register"
+                                    class="text-danger">https://sipencatar.poltekbangplg.ac.id/register</a></li>
+                            <li>Isi data seperti email, No HP. Nama Lengkap, NIK, Tanggal lahir, Password, Prodi, dan
+                                Gelombang</li>
+                            <li>
+                                Setelah pendaftaran berhasil, anda akan diarahkan ke halaman home/dashboard. Dan anda
+                                akan mendapatkan nomor VA untuk melakukan pembayaran pendaftaran. VA akan aktif paling
+                                cepat 5 menit.
+                            </li>
+                            <li>
+                                Setelah anda melakukan pembayaran. Pembayaran otomatis dikonfirmasi 1x24 jam. Kemudian
+                                anda bisa mengisi kelengkapan
+                                data lainnya.
+                            </li>
+                            <li>
+                                Informasi tes lanjutkan dan pembayaran lainnya akan diinformasikan melalui dashboard
+                                masing-masing peserta dan juga akan diinformasikan melalui website Poltekbang Palembang
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingTwo">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false"
+                            aria-controls="collapseTwo">
+                            Dimana alamat website resmi Sipencar Mandiri Poltekbang Palembang?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Website resmi Sipencatar Poltekbang Palembang hanya di <a
+                            href="https://sipencatar.poltekbangplg.ac.id"
+                            class="text-danger">https://sipencatar.poltekbangplg.ac.id</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingThree">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Bagaimana urutan tahap seleksi?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Tahapan seleksi dapat dilihat pada link : <a
+                            href="https://sipencatar.poltekbangplg.ac.id/#jadwal"
+                            class="text-danger">https://sipencatar.poltekbangplg.ac.id/#jadwal</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingFour">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseFour" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Apabila gugur apakah biaya yang dikeluarkan bisa dikembalikan ?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseFour" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Biaya pendaftaran tidak akan dikembalikan jika gugur, dan peserta hanya akan membayar uang tes
+                        saat pendaftar sudah dinyatakan lulus
+                        dari semua tahapan tes. Jadwal dan tahap dapat dilihat di <a
+                            href="https://sipencatar.poltekbangplg.ac.id/#jadwal">https://sipencatar.poltekbangplg.ac.id/#jadwal</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingFive">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseFive" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Dimana lokasi pelaksanaan kegiatan pada setiap tahapan SIPENCATAR Mandiri Poltekbang
+                            Palembang?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseFive" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Tes SIPENCATAR Mandiri Poltekbang Palembang dilaksanakan sesuai pengumuman yang dipublish di
+                        website atau sosial media resmi Poltekbang Palembang
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingSix">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseSix" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Apakah lulusan Sekolah Menengah Kejuruan (SMK) dapat mendaftar SIPENCATAR ?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseSix" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Untuk lulusan SMK dapat mendaftar sesuai persyaratan pada masing-masing program studi.
+                        Persyaratan dapat dilihat melalui pengumuman yang dipublish di
+                        website atau sosial media resmi Poltekbang Palembang
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingSeven">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseSeven" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Apakah ada batasan tinggi badan dalam pendaftaran SIPENCATAR ?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseSeven" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Persyaratan tinggi badan sesuai dengan program studi yang dipilih.
+                        Persyaratan dapat dilihat melalui pengumuman yang dipublish di
+                        website atau sosial media resmi Poltekbang Palembang
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingzzzz">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapsezzzz" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Apakah ada ketentuan foto dan dokumen yang di upload (unggah) pada pengisian formulir
+                            SIPENCATAR Online?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapsezzzz" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <ul>
+                            <li>Format pengisian foto harus jpg, atau png dengan maksimal 1024kb</li>
+                            <li>Format pengisian dokumen harus pdf dengan maksimal 1024kb</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingoooo">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseoooo" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Bagaimana jika belum memiliki KTP ?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseoooo" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Peserta yang belum berusia 17 tahun mengupload kartu identitas lain yaitu kartu keluarga (KK)
+                        atau kartu identitas anak (KIP)
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingEight">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseEight" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Bagaimana Jika STTB/Ijazah belum keluar?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseEight" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Bagi calon peserta yang belum dinyatakan lulus atau masih duduk di kelas 12 (dua belas) dapat
+                        menggunakan rapor SMA/SMK/MA
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingNine">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseNine" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Kapan mencetak kartu peserta ujian ?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseNine" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Untuk pencetakan kartu peserta ujian SKD dapat dilakukan setelah membayar biaya pendaftaran dan
+                        telah mengisi semua data yang dibutuhkan.
+                        Kartu ujian dibawa sewatu mengikuti tes
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingTen">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseTen" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Daerah mana sajakah yang bisa mendaftar SIPENCATAR Mandiri Poltekbang Palembang ?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseTen" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Untuk pendaftaran SIPENCATAR Mandiri Poltekbang Palembang dapat dilakukan di seluruh daerah
+                        tanpa dibatasi domisili
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingEleven">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseEleven" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Apakah jumlah pendaftar online dibatasi?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseEleven" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
+                    <div class="card-body">
+                        Jumlah pendaftar online tidak dibatasi
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingTwelve">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseTwelve" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Berapa Lama Waktu Untuk Validasi dan Verifikasi Pembayaran ?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseTwelve" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
+                    <div class="card-body">
+                        Verfikasi pembayaran dikonfirmasi minimal 1 x 24 jam.
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="heading12">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapse12" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Dimana saya bisa bertanya lebih lanjut tentang SIPENCATAR Mandiri Poltekbang Palembang
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapse12" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Anda dapat bertanya melalui Whatsapp resmi Poltekbang Palembang
+                        <a
+                            href="https://web.whatsapp.com/send?phone=8117898081&text=Hi%20Admin%20Poltekbang%20Palembang!,%20ada%20hal%20yang%20ingin%20saya%20tanyakan/disampaikan,%20Terima%20Kasih">
+                            08117898081
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="heading13">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapse13" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Bagaimana cara melakukan pembayaran melalui nomor VA?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapse13" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                    <div class="card-body">
+                        Anda dapat melihat tata cara pembayaran VA melalui link <a class="text-danger"
+                            href="{{ asset('tata_cara_va.pdf') }}">Tata Cara Pembayaran</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
