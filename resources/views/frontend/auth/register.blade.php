@@ -36,15 +36,15 @@
         <div class="bg order-1 order-md-2" style="background-image: url('natural.png');"></div>
         <div class="contents order-2 order-md-1">
 
-            <?php
+            @php
 
-$is_buka = DB::table('jadwals as j')
-    ->join('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
-    ->where('ta.status', 'Aktif')
-    ->where('ta.status_pendaftaran', 'Aktif')
-    ->count();
+                $is_buka = DB::table('jadwals as j')
+                    ->join('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                    ->where('ta.status', 'Aktif')
+                    ->where('ta.status_pendaftaran', 'Aktif')
+                    ->count();
 
-            ?>
+            @endphp
 
             <div class="container">
                 <div class="row align-items-center justify-content-center">
@@ -57,7 +57,8 @@ $is_buka = DB::table('jadwals as j')
                                     href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
                             </p> --}}
                             <p>
-                                Halo sobat airmen, pendaftaran SIPENCATAR MANDIRI Poltekbang Palembang saat ini belum dibuka.
+                                Halo sobat airmen, pendaftaran SIPENCATAR MANDIRI Poltekbang Palembang saat ini belum
+                                dibuka.
                                 Informasi Pendaftaran dapat anda lihat di <a
                                     href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
                             </p>
@@ -170,7 +171,22 @@ $is_buka = DB::table('jadwals as j')
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.15.7/dist/sweetalert2.all.min.js"></script>
-
+    <!-- Default Statcounter code for Sipencatar https://sipencatar.poltekbangplg.ac.id -->
+    <script type="text/javascript">
+        var sc_project = 13085799;
+        var sc_invisible = 1;
+        var sc_security = "57296409"; 
+    </script>
+    <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+    <noscript>
+        <div class="statcounter">
+            <a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank">
+                <img class="statcounter" src="https://c.statcounter.com/13085799/0/57296409/1/"
+                    alt="Web Analytics Made Easy - Statcounter" referrerPolicy="no-referrer-when-downgrade">
+            </a>
+        </div>
+    </noscript>
+    <!-- End of Statcounter Code -->
     <script>
         formLogin.onsubmit = (e) => {
 

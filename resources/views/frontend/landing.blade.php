@@ -208,12 +208,12 @@
                     @foreach ($gelombang as $k => $i)
                         <li class="nav-item" role="presentation">
                             <a href="?id_gelombang={{ $i->id }}#jadwal" class="nav-link 
-                                                                                    @if(Request('id_gelombang'))
-                                                                                        {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
-                                                                                    @elseif($k == 0)
-                                                                                        bg-info text-white 
-                                                                                    @endif
-                                                                                    ">
+                                                                                            @if(Request('id_gelombang'))
+                                                                                                {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
+                                                                                            @elseif($k == 0)
+                                                                                                bg-info text-white 
+                                                                                            @endif
+                                                                                            ">
                                 🗓️ Jadwal {{ $i->gelombang }}
                             </a>
                         </li>
@@ -724,6 +724,22 @@
         })
     </script>
     <script src="https://unpkg.com/axios@0.27.2/dist/axios.min.js"></script>
+    <!-- Default Statcounter code for Sipencatar https://sipencatar.poltekbangplg.ac.id -->
+    <script type="text/javascript">
+        var sc_project = 13085799;
+        var sc_invisible = 1;
+        var sc_security = "57296409"; 
+    </script>
+    <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+    <noscript>
+        <div class="statcounter">
+            <a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank">
+                <img class="statcounter" src="https://c.statcounter.com/13085799/0/57296409/1/"
+                    alt="Web Analytics Made Easy - Statcounter" referrerPolicy="no-referrer-when-downgrade">
+            </a>
+        </div>
+    </noscript>
+    <!-- End of Statcounter Code -->
     <script>
         axios.get('https://poltekbangplg.ac.id/wp-json/wp/v2/posts?categories=107').then(function (res) {
 
