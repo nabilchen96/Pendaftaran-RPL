@@ -63,6 +63,7 @@
                                     <th class="bg-dark text-white">Nama</th>
                                     <th class="bg-dark text-white">No Hp</th>
                                     <th class="bg-dark text-white">Email</th>
+                                    <th class="bg-dark text-white">Tahap/Gelombang</th>
                                     <th class="bg-dark text-white">Prodi</th>
                                     <th class="bg-dark text-white">Tahapan</th>
                                     <th class="bg-dark text-white">Status</th>
@@ -84,6 +85,7 @@
                                         <td style="white-space: nowrap;" class="bg-info text-white">{{ $item->name }}</td>
                                         <td>{{ $item->no_hp }}</td>
                                         <td>{{ $item->email }}</td>
+                                        <td>{{ $item->gelombang }}</td>
                                         <td style="white-space: nowrap;">{{ $item->nama_prodi }}</td>
                                         <td style="white-space: nowrap;">{{ $item->jadwal }}</td>
                                         <td style="white-space: nowrap;">

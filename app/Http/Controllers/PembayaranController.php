@@ -28,6 +28,7 @@ class PembayaranController extends Controller
                 ->leftjoin('catars as c', 'c.id', '=', 'va.catar_id')
                 ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
                 ->leftjoin('jadwals as j', 'j.id', '=', 'va.tahapan_id')
+                ->leftjoin('gelombangs as g', 'g.id', '=', 'j.gelombang_id')
                 ->leftjoin('prodis as p', 'p.id', '=', 'c.prodi_id')
                 ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'c.tahun_akademik_id')
                 ->where('ta.status', 'Aktif')
@@ -41,7 +42,8 @@ class PembayaranController extends Controller
                     'j.biaya',
                     'va.id as va_id',
                     'va.bukti_bayar',
-                    'va.kurang_bayar'
+                    'va.kurang_bayar',
+                    'g.gelombang'
                 )->whereIn('va.status', $status);
 
         if(Auth::user()->role == 'Pendaftar'){
