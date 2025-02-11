@@ -151,7 +151,7 @@
                 </div>
             </div>
         </div>
-        @else
+        @elseif(Auth::user()->role == 'Admin')
             <div class="col-lg-6 mb-4">
                 <div class="card shadow">
                     <div class="card-body">
@@ -180,6 +180,92 @@
                     </div>
                 </div>
             </div>
+        @elseif(Auth::user()->role == 'Panitia')
+        <div class="col-12">
+            <div class="card shadow w-100">
+                <div class="card-body">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        @php
+                            $gelombang = DB::table('gelombangs')
+                                ->join('tahun_akademiks', 'tahun_akademiks.id', '=', 'gelombangs.tahun_akademik_id')
+                                ->select(
+                                'gelombangs.*')
+                                ->where('tahun_akademiks.status', 'Aktif')
+                                ->get();
+
+                                $data = DB::table('jadwals as j')
+                                ->join('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                                ->join('gelombangs as g', 'g.id', '=', 'j.gelombang_id')
+                                ->where('ta.status', 'Aktif')
+                                ->select(
+                                    'j.id',
+                                    'j.jadwal',
+                                    'j.tanggal_mulai',
+                                    'j.tanggal_selesai',
+                                    'j.keterangan',
+                                    'j.biaya',
+                                    'j.kategori',
+                                    'g.gelombang',
+                                    'j.gelombang_id'
+                                );
+
+                                if(Request('id_gelombang')){
+                                    $data = $data->where('gelombang_id', Request('id_gelombang'))->get();
+                                }else{
+                                    $data = $data->where('gelombang_id', @$data->get()[0]->gelombang_id)->get();
+                                }
+                        @endphp
+                        @foreach ($gelombang as $k => $i)
+                            <li class="nav-item" role="presentation">
+                                <a href="{{ url('dashboard') }}?id_gelombang={{ $i->id }}" class="nav-link 
+                                    @if(Request('id_gelombang'))
+                                        {{ Request('id_gelombang') == $i->id ? 'active' : ''}}
+                                    @elseif($k == 0)
+                                        active
+                                    @endif
+                                    ">
+                                    {{ $i->gelombang }}
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                    <br>
+                    <div class="table-responsive">
+                        <table id="myTable" class="table table-striped" style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th class="bg-dark text-white" width="5%">No</th>
+                                    <th class="bg-dark text-white" width="150px">Jadwal</th>
+                                    <th class="bg-dark text-white">Tahap</th>
+                                    <th class="bg-dark text-white">kategori</th>
+                                    <th class="bg-dark text-white">Mulai</th>
+                                    <th class="bg-dark text-white">Selesai</th>
+                                    <th class="bg-dark text-white" width="25%">Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($data as $k => $item)
+                                    <tr>
+                                        <td class="bg-info text-white">{{ $k + 1 }}</td>
+                                        <td class="bg-info text-white" width="150px">{{ $item->jadwal }}</td>
+                                        <td>{{ $item->gelombang }}</td>
+                                        <td>{{ $item->kategori }}</td>
+                                        <td style="white-space: nowrap;">{{ $item->tanggal_mulai }}</td>
+                                        <td style="white-space: nowrap;">{{ $item->tanggal_selesai }}</td>
+                                        <td>
+                                            {{ $item->keterangan }} <br><br>
+
+                                            <b>Biaya</b><br>
+                                            Rp {{ number_format($item->biaya, 2, ',', '.') }}
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
         @endif
     </div>
     <!-- Modal -->
