@@ -43,8 +43,8 @@
             ->selectRaw('
                         COUNT(CASE WHEN virtual_accounts.status != 2 THEN 1 END) as va_belum_bayar,
                         COUNT(CASE WHEN virtual_accounts.status = 2 THEN 1 END) as va_sudah_bayar,
-                        SUM(CASE WHEN virtual_accounts.status = 2 THEN jumlah_pembayaran END) as total_pendapatan,
-                        SUM(CASE WHEN virtual_accounts.status != 2 THEN jumlah_pembayaran END) as potensi_pendapatan
+                        SUM(CASE WHEN virtual_accounts.status = 2 THEN jadwals.biaya - virtual_accounts.kurang_bayar END) as total_pendapatan,
+                        SUM(CASE WHEN virtual_accounts.status != 2 THEN jadwals.biaya END) as potensi_pendapatan
                     ')
             ->where('tahun_akademiks.status', 'Aktif')
             ->first();
@@ -58,7 +58,7 @@
 
     @endphp
     @if (Auth::user()->role == 'Admin')
-        <!-- <div class="col-lg-3 mt-4">
+        <div class="col-lg-3 mt-4">
             <div class="card shadow bg-gradient-success card-img-holder text-white">
                 <div class="card-body">
                     <img src="https://themewagon.github.io/purple-react/static/media/circle.953c9ca0.svg"
@@ -125,7 +125,7 @@
                     <span>Dari VA Belum Dibayar</span>
                 </div>
             </div>
-        </div> -->
+        </div>
     @endif
     <div class="col-12 mt-4">
         <div class="card shadow w-100">
