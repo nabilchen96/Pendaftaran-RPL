@@ -55,8 +55,6 @@ class PembayaranController extends Controller
             $data = $data->get();
         }
 
-        // dd($data);
-
         return view('backend.pembayaran.index', [
             'data'  => $data
         ]);
