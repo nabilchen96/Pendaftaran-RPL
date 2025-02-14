@@ -208,12 +208,12 @@
                     @foreach ($gelombang as $k => $i)
                         <li class="nav-item" role="presentation">
                             <a href="?id_gelombang={{ $i->id }}#jadwal" class="nav-link 
-                                                                                            @if(Request('id_gelombang'))
-                                                                                                {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
-                                                                                            @elseif($k == 0)
-                                                                                                bg-info text-white 
-                                                                                            @endif
-                                                                                            ">
+                                                                                                @if(Request('id_gelombang'))
+                                                                                                    {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
+                                                                                                @elseif($k == 0)
+                                                                                                    bg-info text-white 
+                                                                                                @endif
+                                                                                                ">
                                 🗓️ Jadwal {{ $i->gelombang }}
                             </a>
                         </li>
@@ -580,6 +580,50 @@
                     data-parent="#accordionExample">
                     <div class="card-body">
                         Verfikasi pembayaran dikonfirmasi minimal 1 x 24 jam.
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingTwelvezz">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseTwelvezz" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Bagaimana jika nomor VA tidak ditemukan ?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseTwelvezz" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
+                    <div class="card-body">
+                        Anda dapat melaporkannya ke whatsapp resmi Poltekbang Palembang untuk meminta nomor VA digenerate ulang
+                        <a
+                            href="https://web.whatsapp.com/send?phone=8117898081&text=Hi%20Admin%20Poltekbang%20Palembang!,%20ada%20hal%20yang%20ingin%20saya%20tanyakan/disampaikan,%20Terima%20Kasih">
+                            08117898081
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingTwelvex">
+                    <h2 class="mb-0">
+                        <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
+                            type="button" data-toggle="collapse" data-target="#collapseTwelvex" aria-expanded="false"
+                            aria-controls="collapseThree">
+                            Dimana saya bisa bertanya tentang kendala pembayaran ?
+                            <i class="bi bi-caret-down-fill"></i>
+                        </button>
+                    </h2>
+                </div>
+                <div id="collapseTwelvex" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
+                    <div class="card-body">
+                        Anda dapat bertanya melalui Whatsapp resmi Poltekbang Palembang
+                        <a
+                            href="https://web.whatsapp.com/send?phone=8117898081&text=Hi%20Admin%20Poltekbang%20Palembang!,%20ada%20hal%20yang%20ingin%20saya%20tanyakan/disampaikan,%20Terima%20Kasih">
+                            08117898081
+                        </a>
                     </div>
                 </div>
             </div>

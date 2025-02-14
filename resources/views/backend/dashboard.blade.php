@@ -52,11 +52,11 @@
                             Politeknik Penerangan Palembang
                             di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>.
                             @if ($pembayaran->status_berkas == 'Lolos Berkas' && $pembayaran->alasan_ditolak != null)
-                            <br>
-                            <p>
-                                <b><i>Catatan Tambahan: </i></b>
-                                <br> {{ $pembayaran->alasan_ditolak }}
-                            </p>
+                                    <br>
+                                <p>
+                                    <b><i>Catatan Tambahan: </i></b>
+                                    <br> {{ $pembayaran->alasan_ditolak }}
+                                </p>
                             @endif
                         </p>
                         <hr>
@@ -64,16 +64,40 @@
                         @if ($pembayaran->status == 0)
                             <p class="mt-3">
                                 Silahkan melakukan pembayaran <b>biaya {{ $pembayaran->jadwal }}</b> sebesar
-                                <b>Rp {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> melalui Mandiri Virtual
-                                Account.
-                                Nomor Virtual Account anda adalah: <b>{{ $pembayaran->no_va }}</b>.
-                                {{-- Pembayaran dapat
-                                dilaksanakan mulai tanggal <b>{{ @$pembayaran->tanggal_mulai }} pukul 12:01 s/d
-                                    {{ @$pembayaran->tanggal_selesai }} pukul 14:00</b>. --}}
-                                VA otomatis aktif paling cepat 5 menit. Batas pembayaran di tanggal
-                                {{ @$pembayaran->tanggal_selesai }}.
-                                Pembayaran otomatis dikonfirmasi 1x24 jam. Atau bisa konfirmasi pembayaran pada link berikut
-                                <a href="#" data-toggle="modal" data-target="#modal">Konfirmasi Pembayaran</a>
+                                <b>Rp {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> melalui:
+                            <ul>
+                                <li>
+                                    Mandiri Virtual Account.
+                                    Nomor Virtual Account anda adalah: <b>{{ $pembayaran->no_va }}</b>.
+                                    {{-- Pembayaran dapat
+                                    dilaksanakan mulai tanggal <b>{{ @$pembayaran->tanggal_mulai }} pukul 12:01 s/d
+                                        {{ @$pembayaran->tanggal_selesai }} pukul 14:00</b>. --}}
+                                    VA otomatis aktif paling cepat 5 menit. Batas pembayaran di tanggal
+                                    {{ @$pembayaran->tanggal_selesai }}.
+                                    Pembayaran otomatis dikonfirmasi 1x24 jam. Atau bisa konfirmasi pembayaran pada link berikut
+                                    <a href="#" data-toggle="modal" data-target="#modal">Konfirmasi Pembayaran</a>
+                                </li>
+                                <li>
+                                    Atau transfer langsung ke rekening Poltekbang Palembang atas nama <b>RPL 014 BLU POLTEKBANG PLG</b>
+                                    di nomor rekening
+                                    <b>1130011724238</b>.
+                                    <ul>
+                                        <li>Format keterangan saat transfer dan saat konfirmasi <b>{{ $pembayaran->no_va }} {{ @$data_user->name }}</b></li>
+                                        <li>Konfirmasi pembayaran melalui pada link berikut
+                                            <a href="#" data-toggle="modal" data-target="#modal">
+                                                Konfirmasi Pembayaran.
+                                            </a>
+                                        </li>
+                                        <li>
+                                            Dan konfirmasi ke nomor whatsapp admin di <b>0811-789-8081</b>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <span style="font-size: 14px;">
+                                Jika memiliki kendala terkait dengan pembayaran silahkan menghubungi whatsapp admin di
+                                <b>0811-789-8081</b>
+                            </span>
                             </p>
                         @elseif($pembayaran->status == 1)
                             <p class="mt-3">
@@ -105,52 +129,54 @@
                 </div>
             </div>
             <div class="col-lg-12">
-            <div class="card shadow">
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table id="myTable" class="table table-striped table-bordered" width="100%">
-                            <thead>
-                                <tr>
-                                    <th width="150px" class="bg-dark text-white">Jadwal</th>
-                                    <th width="15%" style="white-space: nowrap;" class="bg-dark text-white">Mulai</th>
-                                    <th width="15%" style="white-space: nowrap;" class="bg-dark text-white">Selesai</th>
-                                    <th width="200px"class="bg-dark text-white">Keterangan</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @php
-                                
-                                $jadwal = DB::table('jadwals as j')
-                                        ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
-                                        ->leftjoin('gelombangs as g', 'g.id', '=', 'j.gelombang_id')
-                                        ->where('ta.status', 'Aktif')
-                                        ->where('j.gelombang_id', $pembayaran->gelombang_id)
-                                        ->get();
-                                
-                                @endphp
-                                @foreach ($jadwal as $item)
+                <div class="card shadow">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="myTable" class="table table-striped table-bordered" width="100%">
+                                <thead>
                                     <tr>
-                                        <td width="150px">{{ $item->jadwal }}</td>
-                                        <td style="white-space: nowrap;">
-                                            {{ date('d-m-Y', strtotime($item->tanggal_mulai)) }}</td>
-                                        <td style="white-space: nowrap;">
-                                            {{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}</td>
-                                        <td width="200px">
-                                            {{ $item->keterangan }} <br><br>
-
-                                            @if ($item->biaya > 0)
-                                                <b>Biaya</b><br>
-                                                Rp {{ number_format($item->biaya, 2, ',', '.') }}
-                                            @endif
-                                        </td>
+                                        <th width="150px" class="bg-dark text-white">Jadwal</th>
+                                        <th width="15%" style="white-space: nowrap;" class="bg-dark text-white">Mulai</th>
+                                        <th width="15%" style="white-space: nowrap;" class="bg-dark text-white">Selesai</th>
+                                        <th width="200px" class="bg-dark text-white">Keterangan</th>
                                     </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    @php
+
+                                        $jadwal = DB::table('jadwals as j')
+                                            ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                                            ->leftjoin('gelombangs as g', 'g.id', '=', 'j.gelombang_id')
+                                            ->where('ta.status', 'Aktif')
+                                            ->where('j.gelombang_id', $pembayaran->gelombang_id)
+                                            ->get();
+
+                                    @endphp
+                                    @foreach ($jadwal as $item)
+                                        <tr>
+                                            <td width="150px">{{ $item->jadwal }}</td>
+                                            <td style="white-space: nowrap;">
+                                                {{ date('d-m-Y', strtotime($item->tanggal_mulai)) }}
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                {{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}
+                                            </td>
+                                            <td width="200px">
+                                                {{ $item->keterangan }} <br><br>
+
+                                                @if ($item->biaya > 0)
+                                                    <b>Biaya</b><br>
+                                                    Rp {{ number_format($item->biaya, 2, ',', '.') }}
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
         @elseif(Auth::user()->role == 'Admin')
             <div class="col-lg-6 mb-4">
                 <div class="card shadow">
@@ -181,91 +207,93 @@
                 </div>
             </div>
         @elseif(Auth::user()->role == 'Panitia')
-        <div class="col-12">
-            <div class="card shadow w-100">
-                <div class="card-body">
-                    <ul class="nav nav-tabs" id="myTab" role="tablist">
-                        @php
-                            $gelombang = DB::table('gelombangs')
-                                ->join('tahun_akademiks', 'tahun_akademiks.id', '=', 'gelombangs.tahun_akademik_id')
-                                ->select(
-                                'gelombangs.*')
-                                ->where('tahun_akademiks.status', 'Aktif')
-                                ->get();
+            <div class="col-12">
+                <div class="card shadow w-100">
+                    <div class="card-body">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            @php
+                                $gelombang = DB::table('gelombangs')
+                                    ->join('tahun_akademiks', 'tahun_akademiks.id', '=', 'gelombangs.tahun_akademik_id')
+                                    ->select(
+                                        'gelombangs.*'
+                                    )
+                                    ->where('tahun_akademiks.status', 'Aktif')
+                                    ->get();
 
                                 $data = DB::table('jadwals as j')
-                                ->join('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
-                                ->join('gelombangs as g', 'g.id', '=', 'j.gelombang_id')
-                                ->where('ta.status', 'Aktif')
-                                ->select(
-                                    'j.id',
-                                    'j.jadwal',
-                                    'j.tanggal_mulai',
-                                    'j.tanggal_selesai',
-                                    'j.keterangan',
-                                    'j.biaya',
-                                    'j.kategori',
-                                    'g.gelombang',
-                                    'j.gelombang_id'
-                                );
+                                    ->join('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                                    ->join('gelombangs as g', 'g.id', '=', 'j.gelombang_id')
+                                    ->where('ta.status', 'Aktif')
+                                    ->select(
+                                        'j.id',
+                                        'j.jadwal',
+                                        'j.tanggal_mulai',
+                                        'j.tanggal_selesai',
+                                        'j.keterangan',
+                                        'j.biaya',
+                                        'j.kategori',
+                                        'g.gelombang',
+                                        'j.gelombang_id'
+                                    );
 
-                                if(Request('id_gelombang')){
+                                if (Request('id_gelombang')) {
                                     $data = $data->where('gelombang_id', Request('id_gelombang'))->get();
-                                }else{
+                                } else {
                                     $data = $data->where('gelombang_id', @$data->get()[0]->gelombang_id)->get();
                                 }
-                        @endphp
-                        @foreach ($gelombang as $k => $i)
-                            <li class="nav-item" role="presentation">
-                                <a href="{{ url('dashboard') }}?id_gelombang={{ $i->id }}" class="nav-link 
-                                    @if(Request('id_gelombang'))
-                                        {{ Request('id_gelombang') == $i->id ? 'active' : ''}}
-                                    @elseif($k == 0)
-                                        active
-                                    @endif
-                                    ">
-                                    {{ $i->gelombang }}
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                    <br>
-                    <div class="table-responsive">
-                        <table id="myTable" class="table table-striped" style="width: 100%;">
-                            <thead>
-                                <tr>
-                                    <th class="bg-dark text-white" width="5%">No</th>
-                                    <th class="bg-dark text-white" width="150px">Jadwal</th>
-                                    <th class="bg-dark text-white">Tahap</th>
-                                    <th class="bg-dark text-white">kategori</th>
-                                    <th class="bg-dark text-white">Mulai</th>
-                                    <th class="bg-dark text-white">Selesai</th>
-                                    <th class="bg-dark text-white" width="25%">Keterangan</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($data as $k => $item)
+                            @endphp
+                            @foreach ($gelombang as $k => $i)
+                                <li class="nav-item" role="presentation">
+                                    <a href="{{ url('dashboard') }}?id_gelombang={{ $i->id }}"
+                                        class="nav-link 
+                                                                                                                                                @if(Request('id_gelombang'))
+                                                                                                                                                    {{ Request('id_gelombang') == $i->id ? 'active' : ''}}
+                                                                                                                                                @elseif($k == 0)
+                                                                                                                                                    active
+                                                                                                                                                @endif
+                                                                                                                                                ">
+                                        {{ $i->gelombang }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                        <br>
+                        <div class="table-responsive">
+                            <table id="myTable" class="table table-striped" style="width: 100%;">
+                                <thead>
                                     <tr>
-                                        <td class="bg-info text-white">{{ $k + 1 }}</td>
-                                        <td class="bg-info text-white" width="150px">{{ $item->jadwal }}</td>
-                                        <td>{{ $item->gelombang }}</td>
-                                        <td>{{ $item->kategori }}</td>
-                                        <td style="white-space: nowrap;">{{ $item->tanggal_mulai }}</td>
-                                        <td style="white-space: nowrap;">{{ $item->tanggal_selesai }}</td>
-                                        <td>
-                                            {{ $item->keterangan }} <br><br>
-
-                                            <b>Biaya</b><br>
-                                            Rp {{ number_format($item->biaya, 2, ',', '.') }}
-                                        </td>
+                                        <th class="bg-dark text-white" width="5%">No</th>
+                                        <th class="bg-dark text-white" width="150px">Jadwal</th>
+                                        <th class="bg-dark text-white">Tahap</th>
+                                        <th class="bg-dark text-white">kategori</th>
+                                        <th class="bg-dark text-white">Mulai</th>
+                                        <th class="bg-dark text-white">Selesai</th>
+                                        <th class="bg-dark text-white" width="25%">Keterangan</th>
                                     </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    @foreach ($data as $k => $item)
+                                        <tr>
+                                            <td class="bg-info text-white">{{ $k + 1 }}</td>
+                                            <td class="bg-info text-white" width="150px">{{ $item->jadwal }}</td>
+                                            <td>{{ $item->gelombang }}</td>
+                                            <td>{{ $item->kategori }}</td>
+                                            <td style="white-space: nowrap;">{{ $item->tanggal_mulai }}</td>
+                                            <td style="white-space: nowrap;">{{ $item->tanggal_selesai }}</td>
+                                            <td>
+                                                {{ $item->keterangan }} <br><br>
+
+                                                <b>Biaya</b><br>
+                                                Rp {{ number_format($item->biaya, 2, ',', '.') }}
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
         @endif
     </div>
     <!-- Modal -->
@@ -292,8 +320,8 @@
                             </div>
                             <div class="form-group">
                                 <label>Tanggal Bayar <sup class="text-danger">*</sup></label>
-                                <input name="tanggal_bayar" id="tanggal_bayar" type="date"
-                                    class="form-control form-control-sm" required placeholder="Tanggal Bayar">
+                                <input name="tanggal_bayar" id="tanggal_bayar" type="date" class="form-control form-control-sm"
+                                    required placeholder="Tanggal Bayar">
                             </div>
                             <div class="form-group">
                                 <label>Tanggal Konfirmasi <sup class="text-danger">*</sup></label>
@@ -320,39 +348,39 @@
     <script src="https://code.highcharts.com/highcharts.js"></script>
     <script src="https://cdn.datatables.net/fixedcolumns/4.2.2/js/dataTables.fixedColumns.min.js"></script>
     <script>
-        axios.get('/pilihan-prodi').then(function(res) {
+        axios.get('/pilihan-prodi').then(function (res) {
 
-            let prodi = res.data.map(function(e) {
+            let prodi = res.data.map(function (e) {
                 return e.nama_prodi
             })
 
-            let total = res.data.map(function(e) {
+            let total = res.data.map(function (e) {
                 return e.total_catar
             })
 
             pilihanProdi(prodi, total)
         })
 
-        axios.get('/status-pendaftar').then(function(res) {
+        axios.get('/status-pendaftar').then(function (res) {
 
-            let jadwal = res.data.map(function(e) {
+            let jadwal = res.data.map(function (e) {
                 return e.gelombang
             })
 
-            let total_catar = res.data.map(function(e) {
+            let total_catar = res.data.map(function (e) {
                 return e.total_catar
             })
 
             statusPendaftar(jadwal, total_catar)
         })
 
-        axios.get('/statistik-pendaftar').then(function(res) {
+        axios.get('/statistik-pendaftar').then(function (res) {
 
-            let tanggal = res.data.map(function(e) {
+            let tanggal = res.data.map(function (e) {
                 return e.created_date
             })
 
-            let total_pendaftar = res.data.map(function(e) {
+            let total_pendaftar = res.data.map(function (e) {
                 return e.total_pendaftar
             })
 
@@ -360,8 +388,8 @@
         })
         var seriesData = [];
         var categories = [];
-        axios.get('/statistik-pendaftar-tahunan').then(function(res) {
-            res.data.forEach(function(item) {
+        axios.get('/statistik-pendaftar-tahunan').then(function (res) {
+            res.data.forEach(function (item) {
                 if (!categories.includes(item.created_year)) {
                     categories.push(item.created_year);
                 }
@@ -644,11 +672,11 @@
             document.getElementById("tombol_kirim").disabled = true;
 
             axios({
-                    method: 'post',
-                    url: '/store-bukti-bayar',
-                    data: formData,
-                })
-                .then(function(res) {
+                method: 'post',
+                url: '/store-bukti-bayar',
+                data: formData,
+            })
+                .then(function (res) {
                     //handle success         
                     if (res.data.responCode == 1) {
 
@@ -673,7 +701,7 @@
 
                     document.getElementById("tombol_kirim").disabled = false;
                 })
-                .catch(function(res) {
+                .catch(function (res) {
                     document.getElementById("tombol_kirim").disabled = false;
                     //handle error
                     console.log(res);
