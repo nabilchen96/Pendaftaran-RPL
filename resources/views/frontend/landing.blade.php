@@ -288,12 +288,12 @@
                     @foreach ($gelombang as $k => $i)
                         <li class="nav-item" role="presentation">
                             <a href="?id_gelombang={{ $i->id }}#jadwal" class="nav-link 
-                                @if(Request('id_gelombang'))
-                                    {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
-                                @elseif($k == 0)
-                                    bg-info text-white 
-                                @endif
-                                ">
+                                        @if(Request('id_gelombang'))
+                                            {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
+                                        @elseif($k == 0)
+                                            bg-info text-white 
+                                        @endif
+                                        ">
                                 Jadwal {{ $i->gelombang }}
                             </a>
                         </li>
@@ -907,6 +907,13 @@
             document.querySelector('#post').innerHTML = postData
         })
     </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-870932547"></script>
+    <script>
+        window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'AW-870932547'); </script>
+    <!-- Event snippet for Website traffic conversion page --> 
+     <script> gtag('event', 'conversion', {'send_to': 'AW-870932547/-B3DCM6WupQYEMPApZ8D'}); </script>
+
 </body>
 
 </html>
