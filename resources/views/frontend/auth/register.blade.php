@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="login-form-02/css/style.css">
     <link rel="shortcut icon" href="https://poltekbangplg.ac.id/wp-content/uploads/2020/06/favicon.ico"
         type="image/x-icon" />
-    <title>Sipencatar Mandiri Poltekbang Palembang</title>
+    <title>Sipencatar Poltekbang Palembang</title>
     <style>
         .half .container>.row {
             height: unset !important;

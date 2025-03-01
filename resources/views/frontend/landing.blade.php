@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>Sipencatar Mandiri Politeknik Penerbangan Palembang</title>
+    <title>Sipencatar Politeknik Penerbangan Palembang</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -98,6 +98,29 @@
         }
     </style>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .nav-x {
+            display: inline-block;
+            overflow: auto;
+            overflow-y: hidden;
+            max-width: 100%;
+            /* margin: 0 0 1em; */
+            white-space: nowrap;
+        }
+
+        .nav-x li {
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        .nav-x:hover> ::-webkit-scrollbar-thumb {
+            visibility: visible;
+        }
+
+        ::-webkit-scrollbar {
+            width: 0.5rem;
+        }
+    </style>
 </head>
 
 <body id="body" data-spy="scroll" data-target=".navbar" data-offset="100">
@@ -105,9 +128,9 @@
         <nav class="navbar navbar-expand-lg pl-3 pl-sm-0" style="background-color: #d3d8e2;" id="navbar">
             <div class="container" data-aos="fade-down">
                 <div class="navbar-brand-wrapper d-flex w-100">
-                    <img class="icon-image d-none d-lg-block" src="{{ asset('frontend/images/logo.png') }}"
+                    <img class="icon-image d-none d-lg-block d-md-block" src="{{ asset('frontend/images/logo.png') }}"
                         style="margin-top: -5px; width: 13%;" alt="">
-                    <img class="icon-image d-lg-none" src="{{ asset('frontend/images/logo.png') }}"
+                    <img class="icon-image d-lg-none d-md-none" src="{{ asset('frontend/images/logo.png') }}"
                         style="margin-top: -5px; width: 25%;" alt="">
                     <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse"
                         data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -137,6 +160,9 @@
                         <li class="nav-item">
                             <a class="nav-link @if (Request::is('/')) active @endif" href="{{ url('/') }}">Home</a>
                         </li>
+                        <!-- <li class="nav-item">
+                            <a class="nav-link" href="#video">Video</a>
+                        </li> -->
                         <li class="nav-item">
                             <a class="nav-link" href="#jadwal">Jadwal</a>
                         </li>
@@ -158,11 +184,11 @@
                 <div class="col-lg-6 mb-5">
                     <h2 class="font-weight-semibold text-left mb-2 mt-4" data-aos="zoom-in" data-aos-delay="100">
                         Sipencatar Mandiri Poltekbang Palembang
-                        {{-- Aplikasi Penerimaan Calon Taruna Baru --}}
+                        <!-- Portal Taruna Poltekbang Palembang -->
                     </h2>
 
                     <p class="text-left mb-5">
-                        Aplikasi Pendaftaran Online Seleksi Penerimaan Calon Taruna Jalur Mandiri di Politeknik
+                        Aplikasi Pendaftaran Online Seleksi Penerimaan <br> Calon Taruna Baru Politeknik
                         Penerbangan Palembang
                     </p>
                     <div class="d-flex justify-content-start">
@@ -184,18 +210,72 @@
             <br><br>
         </div>
     </div>
+    <!-- <div id="video"></div>
+    <div class="content-wrapper mt-2 mb-4">
+        <div class="container">
+            <section class="features-overview" id="features-section">
+                <div class="content-header">
+                    <h2>📺 Video</h2>
+                    <h6 class="section-subtitle text-muted mb-4">
+                        Saksikan Video Menarik <br> Politeknik Penerbangan Palembang
+                    </h6>
+                </div>
+                <ul class="nav-x nav-lt-tab-x" style="padding-left: 0px; border: 0;" role="tablist">   
+                    <li class="nav-item-x" style="margin-right: 13px;">
+                        <iframe style="
+                        background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
+                        background-position: center;
+                        background-size: cover;
+                        width: 360px; 
+                        min-height: 200px;
+                        border-radius: 10px; 
+                        border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
+                            title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </li>
+                    <li class="nav-item-x" style="margin-right: 13px;">
+                        <iframe style="
+                        background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
+                        background-position: center;
+                        background-size: cover;
+                        width: 360px; 
+                        min-height: 200px;
+                        border-radius: 10px; 
+                        border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
+                            title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </li>
+                    <li class="nav-item-x" style="margin-right: 13px;">
+                        <iframe style="
+                        background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
+                        background-position: center;
+                        background-size: cover;
+                        width: 360px; 
+                        min-height: 200px;
+                        border-radius: 10px; 
+                        border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
+                            title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </div> -->
     <div id="jadwal"></div>
     <div class="content-wrapper">
         <div class="container">
             <section class="features-overview" id="features-section">
                 <div class="content-header">
-                    <h2>Jadwal</h2>
+                    <h2>🗓️ Jadwal</h2>
                     <h6 class="section-subtitle text-muted mb-4">
                         Jadwal Sipencatar Mandiri <br> Politeknik Penerbangan Palembang
                     </h6>
                 </div>
 
-                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <ul class="nav nav-tabs d-flex justify-content-center" id="myTab" role="tablist">
                     @php
                         $gelombang = DB::table('gelombangs')
                             ->join('tahun_akademiks', 'tahun_akademiks.id', '=', 'gelombangs.tahun_akademik_id')
@@ -208,13 +288,13 @@
                     @foreach ($gelombang as $k => $i)
                         <li class="nav-item" role="presentation">
                             <a href="?id_gelombang={{ $i->id }}#jadwal" class="nav-link 
-                                                                                                @if(Request('id_gelombang'))
-                                                                                                    {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
-                                                                                                @elseif($k == 0)
-                                                                                                    bg-info text-white 
-                                                                                                @endif
-                                                                                                ">
-                                🗓️ Jadwal {{ $i->gelombang }}
+                                @if(Request('id_gelombang'))
+                                    {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
+                                @elseif($k == 0)
+                                    bg-info text-white 
+                                @endif
+                                ">
+                                Jadwal {{ $i->gelombang }}
                             </a>
                         </li>
                     @endforeach
@@ -275,7 +355,7 @@
         <div class="container">
             <section class="features-overview" id="features-section">
                 <div class="content-header">
-                    <h2>Informasi</h2>
+                    <h2>📢 Informasi</h2>
                     <h6 class="section-subtitle text-muted mb-4">
                         Berita dan Informasi Lainnya dari Website Resmi
                         <br>Politeknik Penerbangan Palembang
@@ -295,7 +375,7 @@
     <div id="faq"></div>
     <div class="container mb-5">
         <div class="text-center">
-            <h2>FAQ</h2>
+            <h2>🙋‍♂️ FAQ</h2>
             <h6 class="section-subtitle text-muted mb-4">
                 Frequently Asked Question
                 <br>Sipencatar Mandiri Poltekbang Palembang
@@ -597,7 +677,8 @@
                 <div id="collapseTwelvezz" class="collapse" aria-labelledby="headingThree"
                     data-parent="#accordionExample">
                     <div class="card-body">
-                        Anda dapat melaporkannya ke whatsapp resmi Poltekbang Palembang untuk meminta nomor VA digenerate ulang
+                        Anda dapat melaporkannya ke whatsapp resmi Poltekbang Palembang untuk meminta nomor VA
+                        digenerate ulang
                         <a
                             href="https://web.whatsapp.com/send?phone=8117898081&text=Hi%20Admin%20Poltekbang%20Palembang!,%20ada%20hal%20yang%20ingin%20saya%20tanyakan/disampaikan,%20Terima%20Kasih">
                             08117898081

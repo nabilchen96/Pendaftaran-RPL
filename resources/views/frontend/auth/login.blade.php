@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="login-form-02/css/style.css">
     <link rel="shortcut icon" href="https://poltekbangplg.ac.id/wp-content/uploads/2020/06/favicon.ico"
     type="image/x-icon" />
-    <title>Sipencatar Mandiri Politeknik Penerbangan Palembang</title>
+    <title>Sipencatar Politeknik Penerbangan Palembang</title>
 </head>
 
 <body>
@@ -31,7 +31,7 @@
             <div class="container">
                 <div class="row align-items-center justify-content-center">
                     <div class="col-md-7">
-                        <h3>Login to <br><strong>Sipencatar Mandiri Poltekbang Palembang</strong></h3>
+                        <h3>Login to <br><strong>Sipencatar Poltekbang Palembang</strong></h3>
                         <br>
                         <form id="formLogin">
                             <div class="form-group first">
