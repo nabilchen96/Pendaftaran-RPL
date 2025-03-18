@@ -41,16 +41,22 @@
                     <?php $p = @$_GET['p']; ?>
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item" role="presentation">
-                            <a href="{{ url('verifikasi-berkas') }}?p=Belum Dicek" class="nav-link <?php echo $p == '' || $p == 'Belum Dicek' ? 'active' : ''; ?>">Belum Dicek</a>
+                            <a href="{{ url('verifikasi-berkas') }}?p=Belum Dicek"
+                                class="nav-link <?php echo $p == '' || $p == 'Belum Dicek' ? 'active' : ''; ?>">Belum
+                                Dicek</a>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <a href="{{ url('verifikasi-berkas') }}?p=Lolos Berkas" class="nav-link <?php echo $p == 'Lolos Berkas' ? 'active' : ''; ?>">Lolos Berkas</a>
+                            <a href="{{ url('verifikasi-berkas') }}?p=Lolos Berkas"
+                                class="nav-link <?php echo $p == 'Lolos Berkas' ? 'active' : ''; ?>">Lolos Berkas</a>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <a href="{{ url('verifikasi-berkas') }}?p=Berkas Ditolak" class="nav-link <?php echo $p == 'Berkas Ditolak' ? 'active' : ''; ?>">Berkas Ditolak</a>
+                            <a href="{{ url('verifikasi-berkas') }}?p=Berkas Ditolak"
+                                class="nav-link <?php echo $p == 'Berkas Ditolak' ? 'active' : ''; ?>">Berkas Ditolak</a>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <a href="{{ url('verifikasi-berkas') }}?p=Minta Tinjau Ulang" class="nav-link <?php echo $p == 'Minta Tinjau Ulang' ? 'active' : ''; ?>">Minta Tinjau Ulang</a>
+                            <a href="{{ url('verifikasi-berkas') }}?p=Minta Tinjau Ulang"
+                                class="nav-link <?php echo $p == 'Minta Tinjau Ulang' ? 'active' : ''; ?>">Minta Tinjau
+                                Ulang</a>
                         </li>
                     </ul>
                     <div class="table-responsive mt-4">
@@ -64,7 +70,8 @@
                                     <th class="bg-dark text-white">No Telp</th>
                                     <th class="bg-dark text-white">Prodi Pilihan</th>
                                     <th class="bg-dark text-white">Status Berkas</th>
-                                    <th class="bg-dark text-white" width="5%"></th>
+                                    <th class="bg-dark text-white">Data Belum Diisi</th>
+                                    <th class="bg-dark text-white" width="5%">Edit</th>
                                     <th class="bg-dark text-white" width="5%"></th>
                                 </tr>
                             </thead>
@@ -93,6 +100,46 @@
                                             @endif
 
                                         </td>
+                                        <td style="white-space: nowrap">
+                                            <ul>
+                                                <li>
+                                                    Biodata:
+                                                    <span class="text-danger">
+                                                    {{ $item->tempat_lahir != null ? '' : 'Tempat Lahir, ' }}
+                                                    {{ $item->tanggal_lahir != null ? '' : 'Tanggal Lahir, ' }}
+                                                    {{ $item->agama != null ? '' : 'Agama, ' }}
+                                                    {{ $item->provinsi != null ? '' : 'Provinsi, ' }}
+                                                    {{ $item->kota != null ? '' : 'Kota, ' }}
+                                                    {{ $item->kelurahan != null ? '' : 'Kelurahan, ' }}
+                                                    {{ $item->RT != null ? '' : 'RT, ' }}
+                                                    {{ $item->RW != null ? '' : 'RW, ' }}
+                                                    {{ $item->jalan != null ? '' : 'Nama Jalan, ' }}
+                                                    </span>
+                                                </li>
+                                                <li>
+                                                    Pendidikan: 
+                                                    <span class="text-danger">
+                                                    {{ $item->asal_sekolah != null ? '' : 'Asal Sekolah, ' }}
+                                                    {{ $item->kota_sekolah != null ? '' : 'Kota Sekolah, ' }}
+                                                    {{ $item->asal_jurusan != null ? '' : 'Asal Jurusan, ' }}
+                                                    {{ $item->tahun_lulus != null ? '' : 'Tahun Lulus, ' }}
+                                                    {{ $item->nilai_ijazah_rapot != null ? '' : 'Nilai Ijazah Rapot, ' }}
+                                                    {{ $item->alasan_memilih_prodi != null ? '' : 'Alasan Memilih Prodi, ' }}
+                                                    </span>
+                                                </li>
+                                                <li>
+                                                    Dokumen: 
+                                                    <span class="text-danger">
+                                                    {{ $item->ijazah != null ? '' : 'Dok Ijazah, ' }}
+                                                    {{ $item->ktp != null ? '' : 'Dok KTP, ' }}
+                                                    {{ $item->sp_taruna != null ? '' : 'SP Taruna, ' }}
+                                                    {{ $item->sp_menyetujui_hasil_sipencatar != null ? '' : 'SP Menyetujui Hasil Sipencatar, ' }}
+                                                    {{ $item->sptjm_tidak_buta_warna != null ? '' : 'SPTJM Tidak Buta Warna, ' }}
+                                                    {{ $item->foto != null ? '' : 'Foto, ' }}
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                        </td>
                                         <td>
                                             <a href="{{ url('verifikasi-berkas') }}/{{ $item->id }}">
                                                 <i style="font-size: 1.5rem;" class="text-success bi bi-folder-check"></i>
@@ -100,8 +147,8 @@
                                         </td>
                                         <td>
                                             @if ($item->status_berkas == 'Lolos Berkas')
-                                            <i style="font-size: 1.5rem; color: grey;"
-                                                class="bi bi-file-earmark-check-fill"></i>
+                                                <i style="font-size: 1.5rem; color: grey;"
+                                                    class="bi bi-file-earmark-check-fill"></i>
                                             @else
                                                 <a data-toggle="modal" data-target="#modal" data-bs-id='{{ $item->id }}'
                                                     href="javascript:void(0)">
@@ -139,8 +186,8 @@
                         </div>
                         <div class="form-group">
                             <label for="exampleInputPassword1">Status Verifikasi</label>
-                            <textarea name="alasan_ditolak" placeholder="Alasan Ditolak, Diisi jika verifikasi ditolak" id="alasan_ditolak"
-                                cols="30" rows="5" class="form-control"></textarea>
+                            <textarea name="alasan_ditolak" placeholder="Alasan Ditolak, Diisi jika verifikasi ditolak"
+                                id="alasan_ditolak" cols="30" rows="5" class="form-control"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer p-3">
@@ -155,7 +202,7 @@
 @push('script')
     <script src="https://cdn.datatables.net/fixedcolumns/4.2.2/js/dataTables.fixedColumns.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             getData()
         })
 
@@ -167,7 +214,7 @@
             })
         }
 
-        $('#modal').on('show.bs.modal', function(event) {
+        $('#modal').on('show.bs.modal', function (event) {
             var button = $(event.relatedTarget) // Button that triggered the modal
             var recipient = button.data('bs-id') // Extract info from data-* attributes
 
@@ -190,11 +237,11 @@
             document.getElementById("tombol_kirim").disabled = true;
 
             axios({
-                    method: 'post',
-                    url: '/update-verifikasi-berkas',
-                    data: formData,
-                })
-                .then(function(res) {
+                method: 'post',
+                url: '/update-verifikasi-berkas',
+                data: formData,
+            })
+                .then(function (res) {
                     //handle success         
                     if (res.data.responCode == 1) {
 
@@ -221,7 +268,7 @@
 
                     document.getElementById("tombol_kirim").disabled = false;
                 })
-                .catch(function(res) {
+                .catch(function (res) {
                     document.getElementById("tombol_kirim").disabled = false;
                     //handle error
                     console.log(res);
