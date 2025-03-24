@@ -94,7 +94,7 @@
                                             @endif
                                             @if ($item->alasan_ditolak != null)
                                                 <br><br>
-                                                <b style="white-space: nowrap;">Alasan Ditolak: </b>
+                                                <b style="white-space: nowrap;">Catatan Tambahan: </b>
                                                 <p style="min-width: 200px; max-width: 500px">
                                                     {{ $item->alasan_ditolak }}
                                             @endif
