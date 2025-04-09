@@ -110,9 +110,6 @@
                                                     {{ $item->agama != null ? '' : 'Agama, ' }}
                                                     {{ $item->provinsi != null ? '' : 'Provinsi, ' }}
                                                     {{ $item->kota != null ? '' : 'Kota, ' }}
-                                                    {{ $item->kelurahan != null ? '' : 'Kelurahan, ' }}
-                                                    {{ $item->RT != null ? '' : 'RT, ' }}
-                                                    {{ $item->RW != null ? '' : 'RW, ' }}
                                                     {{ $item->jalan != null ? '' : 'Nama Jalan, ' }}
                                                     </span>
                                                 </li>
