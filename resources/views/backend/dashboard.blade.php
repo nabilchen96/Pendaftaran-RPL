@@ -305,7 +305,7 @@
                     </div>
                     <div class="card shadow tab-pane fade" role="tabpanel" id="profile">
                         <div class="card-body">
-                            <div id="wilayahPendaftar"></div>
+                            <div id="wilayahPendaftar" style="height: 600px; width: 100%"></div>
                         </div>
                     </div>
                 </div>
