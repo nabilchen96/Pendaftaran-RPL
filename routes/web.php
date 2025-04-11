@@ -41,6 +41,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/status-pendaftar', 'App\Http\Controllers\DashboardController@statusPendaftar');
     Route::get('/statistik-pendaftar', 'App\Http\Controllers\DashboardController@statistikPendaftar');
     Route::get('/statistik-pendaftar-tahunan', 'App\Http\Controllers\DashboardController@statistikPendaftarTahunan');
+    Route::get('/statistik-wilayah-pendaftar', 'App\Http\Controllers\DashboardController@wilayahPendaftar');
 
     //USER
     Route::get('/user', 'App\Http\Controllers\UserController@index')->middleware('checkRole:Admin');
@@ -111,6 +112,7 @@ Route::group(['middleware' => 'auth'], function () {
 
     //PEMBAYRAN
     Route::get('/pembayaran', 'App\Http\Controllers\PembayaranController@index');
+    Route::get('/statistik-pembayaran', 'App\Http\Controllers\PembayaranController@statistikPembayar');
 
     //AKTIVASI VA
     Route::get('/aktivasi-va/{id}', 'App\Http\Controllers\PembayaranController@aktivasiVA');

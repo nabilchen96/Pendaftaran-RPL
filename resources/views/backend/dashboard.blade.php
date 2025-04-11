@@ -64,72 +64,72 @@
         </div>
     </div>
     <!-- <div class="row">
-        <div class="col-lg-12">
-            <ul class="nav-x nav-lt-tab-x" style="padding-left: 0px; border: 0; margin-top: -20px; margin-bottom: 25px;"
-                role="tablist">
-                <li class="nav-item-x" style="margin-right: 13px;">
-                    <iframe style="
-                        background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
-                        background-position: center;
-                        background-size: cover;
-                        width: 360px; 
-                        min-height: 200px;
-                        border-radius: 10px; 
-                        border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
-                        title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </li>
-                <li class="nav-item-x" style="margin-right: 13px;">
-                    <iframe style="
-                        background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
-                        background-position: center;
-                        background-size: cover;
-                        width: 360px; 
-                        min-height: 200px;
-                        border-radius: 10px; 
-                        border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
-                        title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </li>
-                <li class="nav-item-x" style="margin-right: 13px;">
-                    <iframe style="
-                        background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
-                        background-position: center;
-                        background-size: cover;
-                        width: 360px; 
-                        min-height: 200px;
-                        border-radius: 10px; 
-                        border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
-                        title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </li>
-                <li class="nav-item-x" style="margin-right: 13px;">
-                    <a href="">
-                        <div class="card" style="
-                            background-image: linear-gradient(360deg, black, transparent), 
-                            url('https://lh5.googleusercontent.com/p/AF1QipNQoAc3oaLFLN0RZu_v2oV2qYoTXT7HA7ncWmOk=w426-h240-k-no'); 
-                            background-position: center;
-                            background-size: cover;
-                            width: 360px; 
-                            min-height: 200px;
-                            border-radius: 10px; 
-                            border: none;">
-                            <div class="card-body" style="white-space: normal;">
-                                <div>
-                                    <h6 style="text-align: center;" class="card-title text-white">
-                                        📺Saksikan Video menark lainnya di Youtube Poltekbang Palembang 🚀
-                                    </h6>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div> -->
+                                                                                <div class="col-lg-12">
+                                                                                    <ul class="nav-x nav-lt-tab-x" style="padding-left: 0px; border: 0; margin-top: -20px; margin-bottom: 25px;"
+                                                                                        role="tablist">
+                                                                                        <li class="nav-item-x" style="margin-right: 13px;">
+                                                                                            <iframe style="
+                                                                                                background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
+                                                                                                background-position: center;
+                                                                                                background-size: cover;
+                                                                                                width: 360px; 
+                                                                                                min-height: 200px;
+                                                                                                border-radius: 10px; 
+                                                                                                border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
+                                                                                                title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
+                                                                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                                                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                                                                        </li>
+                                                                                        <li class="nav-item-x" style="margin-right: 13px;">
+                                                                                            <iframe style="
+                                                                                                background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
+                                                                                                background-position: center;
+                                                                                                background-size: cover;
+                                                                                                width: 360px; 
+                                                                                                min-height: 200px;
+                                                                                                border-radius: 10px; 
+                                                                                                border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
+                                                                                                title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
+                                                                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                                                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                                                                        </li>
+                                                                                        <li class="nav-item-x" style="margin-right: 13px;">
+                                                                                            <iframe style="
+                                                                                                background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
+                                                                                                background-position: center;
+                                                                                                background-size: cover;
+                                                                                                width: 360px; 
+                                                                                                min-height: 200px;
+                                                                                                border-radius: 10px; 
+                                                                                                border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
+                                                                                                title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
+                                                                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                                                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                                                                        </li>
+                                                                                        <li class="nav-item-x" style="margin-right: 13px;">
+                                                                                            <a href="">
+                                                                                                <div class="card" style="
+                                                                                                    background-image: linear-gradient(360deg, black, transparent), 
+                                                                                                    url('https://lh5.googleusercontent.com/p/AF1QipNQoAc3oaLFLN0RZu_v2oV2qYoTXT7HA7ncWmOk=w426-h240-k-no'); 
+                                                                                                    background-position: center;
+                                                                                                    background-size: cover;
+                                                                                                    width: 360px; 
+                                                                                                    min-height: 200px;
+                                                                                                    border-radius: 10px; 
+                                                                                                    border: none;">
+                                                                                                    <div class="card-body" style="white-space: normal;">
+                                                                                                        <div>
+                                                                                                            <h6 style="text-align: center;" class="card-title text-white">
+                                                                                                                📺Saksikan Video menark lainnya di Youtube Poltekbang Palembang 🚀
+                                                                                                            </h6>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </a>
+                                                                                        </li>
+                                                                                    </ul>
+                                                                                </div>
+                                                                            </div> -->
     <div class="row">
         @if (Auth::user()->role == 'Pendaftar')
             <div class="col-md-12 mb-4">
@@ -285,6 +285,32 @@
                 </div>
             </div>
             <div class="col-lg-12 mb-4">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button"
+                            role="tab" aria-controls="home" aria-selected="true"><i class="bi bi-geo-alt"></i> Peta
+                            Sebaran</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button"
+                            role="tab" aria-controls="profile" aria-selected="false"><i class="bi bi-bar-chart"></i> Diagram
+                            Batang</button>
+                    </li>
+                </ul>
+                <div class="tab-content p-0" style="border: none;" id="myTabContent">
+                    <div class="card shadow tab-pane fade show active" role="tabpanel" id="home">
+                        <div class="card-body">
+                            <div id="container" style="height: 600px; width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="card shadow tab-pane fade" role="tabpanel" id="profile">
+                        <div class="card-body">
+                            <div id="wilayahPendaftar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12 mb-4">
                 <div class="card shadow">
                     <div class="card-body">
                         <div id="statistikPendaftar"></div>
@@ -338,12 +364,12 @@
                                 <li class="nav-item" role="presentation">
                                     <a href="{{ url('dashboard') }}?id_gelombang={{ $i->id }}"
                                         class="nav-link 
-                                                                                                                                                                                                            @if(Request('id_gelombang'))
-                                                                                                                                                                                                                {{ Request('id_gelombang') == $i->id ? 'active' : ''}}
-                                                                                                                                                                                                            @elseif($k == 0)
-                                                                                                                                                                                                                active
-                                                                                                                                                                                                            @endif
-                                                                                                                                                                                                            ">
+                                                                                                                                                                                                                                                                                                                                                                                                                                    @if(Request('id_gelombang'))
+                                                                                                                                                                                                                                                                                                                                                                                                                                        {{ Request('id_gelombang') == $i->id ? 'active' : ''}}
+                                                                                                                                                                                                                                                                                                                                                                                                                                    @elseif($k == 0)
+                                                                                                                                                                                                                                                                                                                                                                                                                                        active
+                                                                                                                                                                                                                                                                                                                                                                                                                                    @endif
+                                                                                                                                                                                                                                                                                                                                                                                                                                    ">
                                         {{ $i->gelombang }}
                                     </a>
                                 </li>
@@ -437,8 +463,45 @@
     </div>
 @endsection
 @push('script')
-    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <!-- <script src="https://code.highcharts.com/highcharts.js"></script> -->
     <script src="https://cdn.datatables.net/fixedcolumns/4.2.2/js/dataTables.fixedColumns.min.js"></script>
+    <!-- <script src="https://code.highcharts.com/highcharts.js"></script> -->
+    <script src="https://code.highcharts.com/maps/highmaps.js"></script>
+    <!-- <script src="https://code.highcharts.com/maps/modules/exporting.js"></script> -->
+    <script src="https://code.highcharts.com/mapdata/countries/id/id-all.js"></script>
+    <script>
+        fetch('/statistik-wilayah-pendaftar')
+            .then(response => response.json())
+            .then(data => {
+                Highcharts.mapChart('container', {
+                    chart: {
+                        map: 'countries/id/id-all' // ✅ ini yang benar
+                    },
+                    title: {
+                        text: 'Statistik Pendaftar Berdasarkan Provinsi'
+                    },
+                    subtitle: {
+                        text: 'Data Dihitung Berdasarkan Kode NIK'
+                    },
+                    colorAxis: {
+                        min: 0
+                    },
+                    series: [{
+                        data: data,
+                        name: 'Total User',
+                        states: {
+                            hover: {
+                                color: '#BADA55'
+                            }
+                        },
+                        dataLabels: {
+                            enabled: true,
+                            format: '{point.name}'
+                        }
+                    }]
+                });
+            });
+    </script>
     <script>
         axios.get('/pilihan-prodi').then(function (res) {
 
@@ -477,6 +540,19 @@
             })
 
             statistikPendaftar(tanggal, total_pendaftar)
+        })
+
+        axios.get('/statistik-wilayah-pendaftar').then(function (res) {
+
+            let nama = res.data.map(function (e) {
+                return e.nama
+            })
+
+            let total_pendaftar = res.data.map(function (e) {
+                return e.value
+            })
+
+            statistikWilayahPendaftar(nama, total_pendaftar)
         })
         var seriesData = [];
         var categories = [];
@@ -594,6 +670,63 @@
                 }]
             });
         }
+
+        function statistikWilayahPendaftar(nama, total_pendaftar) {
+            // Fungsi buat warna hex acak
+            const getRandomColor = () => {
+                return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+            };
+
+            // Gabungkan nilai dan warna acak
+            const dataWarna = total_pendaftar.map(jumlah => ({
+                y: jumlah,
+                color: getRandomColor()
+            }));
+
+            Highcharts.chart('wilayahPendaftar', {
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: 'Provinsi Pendaftar'
+                },
+                subtitle: {
+                    text: 'Data Dihitung Berdasarkan Kode NIK'
+                },
+                xAxis: {
+                    categories: nama,
+                    crosshair: true
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: ''
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{point.color};padding:0">{series.name}: </td>' +
+                        '<td style="padding:0"><b>{point.y:.1f}</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                plotOptions: {
+                    column: {
+                        pointPadding: 0.2,
+                        borderWidth: 0,
+                        dataLabels: {
+                            enabled: true
+                        }
+                    },
+                },
+                series: [{
+                    name: 'Provinsi',
+                    data: dataWarna
+                }]
+            });
+        }
+
 
         function statusPendaftar(jadwal, total_catar) {
             Highcharts.chart('statusPendaftar', {
