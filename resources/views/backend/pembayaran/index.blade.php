@@ -41,11 +41,11 @@
                 ->leftjoin('jadwals', 'jadwals.id', '=', 'virtual_accounts.tahapan_id')
                 ->leftjoin('tahun_akademiks', 'tahun_akademiks.id', '=', 'jadwals.tahun_akademik_id')
                 ->selectRaw('
-                                                                                                                                                                        COUNT(CASE WHEN virtual_accounts.status != 2 THEN 1 END) as va_belum_bayar,
-                                                                                                                                                                        COUNT(CASE WHEN virtual_accounts.status = 2 THEN 1 END) as va_sudah_bayar,
-                                                                                                                                                                        SUM(CASE WHEN virtual_accounts.status = 2 THEN jadwals.biaya - virtual_accounts.kurang_bayar END) as total_pendapatan,
-                                                                                                                                                                        SUM(CASE WHEN virtual_accounts.status != 2 THEN jadwals.biaya END) as potensi_pendapatan
-                                                                                                                                                                    ')
+                                                                                                                                                                                                COUNT(CASE WHEN virtual_accounts.status != 2 THEN 1 END) as va_belum_bayar,
+                                                                                                                                                                                                COUNT(CASE WHEN virtual_accounts.status = 2 THEN 1 END) as va_sudah_bayar,
+                                                                                                                                                                                                SUM(CASE WHEN virtual_accounts.status = 2 THEN jadwals.biaya - virtual_accounts.kurang_bayar END) as total_pendapatan,
+                                                                                                                                                                                                SUM(CASE WHEN virtual_accounts.status != 2 THEN jadwals.biaya END) as potensi_pendapatan
+                                                                                                                                                                                            ')
                 ->where('tahun_akademiks.status', 'Aktif')
                 ->first();
 
@@ -366,12 +366,12 @@
                 reversed: false
             },
             plotOptions: {
-                bar: { // <--- diganti dari 'column' ke 'bar'
+                bar: {
                     stacking: 'normal',
                     dataLabels: {
                         enabled: true,
                         formatter: function () {
-                            return this.point.y > 0 ? this.point.customLabel : null;
+                            return this.point.y > 0 ? `${this.point.customLabel}(${this.point.y})` : null;
                         },
                         style: {
                             fontWeight: 'bold',
