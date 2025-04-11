@@ -41,11 +41,11 @@
                 ->leftjoin('jadwals', 'jadwals.id', '=', 'virtual_accounts.tahapan_id')
                 ->leftjoin('tahun_akademiks', 'tahun_akademiks.id', '=', 'jadwals.tahun_akademik_id')
                 ->selectRaw('
-                                                                                                                                                                                    COUNT(CASE WHEN virtual_accounts.status != 2 THEN 1 END) as va_belum_bayar,
-                                                                                                                                                                                    COUNT(CASE WHEN virtual_accounts.status = 2 THEN 1 END) as va_sudah_bayar,
-                                                                                                                                                                                    SUM(CASE WHEN virtual_accounts.status = 2 THEN jadwals.biaya - virtual_accounts.kurang_bayar END) as total_pendapatan,
-                                                                                                                                                                                    SUM(CASE WHEN virtual_accounts.status != 2 THEN jadwals.biaya END) as potensi_pendapatan
-                                                                                                                                                                                ')
+                                                                                                                                                                        COUNT(CASE WHEN virtual_accounts.status != 2 THEN 1 END) as va_belum_bayar,
+                                                                                                                                                                        COUNT(CASE WHEN virtual_accounts.status = 2 THEN 1 END) as va_sudah_bayar,
+                                                                                                                                                                        SUM(CASE WHEN virtual_accounts.status = 2 THEN jadwals.biaya - virtual_accounts.kurang_bayar END) as total_pendapatan,
+                                                                                                                                                                        SUM(CASE WHEN virtual_accounts.status != 2 THEN jadwals.biaya END) as potensi_pendapatan
+                                                                                                                                                                    ')
                 ->where('tahun_akademiks.status', 'Aktif')
                 ->first();
 
@@ -129,7 +129,7 @@
             <div class="col-lg-12 mt-4">
                 <div class="card shadow">
                     <div class="card-body">
-                        <div id="statistikPembayaran"></div>
+                        <div id="statistikPembayaran" style="height: 550px;"></div>
                     </div>
                 </div>
             </div>
@@ -276,7 +276,7 @@
 
             // Data asli (label per batang)
             {
-                name: 'MBU - Sudah Bayar',
+                name: 'MBU',
                 data: chartData.map(item => ({
                     y: Number(item.mbu_sudah_bayar),
                     customLabel: 'MBU',
@@ -286,7 +286,7 @@
                 showInLegend: false
             },
             {
-                name: 'MBU - Belum Bayar',
+                name: 'MBU',
                 data: chartData.map(item => ({
                     y: Number(item.mbu_belum_bayar),
                     customLabel: 'MBU'
@@ -296,7 +296,7 @@
                 showInLegend: false
             },
             {
-                name: 'TRBU - Sudah Bayar',
+                name: 'TRBU',
                 data: chartData.map(item => ({
                     y: Number(item.trbu_sudah_bayar),
                     customLabel: 'TRBU'
@@ -306,7 +306,7 @@
                 showInLegend: false
             },
             {
-                name: 'TRBU - Belum Bayar',
+                name: 'TRBU',
                 data: chartData.map(item => ({
                     y: Number(item.trbu_belum_bayar),
                     customLabel: 'TRBU'
@@ -316,7 +316,7 @@
                 showInLegend: false
             },
             {
-                name: 'PPKP - Sudah Bayar',
+                name: 'PPKP',
                 data: chartData.map(item => ({
                     y: Number(item.ppkp_sudah_bayar),
                     customLabel: 'PPKP'
@@ -326,20 +326,20 @@
                 showInLegend: false
             },
             {
-                name: 'PPKP - Belum Bayar',
+                name: 'PPKP',
                 data: chartData.map(item => ({
                     y: Number(item.ppkp_belum_bayar),
                     customLabel: 'PPKP'
                 })),
                 color: '#fc8496',
                 stack: 'PPKP',
-                showInLegend: true
+                showInLegend: false
             }
         ];
 
         Highcharts.chart('statistikPembayaran', {
             chart: {
-                type: 'column'
+                type: 'bar'
             },
             title: {
                 text: 'Grafik Pembayaran per Tahap dan Prodi'
@@ -366,17 +366,12 @@
                 reversed: false
             },
             plotOptions: {
-                column: {
+                bar: { // <--- diganti dari 'column' ke 'bar'
                     stacking: 'normal',
                     dataLabels: {
                         enabled: true,
                         formatter: function () {
-                            // Pastikan hanya satu label yang muncul per kolom (kategori)
-                            // Kita hanya menampilkan label untuk bagian terakhir dalam setiap kategori
-                            if (this.point.index === 0) {  // Hanya tampilkan untuk index pertama per kategori
-                                return this.point.customLabel; // Tampilkan label hanya untuk seri pertama
-                            }
-                            return null;  // Untuk seri lainnya, tidak ada label
+                            return this.point.y > 0 ? this.point.customLabel : null;
                         },
                         style: {
                             fontWeight: 'bold',

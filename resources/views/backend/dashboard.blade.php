@@ -685,7 +685,7 @@
 
             Highcharts.chart('wilayahPendaftar', {
                 chart: {
-                    type: 'column'
+                    type: 'bar'
                 },
                 title: {
                     text: 'Provinsi Pendaftar'
@@ -831,7 +831,7 @@
                 },
                 xAxis: {
                     categories: categories,
-                    crosshair: true
+                    crosshair: true,
                 },
                 yAxis: {
                     min: 0,
