@@ -15,6 +15,7 @@ class VerifikasiBerkasController extends Controller
 
         $catar = DB::table('catars')
                 ->leftjoin('users', 'users.id', '=', 'catars.user_id')
+                ->leftjoin('gelombangs', 'gelombangs.id', '=', 'catars.gelombang_id')
                 ->leftjoin('dokumens', 'dokumens.catar_id', '=', 'catars.id')
                 ->leftjoin('prodis', 'prodis.id', '=', 'catars.prodi_id')
                 ->leftjoin('tahun_akademiks', 'tahun_akademiks.id', '=', 'catars.tahun_akademik_id')
@@ -24,7 +25,8 @@ class VerifikasiBerkasController extends Controller
                     'users.name',
                     'users.email',
                     'catars.*',
-                    'nama_prodi'
+                    'nama_prodi',
+                    'gelombangs.gelombang'
                 )
                 ->where('tahun_akademiks.status', 'Aktif')
                 ->where('catars.status_berkas', Request('p') ?? 'Belum Dicek')
