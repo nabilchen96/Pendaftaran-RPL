@@ -124,6 +124,7 @@
                                                     'gelombangs.*'
                                                 )
                                                 ->where('tahun_akademiks.status', 'Aktif')
+                                                ->where('gelombangs.status', 'Aktif')
                                                 ->get();
                                         @endphp
 
