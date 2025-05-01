@@ -22,6 +22,23 @@
         td {
             white-space: nowrap;
         }
+
+        /* Mengatur ukuran dan margin panah sorting di DataTables */
+        table.dataTable thead .sorting::after,
+        table.dataTable thead .sorting_asc::after,
+        table.dataTable thead .sorting_desc::after {
+            margin-bottom: 5px !important;
+            content: "▲" !important;
+            top: 7px !important;
+        }
+
+        table.dataTable thead .sorting::before,
+        table.dataTable thead .sorting_asc::before,
+        table.dataTable thead .sorting_desc::before {
+            margin-top: -5px !important;
+            content: "▼" !important;
+            bottom: 7px !important;
+        }
     </style>
 @endpush
 @section('content')
@@ -71,6 +88,7 @@
                                     <th class="bg-dark text-white">No Telp</th>
                                     <th class="bg-dark text-white">Prodi Pilihan</th>
                                     <th class="bg-dark text-white">Status Berkas</th>
+                                    <th class="bg-dark text-white">Waktu Lolos Berkas</th>
                                     <th class="bg-dark text-white">Data Belum Diisi</th>
                                     <th class="bg-dark text-white" width="5%">Edit</th>
                                     <th class="bg-dark text-white" width="5%"></th>
@@ -102,39 +120,44 @@
                                             @endif
 
                                         </td>
+                                        <td style="white-space: nowrap;">
+                                            @if ($item->status_berkas == 'Lolos Berkas')
+                                                {{ $item->updated_at }}
+                                            @endif
+                                        </td>
                                         <td style="white-space: nowrap">
                                             <ul>
                                                 <li>
                                                     Biodata:
                                                     <span class="text-danger">
-                                                    {{ $item->tempat_lahir != null ? '' : 'Tempat Lahir, ' }}
-                                                    {{ $item->tanggal_lahir != null ? '' : 'Tanggal Lahir, ' }}
-                                                    {{ $item->agama != null ? '' : 'Agama, ' }}
-                                                    {{ $item->provinsi != null ? '' : 'Provinsi, ' }}
-                                                    {{ $item->kota != null ? '' : 'Kota, ' }}
-                                                    {{ $item->jalan != null ? '' : 'Nama Jalan, ' }}
+                                                        {{ $item->tempat_lahir != null ? '' : 'Tempat Lahir, ' }}
+                                                        {{ $item->tanggal_lahir != null ? '' : 'Tanggal Lahir, ' }}
+                                                        {{ $item->agama != null ? '' : 'Agama, ' }}
+                                                        {{ $item->provinsi != null ? '' : 'Provinsi, ' }}
+                                                        {{ $item->kota != null ? '' : 'Kota, ' }}
+                                                        {{ $item->jalan != null ? '' : 'Nama Jalan, ' }}
                                                     </span>
                                                 </li>
                                                 <li>
-                                                    Pendidikan: 
+                                                    Pendidikan:
                                                     <span class="text-danger">
-                                                    {{ $item->asal_sekolah != null ? '' : 'Asal Sekolah, ' }}
-                                                    {{ $item->kota_sekolah != null ? '' : 'Kota Sekolah, ' }}
-                                                    {{ $item->asal_jurusan != null ? '' : 'Asal Jurusan, ' }}
-                                                    {{ $item->tahun_lulus != null ? '' : 'Tahun Lulus, ' }}
-                                                    {{ $item->nilai_ijazah_rapot != null ? '' : 'Nilai Ijazah Rapot, ' }}
-                                                    {{ $item->alasan_memilih_prodi != null ? '' : 'Alasan Memilih Prodi, ' }}
+                                                        {{ $item->asal_sekolah != null ? '' : 'Asal Sekolah, ' }}
+                                                        {{ $item->kota_sekolah != null ? '' : 'Kota Sekolah, ' }}
+                                                        {{ $item->asal_jurusan != null ? '' : 'Asal Jurusan, ' }}
+                                                        {{ $item->tahun_lulus != null ? '' : 'Tahun Lulus, ' }}
+                                                        {{ $item->nilai_ijazah_rapot != null ? '' : 'Nilai Ijazah Rapot, ' }}
+                                                        {{ $item->alasan_memilih_prodi != null ? '' : 'Alasan Memilih Prodi, ' }}
                                                     </span>
                                                 </li>
                                                 <li>
-                                                    Dokumen: 
+                                                    Dokumen:
                                                     <span class="text-danger">
-                                                    {{ $item->ijazah != null ? '' : 'Dok Ijazah, ' }}
-                                                    {{ $item->ktp != null ? '' : 'Dok KTP, ' }}
-                                                    {{ $item->sp_taruna != null ? '' : 'SP Taruna, ' }}
-                                                    {{ $item->sp_menyetujui_hasil_sipencatar != null ? '' : 'SP Menyetujui Hasil Sipencatar, ' }}
-                                                    {{ $item->sptjm_tidak_buta_warna != null ? '' : 'SPTJM Tidak Buta Warna, ' }}
-                                                    {{ $item->foto != null ? '' : 'Foto, ' }}
+                                                        {{ $item->ijazah != null ? '' : 'Dok Ijazah, ' }}
+                                                        {{ $item->ktp != null ? '' : 'Dok KTP, ' }}
+                                                        {{ $item->sp_taruna != null ? '' : 'SP Taruna, ' }}
+                                                        {{ $item->sp_menyetujui_hasil_sipencatar != null ? '' : 'SP Menyetujui Hasil Sipencatar, ' }}
+                                                        {{ $item->sptjm_tidak_buta_warna != null ? '' : 'SPTJM Tidak Buta Warna, ' }}
+                                                        {{ $item->foto != null ? '' : 'Foto, ' }}
                                                     </span>
                                                 </li>
                                             </ul>
@@ -207,7 +230,8 @@
 
         function getData() {
             $("#myTable").DataTable({
-                "ordering": false,
+                // "ordering": false,
+                "ordering": true,
                 scrollX: true,
                 scrollCollapse: true,
             })
