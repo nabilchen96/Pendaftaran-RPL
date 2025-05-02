@@ -11,148 +11,165 @@ use App\Http\Controllers\UploadTXTController;
 
 class VerifikasiBerkasController extends Controller
 {
-    public function index(){
+    public function index()
+    {
+
+        $subquery = "
+            SELECT catar_id, file_konfirmasi FROM (
+                SELECT *,
+                ROW_NUMBER() OVER (PARTITION BY catar_id ORDER BY id ASC) as rn
+                FROM virtual_accounts
+            ) as ranked
+            WHERE rn = 1
+        ";
 
         $catar = DB::table('catars')
-                ->leftjoin('users', 'users.id', '=', 'catars.user_id')
-                ->leftjoin('gelombangs', 'gelombangs.id', '=', 'catars.gelombang_id')
-                ->leftjoin('dokumens', 'dokumens.catar_id', '=', 'catars.id')
-                ->leftjoin('prodis', 'prodis.id', '=', 'catars.prodi_id')
-                ->leftjoin('tahun_akademiks', 'tahun_akademiks.id', '=', 'catars.tahun_akademik_id')
-                ->select(
-                    'dokumens.*',
-                    'users.foto',
-                    'users.name',
-                    'users.email',
-                    'catars.*',
-                    'nama_prodi',
-                    'gelombangs.gelombang'
-                )
-                ->where('tahun_akademiks.status', 'Aktif')
-                ->where('catars.status_berkas', Request('p') ?? 'Belum Dicek')
-                ->get();
+            ->leftJoin('users', 'users.id', '=', 'catars.user_id')
+            ->leftJoin('gelombangs', 'gelombangs.id', '=', 'catars.gelombang_id')
+            ->leftJoin('dokumens', 'dokumens.catar_id', '=', 'catars.id')
+            ->leftJoin('prodis', 'prodis.id', '=', 'catars.prodi_id')
+            ->leftJoin('tahun_akademiks', 'tahun_akademiks.id', '=', 'catars.tahun_akademik_id')
+            ->leftJoin(DB::raw("($subquery) as virtual_accounts"), function ($join) {
+                $join->on('virtual_accounts.catar_id', '=', 'catars.id');
+            })
+            ->select(
+                'dokumens.*',
+                'users.foto',
+                'users.name',
+                'users.email',
+                'catars.*',
+                'nama_prodi',
+                'gelombangs.gelombang',
+                'virtual_accounts.file_konfirmasi'
+            )
+            ->where('tahun_akademiks.status', 'Aktif')
+            ->where('catars.status_berkas', Request('p') ?? 'Belum Dicek')
+            ->get();
 
-                // dd($catar);
 
-        return view('backend.verifikasi_berkas.index',[
-            'catar'  => $catar
+        // dd($catar);
+
+        return view('backend.verifikasi_berkas.index', [
+            'catar' => $catar
         ]);
     }
 
-    public function detail($id){
+    public function detail($id)
+    {
 
         $data = DB::table('catars')
-                    ->leftjoin('users', 'users.id', '=', 'catars.user_id')
-                    ->leftjoin('prodis', 'prodis.id', '=', 'catars.prodi_id')
-                    ->select(
-                        'catars.*',
-                        'users.name',
-                        'users.email',
-                        'prodis.nama_prodi',
-                    )
-                    ->where('catars.id', $id)->first();
+            ->leftjoin('users', 'users.id', '=', 'catars.user_id')
+            ->leftjoin('prodis', 'prodis.id', '=', 'catars.prodi_id')
+            ->select(
+                'catars.*',
+                'users.name',
+                'users.email',
+                'prodis.nama_prodi',
+            )
+            ->where('catars.id', $id)->first();
 
-        if(Request('p') == 'contact'){
+        if (Request('p') == 'contact') {
 
             $dokumen = DB::table('catars')
-                    ->leftjoin('users', 'users.id', '=', 'catars.user_id')
-                    ->leftjoin('dokumens', 'dokumens.catar_id', '=', 'catars.id')
-                    ->select(
-                        'dokumens.*',
-                        'users.foto',
-                        'catars.status_berkas'
-                    )
-                    ->where('catars.id', $id)->first();
+                ->leftjoin('users', 'users.id', '=', 'catars.user_id')
+                ->leftjoin('dokumens', 'dokumens.catar_id', '=', 'catars.id')
+                ->select(
+                    'dokumens.*',
+                    'users.foto',
+                    'catars.status_berkas'
+                )
+                ->where('catars.id', $id)->first();
 
         }
 
         //info pembayaran
         $pembayaran = DB::table('virtual_accounts as va')
-                        ->leftjoin('catars as c', 'c.id', '=', 'va.catar_id')
-                        ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
-                        ->orderBy('va.created_at', 'desc')
-                        ->where('c.user_id', Auth::id())
-                        ->where('va.status', 0)
-                        ->count();
+            ->leftjoin('catars as c', 'c.id', '=', 'va.catar_id')
+            ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
+            ->orderBy('va.created_at', 'desc')
+            ->where('c.user_id', Auth::id())
+            ->where('va.status', 0)
+            ->count();
 
 
         return view('backend.verifikasi_berkas.detail', [
-            'data'          => $data ?? [],
-            'dokumen'       => $dokumen ?? [],
-            'pembayaran'    => $pembayaran
+            'data' => $data ?? [],
+            'dokumen' => $dokumen ?? [],
+            'pembayaran' => $pembayaran
         ]);
     }
 
-    public function update(Request $request){
+    public function update(Request $request)
+    {
 
         // dd('tes');
 
         $validator = Validator::make($request->all(), [
-            'id'            => 'required',
+            'id' => 'required',
             'status_berkas' => 'required'
         ]);
 
-        if($validator->fails()){
+        if ($validator->fails()) {
             $data = [
-                'responCode'    => 0,
-                'respon'        => $validator->errors()
+                'responCode' => 0,
+                'respon' => $validator->errors()
             ];
-        }else{
+        } else {
 
             // dd('tes');
-            
+
             //update berkas pendaftar
             // $catar = Catar::find($request->id);
             $catar = DB::table('catars as c')
-                        ->leftjoin('prodis as p', 'p.id', '=', 'c.prodi_id')
-                        ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
-                        ->select(
-                            'c.*',
-                            'p.nama_prodi',
-                            'u.name'
-                        )
-                        ->where('c.id', $request->id)
-                        ->first();
+                ->leftjoin('prodis as p', 'p.id', '=', 'c.prodi_id')
+                ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
+                ->select(
+                    'c.*',
+                    'p.nama_prodi',
+                    'u.name'
+                )
+                ->where('c.id', $request->id)
+                ->first();
 
-                        // dd($catar);
+            // dd($catar);
 
             $tahapanLama = $catar->tahapan_id;
 
             //get data jadwal
             $jadwal = DB::table('jadwals as j')
-                        ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
-                        ->where('ta.status', 'Aktif')
-                        ->where('j.Kategori', 'Seleksi')
-                        ->where('j.id', '>', $catar->tahapan_id)
-                        ->select(
-                            'j.id',
-                            'j.biaya', 
-                            'j.tanggal_selesai',
-                            'j.jadwal'
-                        )
-                        ->where('j.biaya', '==', 0)
-                        ->first();
+                ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                ->where('ta.status', 'Aktif')
+                ->where('j.Kategori', 'Seleksi')
+                ->where('j.id', '>', $catar->tahapan_id)
+                ->select(
+                    'j.id',
+                    'j.biaya',
+                    'j.tanggal_selesai',
+                    'j.jadwal'
+                )
+                ->where('j.biaya', '==', 0)
+                ->first();
 
-                        // dd($jadwal);
+            // dd($jadwal);
 
-            if($request->status_berkas == 'Lolos Berkas'){
+            if ($request->status_berkas == 'Lolos Berkas') {
 
                 DB::beginTransaction();
 
-                try{
+                try {
 
-                    
+
                     $tahapan_id = @$jadwal->id;
-                    
+
                     // dd($tahapan_id ?? $catar->tahapan_id);
                     // update tahapan catar
                     $data = DB::table('catars')
-                    ->where('id', $catar->id)
-                    ->update([
-                        'status_berkas'  => $request->status_berkas, 
-                        'alasan_ditolak' => $request->alasan_ditolak,
-                        'tahapan_id'     => $tahapan_id ?? $catar->tahapan_id
-                    ]);
+                        ->where('id', $catar->id)
+                        ->update([
+                            'status_berkas' => $request->status_berkas,
+                            'alasan_ditolak' => $request->alasan_ditolak,
+                            'tahapan_id' => $tahapan_id ?? $catar->tahapan_id
+                        ]);
 
                     $jadwal2 = DB::table('jadwals as j')
                         ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
@@ -161,23 +178,23 @@ class VerifikasiBerkasController extends Controller
                         ->where('j.id', '>', $tahapanLama)
                         ->select(
                             'j.id',
-                            'j.biaya', 
+                            'j.biaya',
                             'j.tanggal_selesai',
                             'j.jadwal'
                         )
                         ->first();
 
-                        // dd($jadwal2);
+                    // dd($jadwal2);
 
-        
+
                     //create va jika tahapan seleksi memiliki biaya
-                    if(@$jadwal2->biaya != '0' || @$jadwal2->biaya != null){
+                    if (@$jadwal2->biaya != '0' || @$jadwal2->biaya != null) {
 
                         // dd($jadwal);
 
                         //CREATE VA TXT
-                        $nama_file = "89684".time().$catar->no_pendaftaran.".txt";
-    $isi_file = "".$catar->no_va."|||IDR|".$catar->name."|-|".$catar->nama_prodi."|".@$jadwal2->jadwal."||||||||||||||||||||||".date('Ymd')."|".date('Ymd', strtotime($jadwal2->tanggal_selesai))."|01\NOMINAL\NOMINAL\\$jadwal2->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
+                        $nama_file = "89684" . time() . $catar->no_pendaftaran . ".txt";
+                        $isi_file = "" . $catar->no_va . "|||IDR|" . $catar->name . "|-|" . $catar->nama_prodi . "|" . @$jadwal2->jadwal . "||||||||||||||||||||||" . date('Ymd') . "|" . date('Ymd', strtotime($jadwal2->tanggal_selesai)) . "|01\NOMINAL\NOMINAL\\$jadwal2->biaya|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|\\\\\\|~";
 
 
                         // Mendapatkan path ke direktori "asset"
@@ -199,12 +216,12 @@ class VerifikasiBerkasController extends Controller
                         $otherController->uploadVA($nama_file);
 
                         // dd('tes');
-        
+
                         //CREATE VA
                         DB::table('virtual_accounts')->insert([
-                            'catar_id'      => $request->id,
-                            'tahapan_id'    => @$jadwal2->id ?? $catar->tahapan_id,
-                            'created_at'    => date('Y-m-d h:i:s')
+                            'catar_id' => $request->id,
+                            'tahapan_id' => @$jadwal2->id ?? $catar->tahapan_id,
+                            'created_at' => date('Y-m-d h:i:s')
                         ]);
 
 
@@ -213,33 +230,33 @@ class VerifikasiBerkasController extends Controller
                     DB::commit();
 
                     $data = [
-                        'responCode'    => 1,
-                        'respon'        => 'Data Sukses Disimpan'
+                        'responCode' => 1,
+                        'respon' => 'Data Sukses Disimpan'
                     ];
 
-                }catch(\Exception $e){
+                } catch (\Exception $e) {
 
                     DB::rollback();
-    
+
                     $data = [
                         'responCode' => 0,
-                        'respon'     => 'Gagal Daftar! '.$e
+                        'respon' => 'Gagal Daftar! ' . $e
                     ];
                 }
 
-            }else{
+            } else {
 
                 //update tahapan catar jika tidak lolos berkas
                 $data = DB::table('catars')
-                ->where('id', $catar->id)
-                ->update([
-                    'status_berkas'  => $request->status_berkas, 
-                    'alasan_ditolak' => $request->alasan_ditolak,
-                 ]);
+                    ->where('id', $catar->id)
+                    ->update([
+                        'status_berkas' => $request->status_berkas,
+                        'alasan_ditolak' => $request->alasan_ditolak,
+                    ]);
 
-                 $data = [
-                    'responCode'    => 1,
-                    'respon'        => 'Data Sukses Disimpan'
+                $data = [
+                    'responCode' => 1,
+                    'respon' => 'Data Sukses Disimpan'
                 ];
             }
         }
@@ -249,10 +266,11 @@ class VerifikasiBerkasController extends Controller
         return response()->json($data);
     }
 
-    public function verifikasiUlang(Request $request){
+    public function verifikasiUlang(Request $request)
+    {
 
         $catar = Catar::where('user_id', Auth::id())->update([
-            'status_berkas'  => 'Minta Tinjau Ulang', 
+            'status_berkas' => 'Minta Tinjau Ulang',
             'alasan_ditolak' => ''
         ]);
 

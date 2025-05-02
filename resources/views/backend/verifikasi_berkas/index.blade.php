@@ -88,7 +88,8 @@
                                     <th class="bg-dark text-white">No Telp</th>
                                     <th class="bg-dark text-white">Prodi Pilihan</th>
                                     <th class="bg-dark text-white">Status Berkas</th>
-                                    <th class="bg-dark text-white">Waktu Lolos Berkas</th>
+                                    <th class="bg-dark text-white">Update Terakhir</th>
+                                    <th class="bg-dark text-white">Bukti Bayar</th>
                                     <th class="bg-dark text-white">Data Belum Diisi</th>
                                     <th class="bg-dark text-white" width="5%">Edit</th>
                                     <th class="bg-dark text-white" width="5%"></th>
@@ -123,6 +124,13 @@
                                         <td style="white-space: nowrap;">
                                             @if ($item->status_berkas == 'Lolos Berkas')
                                                 {{ $item->updated_at }}
+                                            @endif
+                                        </td>
+                                        <td style="white-space: nowrap;">
+                                            @if ($item->file_konfirmasi != null)
+                                                <a href="{{ asset('bukti_bayar') }}/{{ $item->file_konfirmasi }}">
+                                                    <i style="font-size: 1.5rem;" class="text-info bi bi-file-earmark-text"></i>
+                                                </a>
                                             @endif
                                         </td>
                                         <td style="white-space: nowrap">

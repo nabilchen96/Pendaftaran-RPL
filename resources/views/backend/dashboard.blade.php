@@ -63,73 +63,6 @@
             </div>
         </div>
     </div>
-    <!-- <div class="row">
-                                                                                    <div class="col-lg-12">
-                                                                                        <ul class="nav-x nav-lt-tab-x" style="padding-left: 0px; border: 0; margin-top: -20px; margin-bottom: 25px;"
-                                                                                            role="tablist">
-                                                                                            <li class="nav-item-x" style="margin-right: 13px;">
-                                                                                                <iframe style="
-                                                                                                    background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
-                                                                                                    background-position: center;
-                                                                                                    background-size: cover;
-                                                                                                    width: 360px; 
-                                                                                                    min-height: 200px;
-                                                                                                    border-radius: 10px; 
-                                                                                                    border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
-                                                                                                    title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
-                                                                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                                                                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                                                                            </li>
-                                                                                            <li class="nav-item-x" style="margin-right: 13px;">
-                                                                                                <iframe style="
-                                                                                                    background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
-                                                                                                    background-position: center;
-                                                                                                    background-size: cover;
-                                                                                                    width: 360px; 
-                                                                                                    min-height: 200px;
-                                                                                                    border-radius: 10px; 
-                                                                                                    border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
-                                                                                                    title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
-                                                                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                                                                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                                                                            </li>
-                                                                                            <li class="nav-item-x" style="margin-right: 13px;">
-                                                                                                <iframe style="
-                                                                                                    background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
-                                                                                                    background-position: center;
-                                                                                                    background-size: cover;
-                                                                                                    width: 360px; 
-                                                                                                    min-height: 200px;
-                                                                                                    border-radius: 10px; 
-                                                                                                    border: none;" src="https://www.youtube.com/embed/ILT7Pm54f7U"
-                                                                                                    title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
-                                                                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                                                                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                                                                                            </li>
-                                                                                            <li class="nav-item-x" style="margin-right: 13px;">
-                                                                                                <a href="">
-                                                                                                    <div class="card" style="
-                                                                                                        background-image: linear-gradient(360deg, black, transparent), 
-                                                                                                        url('https://lh5.googleusercontent.com/p/AF1QipNQoAc3oaLFLN0RZu_v2oV2qYoTXT7HA7ncWmOk=w426-h240-k-no'); 
-                                                                                                        background-position: center;
-                                                                                                        background-size: cover;
-                                                                                                        width: 360px; 
-                                                                                                        min-height: 200px;
-                                                                                                        border-radius: 10px; 
-                                                                                                        border: none;">
-                                                                                                        <div class="card-body" style="white-space: normal;">
-                                                                                                            <div>
-                                                                                                                <h6 style="text-align: center;" class="card-title text-white">
-                                                                                                                    📺Saksikan Video menark lainnya di Youtube Poltekbang Palembang 🚀
-                                                                                                                </h6>
-                                                                                                            </div>
-                                                                                                        </div>
-                                                                                                    </div>
-                                                                                                </a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                </div> -->
     <div class="row">
         @if (Auth::user()->role == 'Pendaftar')
             <div class="col-md-12 mb-4">
@@ -142,6 +75,11 @@
                             Politeknik Penerangan Palembang
                             di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>.
                             @if ($pembayaran->status_berkas == 'Lolos Berkas' && $pembayaran->alasan_ditolak != null)
+                                    Silahkan mengunduh file surat pernyataan ini dan dikumpulkan kepada Humas.
+                                    <a href="{{ asset('SURAT_PERNYATAAN_PEMBAYARAN_SELEKSI.docx') }}"><i
+                                            class="bi bi-file-earmark-text"></i> Download
+                                    </a>
+
                                     <br>
                                 <p>
                                     <b><i>Catatan Tambahan: </i></b>
@@ -364,12 +302,12 @@
                                 <li class="nav-item" role="presentation">
                                     <a href="{{ url('dashboard') }}?id_gelombang={{ $i->id }}"
                                         class="nav-link 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                @if(Request('id_gelombang'))
-                                                                                                                                                                                                                                                                                                                                                                                                                                                    {{ Request('id_gelombang') == $i->id ? 'active' : ''}}
-                                                                                                                                                                                                                                                                                                                                                                                                                                                @elseif($k == 0)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                    active
-                                                                                                                                                                                                                                                                                                                                                                                                                                                @endif
-                                                                                                                                                                                                                                                                                                                                                                                                                                                ">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @if(Request('id_gelombang'))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        {{ Request('id_gelombang') == $i->id ? 'active' : ''}}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @elseif($k == 0)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        active
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @endif
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ">
                                         {{ $i->gelombang }}
                                     </a>
                                 </li>

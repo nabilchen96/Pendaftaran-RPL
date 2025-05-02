@@ -6,8 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
-    {{-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"> --}}
+    {{--
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    --}}
     <style>
         .page_break {
             page-break-before: always;
@@ -19,7 +21,7 @@
             padding: 8px;
         }
 
-        .second-table td{
+        .second-table td {
             border: 1px solid white;
         }
 
@@ -27,6 +29,7 @@
             width: 100%;
             border-collapse: collapse;
         }
+
         ul {
             list-style: none;
             padding-left: 0;
@@ -45,15 +48,20 @@
                     <img src="logo_kemenhub.png" style="width: 100px;" alt="">
                 </td>
                 <td colspan="3">
+                    <?php
+                    $tahun_sekarang = date('Y'); // Misal: 2025
+                    $tahun_ajaran = $tahun_sekarang . '/' . ($tahun_sekarang + 1);
+                    ?>
                     KEMENTERIAN PERHUBUNGAN REPUBLIK INDONESIA
                     BADAN PENGEMBANGAN SUMBER DAYA MANUSIA PERHUBUNGAN
                     SELEKSI PENERIMAAN CALON TARUNA/TARUNI JALUR NON REGULER (MANDIRI)
-                    TAHUN AKADEMIK 2024/2025
+                    TAHUN AKADEMIK <?= $tahun_ajaran ?>
                 </td>
             </tr>
             <tr>
                 <td style="vertical-align: middle;" colspan="2">
-                    <div style="text-align: center; margin-left: auto; margin-right: auto; width: 80px; height: 100px; border: 1px solid black;">
+                    <div
+                        style="text-align: center; margin-left: auto; margin-right: auto; width: 80px; height: 100px; border: 1px solid black;">
                         <br> PAS <br> POTO
                     </div>
                 </td>
@@ -127,12 +135,13 @@
                     KEMENTERIAN PERHUBUNGAN REPUBLIK INDONESIA
                     BADAN PENGEMBANGAN SUMBER DAYA MANUSIA PERHUBUNGAN
                     SELEKSI PENERIMAAN CALON TARUNA/TARUNI JALUR NON REGULER (MANDIRI)
-                    TAHUN AKADEMIK 2024/2025
+                    TAHUN AKADEMIK <?= $tahun_ajaran ?>
                 </td>
             </tr>
             <tr>
                 <td style="vertical-align: middle;" colspan="2">
-                    <div style="text-align: center; margin-left: auto; margin-right: auto; width: 80px; height: 100px; border: 1px solid black;">
+                    <div
+                        style="text-align: center; margin-left: auto; margin-right: auto; width: 80px; height: 100px; border: 1px solid black;">
                         <br> PAS <br> POTO
                     </div>
                 </td>

@@ -33,15 +33,16 @@
             <div class="card shadow w-100">
                 <div class="card-body">
 
-                    @if ($pembayaran > 0)
-                        <h4 class="mb-3">Info Pembayaran!</h4>
+                    <!-- @if ($pembayaran > 0) -->
+                        <!-- <h4 class="mb-3">Info Pembayaran!</h4>
                         <div class="alert alert-warning alert-has-icon">
                             <div class="alert-body">
                                 Mohon Maaf!, Untuk melakukan pengisian data, silahkan melakukan pembayaran terlebih
                                 dahulu.
                             </div>
-                        </div>
-                    @else
+                        </div> -->
+                    <!-- @else -->
+                    <!-- @endif -->
                         <br>
                         <?php $p = @$_GET['p']; ?>
 
@@ -102,7 +103,7 @@
                             @endif
 
                         </div>
-                    @endif
+                    
                 </div>
             </div>
         </div>
