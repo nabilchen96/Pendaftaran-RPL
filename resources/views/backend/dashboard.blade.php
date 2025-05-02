@@ -74,11 +74,11 @@
                             Silahkan mempersiapkan syarat dan ketentuan yang ada pada pengumuman sipencatar mandiri
                             Politeknik Penerangan Palembang
                             di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>.
+                            Silahkan mengunduh file surat pernyataan ini dan dikumpulkan kepada Humas.
+                            <a href="{{ asset('SURAT_PERNYATAAN_PEMBAYARAN_SELEKSI.docx') }}"><i
+                                    class="bi bi-file-earmark-text"></i> Download
+                            </a>
                             @if ($pembayaran->status_berkas == 'Lolos Berkas' && $pembayaran->alasan_ditolak != null)
-                                    Silahkan mengunduh file surat pernyataan ini dan dikumpulkan kepada Humas.
-                                    <a href="{{ asset('SURAT_PERNYATAAN_PEMBAYARAN_SELEKSI.docx') }}"><i
-                                            class="bi bi-file-earmark-text"></i> Download
-                                    </a>
 
                                     <br>
                                 <p>
