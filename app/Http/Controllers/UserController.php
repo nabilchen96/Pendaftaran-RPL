@@ -20,9 +20,12 @@ class UserController extends Controller
         $user = DB::table('users')
                 ->leftjoin('catars', 'catars.user_id', '=', 'users.id')
                 ->leftjoin('prodis', 'prodis.id', '=', 'catars.prodi_id')
+                ->leftjoin('gelombangs', 'gelombangs.id', '=', 'catars.gelombang_id')
+                ->leftjoin('tahun_akademiks', 'tahun_akademiks.id', '=', 'gelombangs.tahun_akademik_id')
                 ->select(
                     'users.*',
-                    'prodis.nama_prodi'
+                    'prodis.nama_prodi',
+                    'gelombangs.gelombang'
                 )
                 ->orderBy('created_at', 'DESC');
 

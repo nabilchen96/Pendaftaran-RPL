@@ -46,6 +46,7 @@
                                     <th class="bg-dark text-white">Name</th>
                                     <th class="bg-dark text-white">Email</th>
                                     <th class="bg-dark text-white">Prodi</th>
+                                    <th class="bg-dark text-white">Gelombang</th>
                                     <th class="bg-dark text-white">Role</th>
                                     <th class="bg-dark text-white">Created At</th>
                                     <th class="bg-dark text-white" width="5%"></th>
@@ -145,6 +146,9 @@
                     },
                     {
                         data: "nama_prodi"
+                    },
+                    {
+                        data: "gelombang"
                     },
                     {
                         render: function(data, type, row, meta) {
