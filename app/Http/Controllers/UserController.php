@@ -17,7 +17,14 @@ class UserController extends Controller
 
     public function data(){
         
-        $user = DB::table('users')->orderBy('created_at', 'DESC');
+        $user = DB::table('users')
+                ->leftjoin('catars', 'catars.user_id', '=', 'users.id')
+                ->leftjoin('prodis', 'prodis.id', '=', 'catars.prodi_id')
+                ->select(
+                    'users.*',
+                    'prodis.nama_prodi'
+                )
+                ->orderBy('created_at', 'DESC');
 
         $data_user = Auth::user();
         $user = $user->get();
