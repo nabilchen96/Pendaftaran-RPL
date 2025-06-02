@@ -15,7 +15,7 @@ class VerifikasiBerkasController extends Controller
     {
 
         $subquery = "
-            SELECT catar_id, file_konfirmasi FROM (
+            SELECT catar_id, bukti_bayar FROM (
                 SELECT *,
                 ROW_NUMBER() OVER (PARTITION BY catar_id ORDER BY id ASC) as rn
                 FROM virtual_accounts
@@ -40,11 +40,16 @@ class VerifikasiBerkasController extends Controller
                 'catars.*',
                 'nama_prodi',
                 'gelombangs.gelombang',
-                'virtual_accounts.file_konfirmasi'
+                'virtual_accounts.bukti_bayar'
             )
             ->where('tahun_akademiks.status', 'Aktif')
-            ->where('catars.status_berkas', Request('p') ?? 'Belum Dicek')
-            ->get();
+            ->where('catars.status_berkas', Request('p') ?? 'Belum Dicek');
+        
+        if(Request('id_gelombang') != '0'){
+            $catar = $catar->where('gelombangs.id', Request('id_gelombang'))->get();
+        }else{
+            $catar = $catar->get();
+        }
 
 
         // dd($catar);

@@ -47,7 +47,7 @@
                 <div class="collapse" id="ui-seleksi">
                     <ul class="nav flex-column sub-menu">
                         <li class="nav-item"> 
-                            <a class="nav-link" href="{{ url('/verifikasi-berkas') }}">Verifikasi Berkas</a>
+                            <a class="nav-link" href="{{ url('/verifikasi-berkas') }}?p=&id_gelombang=0">Verifikasi Berkas</a>
                         </li>
                         <li class="nav-item"> 
                             <a class="nav-link" href="{{ url('/seleksi') }}">Data Seleksi</a>

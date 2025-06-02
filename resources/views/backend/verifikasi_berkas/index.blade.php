@@ -39,6 +39,13 @@
             content: "▼" !important;
             bottom: 7px !important;
         }
+
+        .btn-secondary{
+            background-color: #f6f8fa;
+        }
+        a{
+            text-decoration: none !important;
+        }
     </style>
 @endpush
 @section('content')
@@ -55,28 +62,54 @@
         <div class="col-12 mt-4">
             <div class="card shadow w-100">
                 <div class="card-body">
-                    <?php $p = @$_GET['p']; ?>
+                    @php 
+                        $p = @$_GET['p'];
+                        $id_gelombang = @$_GET['id_gelombang']; 
+                    @endphp
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item" role="presentation">
-                            <a href="{{ url('verifikasi-berkas') }}?p=Belum Dicek"
+                            <a href="{{ url('verifikasi-berkas') }}?p=Belum Dicek&id_gelombang=0"
                                 class="nav-link <?php echo $p == '' || $p == 'Belum Dicek' ? 'active' : ''; ?>">Belum
                                 Dicek</a>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <a href="{{ url('verifikasi-berkas') }}?p=Lolos Berkas"
+                            <a href="{{ url('verifikasi-berkas') }}?p=Lolos Berkas&id_gelombang=0"
                                 class="nav-link <?php echo $p == 'Lolos Berkas' ? 'active' : ''; ?>">Lolos Berkas</a>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <a href="{{ url('verifikasi-berkas') }}?p=Berkas Ditolak"
+                            <a href="{{ url('verifikasi-berkas') }}?p=Berkas Ditolak&id_gelombang=0"
                                 class="nav-link <?php echo $p == 'Berkas Ditolak' ? 'active' : ''; ?>">Berkas Ditolak</a>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <a href="{{ url('verifikasi-berkas') }}?p=Minta Tinjau Ulang"
+                            <a href="{{ url('verifikasi-berkas') }}?p=Minta Tinjau Ulang&id_gelombang=0"
                                 class="nav-link <?php echo $p == 'Minta Tinjau Ulang' ? 'active' : ''; ?>">Minta Tinjau
                                 Ulang</a>
                         </li>
                     </ul>
                     <div class="table-responsive mt-4">
+                        @php
+                            $gelombang = DB::table('gelombangs')
+                                ->join('tahun_akademiks', 'tahun_akademiks.id', '=', 'gelombangs.tahun_akademik_id')
+                                ->select('gelombangs.*')
+                                ->where('tahun_akademiks.status', 'Aktif')
+                                ->get();
+                        @endphp
+
+                        <a href="?p={{ Request('p') }}&id_gelombang=0">
+                            <button class="btn btn-sm mb-4 {{ Request('id_gelombang') == 0 || Request('id_gelombang') === null ? 'btn-primary' : 'btn-secondary' }}"
+                                style="border-radius: 5px !important;">
+                                Semua
+                            </button>
+                        </a>
+
+                        @foreach ($gelombang as $k => $i)
+                            <a href="?p={{ Request('p') }}&id_gelombang={{ $i->id }}">
+                                <button class="btn btn-sm mb-4 {{ Request('id_gelombang') == $i->id ? 'btn-primary' : 'btn-secondary' }}"
+                                    style="border-radius: 5px !important;">
+                                    {{ $i->gelombang }}
+                                </button>
+                            </a>
+                        @endforeach
                         <table id="myTable" class="table table-striped" width="100%">
                             <thead>
                                 <tr>
@@ -90,7 +123,7 @@
                                     <th class="bg-dark text-white">Status Berkas</th>
                                     <th class="bg-dark text-white">Update Terakhir</th>
                                     <th class="bg-dark text-white">Bukti Bayar</th>
-                                    <th class="bg-dark text-white">Data Belum Diisi</th>
+                                  <th class="bg-dark text-white">Data Belum Diisi</th>
                                     <th class="bg-dark text-white" width="5%">Edit</th>
                                     <th class="bg-dark text-white" width="5%"></th>
                                 </tr>
@@ -122,13 +155,11 @@
 
                                         </td>
                                         <td style="white-space: nowrap;">
-                                            @if ($item->status_berkas == 'Lolos Berkas')
-                                                {{ $item->updated_at }}
-                                            @endif
+                                            {{ $item->updated_at }}
                                         </td>
-                                        <td style="white-space: nowrap;">
-                                            @if ($item->file_konfirmasi != null)
-                                                <a href="{{ asset('bukti_bayar') }}/{{ $item->file_konfirmasi }}">
+                                        <td style="white-space: nowrap;" class="text-center">
+                                            @if (@$item->bukti_bayar)
+                                                <a href="{{ asset('bukti_bayar') }}/{{ $item->bukti_bayar }}">
                                                     <i style="font-size: 1.5rem;" class="text-info bi bi-file-earmark-text"></i>
                                                 </a>
                                             @endif
