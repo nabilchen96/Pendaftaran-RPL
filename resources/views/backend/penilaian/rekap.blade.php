@@ -75,7 +75,12 @@
                                                     </li>
                                                 @endif
                                                 @foreach ($nilai as $item)
-                                                    <li>{{ $item->jadwal }}: {{ $item->nilai }}</li>
+                                                    <li>{{ $item->jadwal }}
+                                                        <ul>
+                                                            <li>Nilai : {{ $item->nilai }}</li>
+                                                            <li>Status: {{ $item->is_passed }}</li>
+                                                        </ul>
+                                                    </li>
                                                 @endforeach
                                             </ul>
                                         </td>
