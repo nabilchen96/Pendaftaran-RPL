@@ -75,7 +75,7 @@
                             Politeknik Penerangan Palembang
                             di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>.
                             Silahkan mengunduh file surat pernyataan ini dan dikumpulkan kepada Humas.
-                            <a href="{{ asset('SURAT_PERNYATAAN_PEMBAYARAN_SELEKSI.docx') }}"><i
+                            <a href="{{ asset('SURAT_PERNYATAAN_PEMBAYARAN_SELEKSI_NEW.docx') }}"><i
                                     class="bi bi-file-earmark-text"></i> Download
                             </a>
                             @if ($pembayaran->status_berkas == 'Lolos Berkas' && $pembayaran->alasan_ditolak != null)
