@@ -286,6 +286,7 @@
                                 'gelombangs.*'
                             )
                             ->where('tahun_akademiks.status', 'Aktif')
+                            ->where('gelombangs.status', 'Aktif')
                             ->get();
                     @endphp
                     @foreach ($gelombang as $k => $i)
@@ -335,7 +336,7 @@
                                         </td>
                                         <td width="15%">{{ date('d-m-Y', strtotime($item->tanggal_mulai)) }}</td>
                                         <td width="15%">{{ date('d-m-Y', strtotime($item->tanggal_selesai)) }}</td>
-                                        <td>
+                                        <td style="white-space: pre-line;">
                                             {{ $item->keterangan }} <br><br>
 
                                             @if ($item->biaya > 0)
