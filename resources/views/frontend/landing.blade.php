@@ -320,6 +320,8 @@
 
                                     $jadwal = DB::table('jadwals as j')
                                         ->leftjoin('tahun_akademiks as ta', 'ta.id', '=', 'j.tahun_akademik_id')
+                                        ->leftjoin('gelombangs as g', 'g.id', '=', 'j.gelombang_id')
+                                        ->where('g.status', 'Aktif')
                                         ->where('ta.status', 'Aktif');
 
                                     if (Request('id_gelombang')) {
