@@ -79,7 +79,7 @@ class AuthController extends Controller
         $nomor++;
 
         //jadikan format 00x
-        $nomor = sprintf("%03s", $nomor);
+        $nomor = sprintf("%04s", $nomor);
 
         return $nomor;
     }
