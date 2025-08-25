@@ -272,7 +272,7 @@
         <div class="container">
             <section class="features-overview" id="features-section">
                 <div class="content-header">
-                    <h2>🗓️ Jadwal</h2>
+                    <h2>⌛ Jadwal</h2>
                     <h6 class="section-subtitle text-muted mb-4">
                         Jadwal Sipencatar Mandiri <br> Politeknik Penerbangan Palembang
                     </h6>
