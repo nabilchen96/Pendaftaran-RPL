@@ -69,16 +69,29 @@ class AuthController extends Controller
 
     public function generateNomor()
     {
+        // $no_terakhir = DB::table('catars as a')
+        //     ->join('tahun_akademiks as b', 'a.tahun_akademik_id', 'b.id')
+        //     ->select(DB::raw('MAX(a.no_pendaftaran) as nomor'))
+        //     ->where('b.status', 'Aktif')
+        //     ->first();
+
+        // $nomor = (int) $no_terakhir->nomor;
+        // $nomor++;
+
+        // //jadikan format 00x
+        // $nomor = sprintf("%04s", $nomor);
+
+        // return $nomor;
+
         $no_terakhir = DB::table('catars as a')
             ->join('tahun_akademiks as b', 'a.tahun_akademik_id', 'b.id')
-            ->select(DB::raw('MAX(a.no_pendaftaran) as nomor'))
+            ->select(DB::raw('MAX(CAST(a.no_pendaftaran AS UNSIGNED)) as nomor'))
             ->where('b.status', 'Aktif')
             ->first();
 
         $nomor = (int) $no_terakhir->nomor;
         $nomor++;
 
-        //jadikan format 00x
         $nomor = sprintf("%04s", $nomor);
 
         return $nomor;
