@@ -152,13 +152,15 @@
                             </button>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @if (Request::is('/')) active @endif" href="{{ url('/') }}"></a>
+                            <a class="nav-link @if (Request::is('/')) active @endif"
+                                href="{{ url('/') }}"></a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#jadwal"></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @if (Request::is('/')) active @endif" href="{{ url('/') }}">Home</a>
+                            <a class="nav-link @if (Request::is('/')) active @endif"
+                                href="{{ url('/') }}">Home</a>
                         </li>
                         <!-- <li class="nav-item">
                             <a class="nav-link" href="#video">Video</a>
@@ -223,7 +225,7 @@
                         Saksikan Video Menarik <br> Politeknik Penerbangan Palembang
                     </h6>
                 </div>
-                <ul class="nav-x nav-lt-tab-x" style="padding-left: 0px; border: 0;" role="tablist">   
+                <ul class="nav-x nav-lt-tab-x" style="padding-left: 0px; border: 0;" role="tablist">
                     <li class="nav-item-x" style="margin-right: 13px;">
                         <iframe style="
                         background-image: linear-gradient(360deg, black, transparent), url('${e.jetpack_featured_media_url}'); 
@@ -282,21 +284,18 @@
                     @php
                         $gelombang = DB::table('gelombangs')
                             ->join('tahun_akademiks', 'tahun_akademiks.id', '=', 'gelombangs.tahun_akademik_id')
-                            ->select(
-                                'gelombangs.*'
-                            )
+                            ->select('gelombangs.*')
                             ->where('tahun_akademiks.status', 'Aktif')
                             ->where('gelombangs.status', 'Aktif')
                             ->get();
                     @endphp
                     @foreach ($gelombang as $k => $i)
                         <li class="nav-item" role="presentation">
-                            <a href="?id_gelombang={{ $i->id }}#jadwal" class="nav-link 
-                                        @if(Request('id_gelombang'))
-                                            {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : ''}}
+                            <a href="?id_gelombang={{ $i->id }}#jadwal"
+                                class="nav-link 
+                                        @if (Request('id_gelombang')) {{ Request('id_gelombang') == $i->id ? 'bg-info text-white' : '' }}
                                         @elseif($k == 0)
-                                            bg-info text-white 
-                                        @endif
+                                            bg-info text-white @endif
                                         ">
                                 Jadwal {{ $i->gelombang }}
                             </a>
@@ -327,7 +326,9 @@
                                     if (Request('id_gelombang')) {
                                         $jadwal = $jadwal->where('gelombang_id', Request('id_gelombang'))->get();
                                     } else {
-                                        $jadwal = $jadwal->where('gelombang_id', @$jadwal->get()[0]->gelombang_id)->get();
+                                        $jadwal = $jadwal
+                                            ->where('gelombang_id', @$jadwal->get()[0]->gelombang_id)
+                                            ->get();
                                     }
 
                                 @endphp
@@ -356,7 +357,7 @@
             </section>
         </div>
     </div>
-    <div id="berita"></div>
+
     <div class="content-wrapper">
         <div class="container">
             <section class="features-overview" id="features-section">
@@ -368,7 +369,14 @@
                     </h6>
                 </div>
                 <div class="d-md-flex">
-                    <div id="post" class="row">
+                    <div id="berita" class="row">
+
+                    </div>
+                    <div style="margin-top: 20px; border-radius: 15px;">
+                    </div>
+                </div>
+                <div class="d-md-flex">
+                    <div id="artikel" class="row">
 
                     </div>
                     <div style="margin-top: 20px; border-radius: 15px;">
@@ -454,7 +462,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapseThree" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Tahapan seleksi dapat dilihat pada link : <a
                             href="https://sipencatar.poltekbangplg.ac.id/#jadwal"
@@ -473,7 +482,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapseFour" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapseFour" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Biaya pendaftaran tidak akan dikembalikan jika gugur, dan peserta hanya akan membayar uang tes
                         saat pendaftar sudah dinyatakan lulus
@@ -494,7 +504,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapseFive" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapseFive" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Tes SIPENCATAR Mandiri Poltekbang Palembang dilaksanakan sesuai pengumuman yang dipublish di
                         website atau sosial media resmi Poltekbang Palembang
@@ -512,7 +523,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapseSix" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapseSix" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Untuk lulusan SMK dapat mendaftar sesuai persyaratan pada masing-masing program studi.
                         Persyaratan dapat dilihat melalui pengumuman yang dipublish di
@@ -531,7 +543,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapseSeven" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapseSeven" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Persyaratan tinggi badan sesuai dengan program studi yang dipilih.
                         Persyaratan dapat dilihat melalui pengumuman yang dipublish di
@@ -551,7 +564,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapsezzzz" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapsezzzz" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         <ul>
                             <li>Format pengisian foto harus jpg, atau png dengan maksimal 1024kb</li>
@@ -571,7 +585,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapseoooo" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapseoooo" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Peserta yang belum berusia 17 tahun mengupload kartu identitas lain yaitu kartu keluarga (KK)
                         atau kartu identitas anak (KIP)
@@ -589,7 +604,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapseEight" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapseEight" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Bagi calon peserta yang belum dinyatakan lulus atau masih duduk di kelas 12 (dua belas) dapat
                         menggunakan rapor SMA/SMK/MA
@@ -607,7 +623,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapseNine" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapseNine" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Untuk pencetakan kartu peserta ujian SKD dapat dilakukan setelah membayar biaya pendaftaran dan
                         telah mengisi semua data yang dibutuhkan.
@@ -626,7 +643,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapseTen" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapseTen" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Untuk pendaftaran SIPENCATAR Mandiri Poltekbang Palembang dapat dilakukan di seluruh daerah
                         tanpa dibatasi domisili
@@ -637,8 +655,8 @@
                 <div class="card-header" id="headingEleven">
                     <h2 class="mb-0">
                         <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
-                            type="button" data-toggle="collapse" data-target="#collapseEleven" aria-expanded="false"
-                            aria-controls="collapseThree">
+                            type="button" data-toggle="collapse" data-target="#collapseEleven"
+                            aria-expanded="false" aria-controls="collapseThree">
                             Apakah jumlah pendaftar online dibatasi?
                             <i class="bi bi-caret-down-fill"></i>
                         </button>
@@ -655,8 +673,8 @@
                 <div class="card-header" id="headingTwelve">
                     <h2 class="mb-0">
                         <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
-                            type="button" data-toggle="collapse" data-target="#collapseTwelve" aria-expanded="false"
-                            aria-controls="collapseThree">
+                            type="button" data-toggle="collapse" data-target="#collapseTwelve"
+                            aria-expanded="false" aria-controls="collapseThree">
                             Berapa Lama Waktu Untuk Validasi dan Verifikasi Pembayaran ?
                             <i class="bi bi-caret-down-fill"></i>
                         </button>
@@ -673,8 +691,8 @@
                 <div class="card-header" id="headingTwelvezz">
                     <h2 class="mb-0">
                         <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
-                            type="button" data-toggle="collapse" data-target="#collapseTwelvezz" aria-expanded="false"
-                            aria-controls="collapseThree">
+                            type="button" data-toggle="collapse" data-target="#collapseTwelvezz"
+                            aria-expanded="false" aria-controls="collapseThree">
                             Bagaimana jika nomor VA tidak ditemukan ?
                             <i class="bi bi-caret-down-fill"></i>
                         </button>
@@ -696,8 +714,8 @@
                 <div class="card-header" id="headingTwelvex">
                     <h2 class="mb-0">
                         <button class="d-flex justify-content-between btn btn-link btn-block text-left collapsed"
-                            type="button" data-toggle="collapse" data-target="#collapseTwelvex" aria-expanded="false"
-                            aria-controls="collapseThree">
+                            type="button" data-toggle="collapse" data-target="#collapseTwelvex"
+                            aria-expanded="false" aria-controls="collapseThree">
                             Dimana saya bisa bertanya tentang kendala pembayaran ?
                             <i class="bi bi-caret-down-fill"></i>
                         </button>
@@ -725,7 +743,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapse12" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapse12" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Anda dapat bertanya melalui Whatsapp resmi Poltekbang Palembang
                         <a
@@ -746,7 +765,8 @@
                         </button>
                     </h2>
                 </div>
-                <div id="collapse13" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                <div id="collapse13" class="collapse" aria-labelledby="headingThree"
+                    data-parent="#accordionExample">
                     <div class="card-body">
                         Anda dapat melihat tata cara pembayaran VA melalui link <a class="text-danger"
                             href="{{ asset('tata_cara_va.pdf') }}">Tata Cara Pembayaran</a>
@@ -764,7 +784,8 @@
         <section class="contact-details" id="contact-details-section">
             <div class="row text-center text-md-left mt-5">
                 <div class="col-12 col-md-6 col-lg-3 grid-margin">
-                    <img src="{{ asset('frontend/images/logo.png') }}" width="30%" alt="" class="pb-2">
+                    <img src="{{ asset('frontend/images/logo.png') }}" width="30%" alt=""
+                        class="pb-2">
                     <div class="pt-2">
                         <p class="text-muted m-0">Jl. Adi Sucipto No.3012, Sukodadi, Kec. Sukarami, Palembang, Sumatera
                             Selatan, 30961</p>
@@ -836,10 +857,10 @@
     <script src="{{ asset('frontend/vendors/bootstrap/bootstrap.min.js') }}"></script> --}}
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
         integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous">
-        </script>
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-Piv4xVNRyMGpqkS2by6br4gNJ7DXjqk09RmUpJ8jgGtD7zP9yug3goQfGII0yAns" crossorigin="anonymous">
-        </script>
+    </script>
     <script src="{{ asset('frontend/vendors/owl-carousel/js/owl.carousel.min.js') }}"></script>
     {{--
     <script src="{{ asset('frontend/vendors/aos/js/aos.js') }}"></script> --}}
@@ -859,7 +880,7 @@
     <script type="text/javascript">
         var sc_project = 13085799;
         var sc_invisible = 1;
-        var sc_security = "57296409"; 
+        var sc_security = "57296409";
     </script>
     <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
     <noscript>
@@ -872,7 +893,7 @@
     </noscript>
     <!-- End of Statcounter Code -->
     <script>
-        axios.get('https://poltekbangplg.ac.id/wp-json/wp/v2/posts?categories=107').then(function (res) {
+        axios.get('https://poltekbangplg.ac.id/wp-json/wp/v2/posts?categories=9').then(function(res) {
 
             console.log(res.data);
 
@@ -881,7 +902,7 @@
 
             res.data.forEach((e, i) => {
 
-                if (i === 6) {
+                if (i === 3) {
                     stop = true;
                 }
                 if (stop || e.categories[0] === 216) {
@@ -896,7 +917,7 @@
                         <div>
                             <div class="card">
                                 <div class="card-body">
-                                    <img src="${e.jetpack_featured_media_url}" width="100%"
+                                    <img src="${e.rttpg_featured_image_url.full[0]}" width="100%"
                                         alt="" class="img-fluid mb-3 img-proporsional"
                                         style="border-radius: 15px;">
                                     <h5 class="card-title">${e.title.rendered}</h5>
@@ -910,15 +931,66 @@
             });
 
 
-            document.querySelector('#post').innerHTML = postData
+            document.querySelector('#berita').innerHTML = postData
+        })
+        axios.get('https://poltekbangplg.ac.id/wp-json/wp/v2/posts?categories=25').then(function(res) {
+
+            console.log(res.data);
+
+            let postData = ''
+            let stop = false
+
+            res.data.forEach((e, i) => {
+
+                if (i === 3) {
+                    stop = true;
+                }
+                if (stop || e.categories[0] === 216) {
+                    return;
+                }
+
+                postData +=
+
+                    `
+                    <div class="col-lg-4">
+                        <a href="${e.link}" target="_blank">
+                        <div>
+                            <div class="card">
+                                <div class="card-body">
+                                    <img src="${e.rttpg_featured_image_url.full[0]}" width="100%"
+                                        alt="" class="img-fluid mb-3 img-proporsional"
+                                        style="border-radius: 15px;">
+                                    <h5 class="card-title">${e.title.rendered}</h5>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    `
+            });
+
+
+            document.querySelector('#artikel').innerHTML = postData
         })
     </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-870932547"></script>
     <script>
-        window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'AW-870932547'); </script>
-    <!-- Event snippet for Website traffic conversion page --> 
-     <script> gtag('event', 'conversion', {'send_to': 'AW-870932547/-B3DCM6WupQYEMPApZ8D'}); </script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'AW-870932547');
+    </script>
+    <!-- Event snippet for Website traffic conversion page -->
+    <script>
+        gtag('event', 'conversion', {
+            'send_to': 'AW-870932547/-B3DCM6WupQYEMPApZ8D'
+        });
+    </script>
 
 </body>
 
