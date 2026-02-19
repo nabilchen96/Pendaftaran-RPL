@@ -288,6 +288,7 @@ class CatarController extends Controller
                     'u.name', 
                     'c.*', 
                     'p.nama_prodi', 
+                    'u.foto'
                 )
                 ->first();
 

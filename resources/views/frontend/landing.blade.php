@@ -206,7 +206,7 @@
 
                 </div>
                 <div class="col-lg-6">
-                    <iframe width="100%" height="350" src="https://www.youtube.com/embed/ILT7Pm54f7U"
+                    <iframe width="100%" height="350" src="https://www.youtube.com/embed/aoFsFrABBZg"
                         title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

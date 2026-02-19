@@ -61,8 +61,29 @@
             <tr>
                 <td style="vertical-align: middle;" colspan="2">
                     <div
-                        style="text-align: center; margin-left: auto; margin-right: auto; width: 80px; height: 100px; border: 1px solid black;">
-                        <br> PAS <br> POTO
+                        @if ($data->foto) style="
+                            background-image: url('{{ public_path('foto/' . $data->foto) }}');
+                            background-size: cover;
+                            background-position: center;
+                            text-align: center;
+                            margin-left: auto;
+                            margin-right: auto;
+                            width: 160px;
+                            height: 180px;
+                            border: 1px solid black;
+                        "
+                    @else
+                        style="
+                            text-align: center;
+                            margin-left: auto;
+                            margin-right: auto;
+                            width: 80px;
+                            height: 100px;
+                            border: 1px solid black;
+                        " @endif>
+                        @if (!$data->foto)
+                            <br> PAS <br> POTO
+                        @endif
                     </div>
                 </td>
                 <td colspan="2">
@@ -141,10 +162,32 @@
             <tr>
                 <td style="vertical-align: middle;" colspan="2">
                     <div
-                        style="text-align: center; margin-left: auto; margin-right: auto; width: 80px; height: 100px; border: 1px solid black;">
-                        <br> PAS <br> POTO
+                        @if ($data->foto) style="
+                            background-image: url('{{ public_path('foto/' . $data->foto) }}');
+                            background-size: cover;
+                            background-position: center;
+                            text-align: center;
+                            margin-left: auto;
+                            margin-right: auto;
+                            width: 160px;
+                            height: 180px;
+                            border: 1px solid black;
+                        "
+                    @else
+                        style="
+                            text-align: center;
+                            margin-left: auto;
+                            margin-right: auto;
+                            width: 80px;
+                            height: 100px;
+                            border: 1px solid black;
+                        " @endif>
+                        @if (!$data->foto)
+                            <br> PAS <br> POTO
+                        @endif
                     </div>
                 </td>
+
                 <td colspan="2">
                     <div>
                         <div style="float: left;"></div>
