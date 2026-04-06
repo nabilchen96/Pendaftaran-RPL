@@ -113,7 +113,7 @@
                                     <b>1130011724238</b>.
                                     <ul>
                                         <li>Format keterangan saat transfer dan saat konfirmasi <b>{{ $pembayaran->no_va }}
-                                                {{ @$data_user->name }}</b></li>
+                                                {{ @$data_user->name }}</b>. <a href="{{ asset('tata_cara_va.pdf') }}">Cek tata cara pembayaran VA</a></li>
                                         <li>Konfirmasi pembayaran melalui link berikut
                                             <a href="#" data-toggle="modal" data-target="#modal">
                                                 Konfirmasi Pembayaran.
