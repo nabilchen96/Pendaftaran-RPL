@@ -52,7 +52,7 @@
                     <a href="{{ asset('sp_taruna') }}/{{ $dokumen->sp_taruna }}"><i class="bi bi-file-earmark-text"></i> Lihat SP Taruna</a>
                 @endif
                 <ul class="mt-2 text-info" style="font-size: 11px;">
-                    <li>Download template SP taruna <a href="{{ asset('sp_taruna/SPT.docx') }}" class="text-danger">Link Download</a></li>
+                    <li>Download template SP taruna <a href="{{ asset('sp_taruna/SPT_terbaru.docx') }}" class="text-danger">Link Download</a></li>
                     <li>
                         format pdf ukuran maks. 1024kb
                     </li>
@@ -67,7 +67,7 @@
                     <a href="{{ asset('sp_menyetujui_hasil_sipencatar') }}/{{ $dokumen->sp_menyetujui_hasil_sipencatar }}"><i class="bi bi-file-earmark-text"></i> Lihat Surat Pernyataan Mutlak menyetujui hasil SIPENCATAR</a>
                 @endif
                 <ul class="mt-2 text-info" style="font-size: 11px;">
-                    <li>Download template surat pernyataan mutlak menyetujui hasil SIPENCATAR <a href="{{ asset('sp_menyetujui_hasil_sipencatar/menyetujui_sipencatar.doc') }}" class="text-danger">Link Download</a></li>
+                    <li>Download template surat pernyataan mutlak menyetujui hasil SIPENCATAR <a href="{{ asset('sp_menyetujui_hasil_sipencatar/menyetujui_sipencatar_terbaru.doc') }}" class="text-danger">Link Download</a></li>
                     <li>
                         format pdf ukuran maks. 1024kb
                     </li>
