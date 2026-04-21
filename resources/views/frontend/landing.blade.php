@@ -175,6 +175,9 @@
                             <a class="nav-link" href="#faq">FAQ</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link" href="https://drive.google.com/drive/folders/1kaE2AfC-i7nvJ0nBPQwU5Ollgnz1YP2A?usp=sharing">Format Surat</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link" href="{{ url('register') }}">Register</a>
                         </li>
                     </ul>
