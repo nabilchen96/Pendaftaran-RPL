@@ -29,6 +29,8 @@ Route::get('/upload', 'App\Http\Controllers\UploadTXTController@uploadVA');
 Route::get('/get-notif', 'App\Http\Controllers\UploadTXTController@getNotif');
 Route::get('/baca-file', 'App\Http\Controllers\UploadTXTController@bacaFile');
 
+Route::get('/pilihan-prodi', 'App\Http\Controllers\DashboardController@pilihanProdi');
+
 //BACKEND
 Route::group(['middleware' => 'auth'], function () {
 
@@ -37,7 +39,6 @@ Route::group(['middleware' => 'auth'], function () {
 
     //DASHBOARD
     Route::get('/dashboard', 'App\Http\Controllers\DashboardController@index');
-    Route::get('/pilihan-prodi', 'App\Http\Controllers\DashboardController@pilihanProdi');
     Route::get('/status-pendaftar', 'App\Http\Controllers\DashboardController@statusPendaftar');
     Route::get('/statistik-pendaftar', 'App\Http\Controllers\DashboardController@statistikPendaftar');
     Route::get('/statistik-pendaftar-tahunan', 'App\Http\Controllers\DashboardController@statistikPendaftarTahunan');

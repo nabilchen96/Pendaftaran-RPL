@@ -169,6 +169,9 @@
                             <a class="nav-link" href="#jadwal">Jadwal</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link" href="#statistik">Statistik</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link" href="#berita">Informasi</a>
                         </li>
                         <li class="nav-item">
@@ -206,7 +209,7 @@
                     <div class="d-flex justify-content-start mt-2">
                         <a href="https://drive.google.com/drive/folders/1kaE2AfC-i7nvJ0nBPQwU5Ollgnz1YP2A?usp=sharing"
                             class="btn btn-info">
-                        <span class="mdi mdi-download"></span>  Download Form DRH DLL</a>
+                            <span class="mdi mdi-download"></span> Download Form DRH DLL</a>
                     </div>
 
                 </div>
@@ -274,6 +277,31 @@
             </section>
         </div>
     </div> -->
+
+    <div id="statistik"></div>
+    <div class="content-wrapper">
+        <div class="container">
+            <section class="features-overview" id="features-section">
+
+                <div class="content-header">
+                    <h2>🚀 Statistik</h2>
+                    <h6 class="section-subtitle text-muted mb-4">
+                        Statistik Pendaftar Tahun {{ date('Y') }} <br> Politeknik Penerbangan Palembang
+                    </h6>
+                </div>
+            </section>
+            <div class="row">
+                <div class="col-lg-12 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div id="prodiPilihan"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="jadwal"></div>
     <div class="content-wrapper">
         <div class="container">
@@ -873,6 +901,8 @@
     <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js "></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ asset('js/highcharts/highcharts.js') }}"></script>
+    <script src="https://unpkg.com/axios@0.27.2/dist/axios.min.js"></script>
     <script>
         AOS.init();
 
@@ -880,7 +910,69 @@
             "ordering": false,
         })
     </script>
-    <script src="https://unpkg.com/axios@0.27.2/dist/axios.min.js"></script>
+    <script>
+        axios.get('/pilihan-prodi').then(function(res) {
+
+            let prodi = res.data.map(function(e) {
+                return e.nama_prodi
+            })
+
+            let total = res.data.map(function(e) {
+                return e.total_catar
+            })
+
+            pilihanProdi(prodi, total)
+        })
+
+        var seriesData = [];
+        var categories = [];
+
+        function pilihanProdi(prodi, total) {
+            Highcharts.chart('prodiPilihan', {
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: 'Program Studi Pilihan'
+                },
+                subtitle: {
+                    text: 'Politeknik Penerbangan Palembang'
+                },
+                xAxis: {
+                    categories: prodi,
+                    crosshair: true
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: ''
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                        '<td style="padding:0"><b>{point.y:.1f}</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                plotOptions: {
+                    column: {
+                        pointPadding: 0.2,
+                        borderWidth: 0,
+                        dataLabels: {
+                            enabled: true
+                        }
+                    },
+                },
+                series: [{
+                    name: 'Program Studi',
+                    data: total
+
+                }]
+            });
+        }
+    </script>
     <!-- Default Statcounter code for Sipencatar https://sipencatar.poltekbangplg.ac.id -->
     <script type="text/javascript">
         var sc_project = 13085799;
