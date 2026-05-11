@@ -159,6 +159,7 @@ class CatarController extends Controller
             'transkrip_nilai'   => 'nullable|mimes:pdf,jpg,jpeg,png|max:1024',
             'sk_belum_menikah'  => 'nullable|mimes:pdf,jpg,jpeg,png|max:1024',
             'sp_taruna'         => 'nullable|mimes:pdf,jpg,jpeg,png|max:1024',
+            'surat_pernyataan_pembayaran_seleksi'         => 'nullable|mimes:pdf,jpg,jpeg,png|max:1024',
         ]);
 
         if($validator->fails()){
@@ -223,6 +224,12 @@ class CatarController extends Controller
                 $request->sptjm_tidak_buta_warna->move(public_path('sptjm_tidak_buta_warna'), $sptjm_tidak_buta_warna);
             }
 
+            //SURAT PERNYATAAN PEMBAYARAN SELEKSI
+            if($request->surat_pernyataan_pembayaran_seleksi){
+                $surat_pernyataan_pembayaran_seleksi = time().'.'.$request->surat_pernyataan_pembayaran_seleksi->extension();  
+                $request->surat_pernyataan_pembayaran_seleksi->move(public_path('surat_pernyataan_pembayaran_seleksi'), $surat_pernyataan_pembayaran_seleksi);
+            }
+
             //FOTO
             if($request->foto){
                 $foto = time().'.'.$request->foto->extension();  
@@ -255,7 +262,8 @@ class CatarController extends Controller
                     'sk_belum_menikah'  => $sk_belum_menikah ?? $dokumen->sk_belum_menikah,
                     'sp_taruna'         => $sp_taruna ?? $dokumen->sp_taruna,
                     'sptjm_tidak_buta_warna'    => $sptjm_tidak_buta_warna ?? $dokumen->sptjm_tidak_buta_warna,
-                    'sp_menyetujui_hasil_sipencatar'    => $sp_menyetujui_hasil_sipencatar ?? $dokumen->sp_menyetujui_hasil_sipencatar
+                    'sp_menyetujui_hasil_sipencatar'    => $sp_menyetujui_hasil_sipencatar ?? $dokumen->sp_menyetujui_hasil_sipencatar,
+                    'surat_pernyataan_pembayaran_seleksi'    => $surat_pernyataan_pembayaran_seleksi ?? $dokumen->surat_pernyataan_pembayaran_seleksi
                 ]
             );
 
