@@ -116,6 +116,7 @@
                                     <th class="bg-dark text-white" width="5%">No</th>
                                     <th class="bg-dark text-white">No. Daftar</th>
                                     <th class="bg-dark text-white">Nama</th>
+                                    <th class="bg-dark text-white">Jenis Kelamin</th>
                                     <th class="bg-dark text-white">Email</th>
                                     <th class="bg-dark text-white">Tahap/Gelombang</th>
                                     <th class="bg-dark text-white">No Telp</th>
@@ -136,6 +137,7 @@
                                         <td class="bg-info text-white" style="white-space: nowrap">
                                             {{ $item->name }}
                                         </td>
+                                        <td>{{ $item->jenis_kelamin ?? '-' }}</td>
                                         <td>{{ $item->email }}</td>
                                         <td>{{ $item->gelombang }}</td>
                                         <td>{{ $item->no_hp }}</td>

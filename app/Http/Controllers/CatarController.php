@@ -87,6 +87,8 @@ class CatarController extends Controller
                     'RW'            => $request->RW,
                     'jalan'         => $request->jalan,
                     'no_hp'         => $request->no_hp,
+                    'tinggi_badan'  => $request->tinggi_badan, 
+                    'berat_badan'   => $request->berat_badan
 
                 ]
             );
