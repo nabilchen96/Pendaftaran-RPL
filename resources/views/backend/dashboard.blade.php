@@ -140,7 +140,8 @@
                         @elseif($pembayaran->status == 2)
                             <p class="mt-3">
                                 Terimakasih, status pembayaran biaya <b>{{ $pembayaran->jadwal }}</b> anda sebesar <b>Rp
-                                    {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> telah dikonfirmasi.
+                                    {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> telah dikonfirmasi. 
+                                    <a href="#" data-toggle="modal" data-target="#modal">Upload Bukti Pembayaran (Opsional)</a>
                                 @if ($pembayaran->jadwal == 'Pendaftaran (tahap I Seleksi Administrasi)')
                                     Silahkan mengisi kelengkapan data dan berkas di menu data catar
                                 @else
