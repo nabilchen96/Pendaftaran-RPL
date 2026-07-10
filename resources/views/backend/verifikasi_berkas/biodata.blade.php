@@ -35,6 +35,34 @@
     <div class="row">
         <div class="col-lg-6">
             <div class="form-group">
+                <label>Tinggi Badan <sup class="text-danger">*</sup></label>
+                <input name="tinggi_badan" id="tinggi_badan"
+                    oninput="
+                    this.value = this.value
+                        .replace(',', '.')
+                        .replace(/[^0-9.]/g, '')
+                "
+                    type="text" placeholder="Tinggi Badan" class="form-control form-control-sm"
+                    value="{{ $data->tinggi_badan }}" required>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Berat Badan <sup class="text-danger">*</sup></label>
+                <input name="berat_badan" id="berat_badan"
+                    oninput="
+                    this.value = this.value
+                        .replace(',', '.')
+                        .replace(/[^0-9.]/g, '')
+                "
+                    type="text" placeholder="Berat Badan" class="form-control form-control-sm"
+                    value="{{ $data->berat_badan }}" required>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group">
                 <label>Jenis Kelamin <sup class="text-danger">*</sup></label>
                 <select name="jenis_kelamin" id="jenis_kelamin" class="form-control">
                     <option value="">--PILIH JENIS KELAMIN--</option>
