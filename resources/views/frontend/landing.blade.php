@@ -293,7 +293,7 @@
                 <div class="content-header">
                     <h2>🚀 Statistik</h2>
                     <h6 class="section-subtitle text-muted mb-4">
-                        Statistik Pendaftar Tahun {{ date('Y') }} <br> Politeknik Penerbangan Palembang
+                        Statistik Pendaftar <br> Politeknik Penerbangan Palembang
                     </h6>
                 </div>
             </section>
@@ -918,41 +918,55 @@
         })
     </script>
     <script>
-        axios.get('/pilihan-prodi').then(function(res) {
+        axios.get('/statistik-pendaftar-tahunan').then(function(res) {
+            res.data.forEach(function(item) {
+                if (!categories.includes(item.created_year)) {
+                    categories.push(item.created_year);
+                }
+                if (!seriesData[item.nama_prodi]) {
+                    seriesData[item.nama_prodi] = {};
+                }
+                seriesData[item.nama_prodi][item.created_year] = item.total_pendaftar;
+            });
 
-            let prodi = res.data.map(function(e) {
-                return e.nama_prodi
-            })
+            // Mengurutkan kategori tahun
+            categories.sort();
 
-            let total = res.data.map(function(e) {
-                return e.total_catar
-            })
+            // Membuat series data untuk Highcharts
+            var series = [];
+            for (var prodi in seriesData) {
+                var data = [];
+                for (var i = 0; i < categories.length; i++) {
+                    var year = categories[i];
+                    data.push(seriesData[prodi][year] || 0);
+                }
+                series.push({
+                    name: prodi,
+                    data: data
+                });
+            }
 
-            pilihanProdi(prodi, total)
-        })
-
-        var seriesData = [];
-        var categories = [];
-
-        function pilihanProdi(prodi, total) {
-            Highcharts.chart('prodiPilihan', {
+            // Membuat grafik dengan Highcharts
+            Highcharts.chart('statistikPendaftarTahunan', {
                 chart: {
                     type: 'column'
                 },
                 title: {
-                    text: 'Program Studi Pilihan'
+                    text: 'Perbandingan Pendaftar Tahunan'
                 },
                 subtitle: {
                     text: 'Politeknik Penerbangan Palembang'
                 },
                 xAxis: {
-                    categories: prodi,
-                    crosshair: true
+                    categories: categories.map(String) // Menggunakan kategori tahun yang dinamis
                 },
                 yAxis: {
                     min: 0,
                     title: {
-                        text: ''
+                        text: 'Total Pendaftar'
+                    },
+                    stackLabels: {
+                        enabled: true
                     }
                 },
                 tooltip: {
@@ -965,20 +979,13 @@
                 },
                 plotOptions: {
                     column: {
-                        pointPadding: 0.2,
-                        borderWidth: 0,
-                        dataLabels: {
-                            enabled: true
-                        }
-                    },
-                },
-                series: [{
-                    name: 'Program Studi',
-                    data: total
+                        stacking: 'normal',
 
-                }]
+                    }
+                },
+                series: series
             });
-        }
+        })
     </script>
     <!-- Default Statcounter code for Sipencatar https://sipencatar.poltekbangplg.ac.id -->
     <script type="text/javascript">

@@ -31,6 +31,8 @@ Route::get('/baca-file', 'App\Http\Controllers\UploadTXTController@bacaFile');
 
 Route::get('/pilihan-prodi', 'App\Http\Controllers\DashboardController@pilihanProdi');
 
+Route::get('/statistik-pendaftar-tahunan', 'App\Http\Controllers\DashboardController@statistikPendaftarTahunan');
+
 //BACKEND
 Route::group(['middleware' => 'auth'], function () {
 
@@ -41,7 +43,6 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/dashboard', 'App\Http\Controllers\DashboardController@index');
     Route::get('/status-pendaftar', 'App\Http\Controllers\DashboardController@statusPendaftar');
     Route::get('/statistik-pendaftar', 'App\Http\Controllers\DashboardController@statistikPendaftar');
-    Route::get('/statistik-pendaftar-tahunan', 'App\Http\Controllers\DashboardController@statistikPendaftarTahunan');
     Route::get('/statistik-wilayah-pendaftar', 'App\Http\Controllers\DashboardController@wilayahPendaftar');
 
     //USER
