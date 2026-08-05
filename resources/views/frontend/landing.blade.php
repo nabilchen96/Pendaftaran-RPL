@@ -918,6 +918,8 @@
         })
     </script>
     <script>
+        var seriesData = [];
+        var categories = [];
         axios.get('/statistik-pendaftar-tahunan').then(function(res) {
             res.data.forEach(function(item) {
                 if (!categories.includes(item.created_year)) {
