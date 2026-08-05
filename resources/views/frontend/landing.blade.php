@@ -949,7 +949,7 @@
             }
 
             // Membuat grafik dengan Highcharts
-            Highcharts.chart('statistikPendaftarTahunan', {
+            Highcharts.chart('prodiPilihan', {
                 chart: {
                     type: 'column'
                 },
