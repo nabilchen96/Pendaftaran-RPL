@@ -78,7 +78,7 @@ class DashboardController extends Controller
                 DB::raw('count(c.id) as total_catar'),
             )
             ->where('ta.status', 'Aktif')
-            ->groupBy('j.gelombang_id')
+            ->groupBy('c.gelombang_id')
             ->get();
 
         return response()->json($data);
