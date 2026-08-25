@@ -57,7 +57,7 @@
             </li>
         @endif
         @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Panitia')  
-        <li class="nav-item">
+        {{-- <li class="nav-item">
             <a class="nav-link" data-toggle="collapse" href="#ui-nilai" aria-expanded="false" aria-controls="ui-nilai">
                 <i class="bi bi-123 menu-icon"></i>
                 <span class="menu-title" style="margin-top: 7px;">Nilai</span>
@@ -75,7 +75,7 @@
                     </li>
                 </ul>
             </div>
-        </li>
+        </li> --}}
         @endif
         <li class="nav-item">
             <a class="nav-link" href="{{ url('pembayaran') }}">
