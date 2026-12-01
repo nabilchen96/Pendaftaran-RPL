@@ -1,3 +1,21 @@
+# Sipencatar dan Pendaftaran RPL
+
+Sipencatar tetap dapat diakses dari `/`, dengan rute, basis data, jadwal, statistik, dan pembayaran yang sudah ada. Modul RPL Tipe A TRBU tersedia di `/rpl` melalui tautan **Pendaftaran RPL**. Peserta yang sudah memiliki akun Sipencatar bisa masuk dan memulai permohonan RPL dengan akun tersebut.
+
+## Alur RPL
+
+- **F02 Aplikasi RPL** mencakup identitas, pendidikan, pekerjaan, dan mata kuliah yang diajukan melalui transfer atau perolehan kredit.
+- **FED TRBU** mencakup penilaian diri per indikator, catatan, serta daftar kode bukti yang dicocokkan dengan portofolio. Prodi perlu menyelaraskan indikator orientasi FED dengan CPMK/RPS yang disahkan.
+- **F07 Daftar Riwayat Hidup** menyediakan isian riwayat dan lampiran F07 yang sudah ditandatangani.
+- **Lampiran II hasil pleno** menampilkan hasil per mata kuliah serta sisa beban studi. Peserta menyetujui hasil atau mengajukan keberatan setelah membaca pernyataan.
+- **Admin** yang sudah ada dapat mengerjakan semua tahap RPL, termasuk mengelola pembayaran, menetapkan jadwal, menjalankan asesmen, dan bertindak atas nama pemohon. Identitas pelaku tercatat pada riwayat permohonan dan konfirmasi pembayaran.
+
+## Menjalankan modul
+
+Pasang dependensi sesuai `composer.lock`, gunakan konfigurasi basis data Sipencatar yang sudah ada, lalu jalankan `php artisan migrate`. Migrasi menambahkan tabel RPL. Pertahankan web root di `public/` dan simpan lampiran privat RPL di `storage/app/rpl`. Atur batas unggah hingga 10 MB per berkas dan hingga 80 MB untuk satu pengiriman.
+
+Periode dan petunjuk pembayaran diatur lewat dasbor dan variabel `RPL_*` di `.env.example`. Untuk RPL, petugas mencatat VA yang telah diterbitkan bank dan mencocokkan bukti pembayaran secara manual. Otomatisasi bank Sipencatar tetap menggunakan alur Sipencatar.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
 
 <p align="center">
