@@ -1,0 +1,25 @@
+.sipencatar-workspace .content-wrapper {
+    background: #f3f6fc;
+}
+
+.sipencatar-workspace .content-wrapper .card {
+    border: 1px solid #e0e8f4;
+    border-radius: .75rem;
+    box-shadow: 0 5px 16px #14284c0a;
+}
+
+.sipencatar-workspace #sidebar {
+    background: #fff;
+    border-right: 1px solid #dce5f1;
+}
+
+.sipencatar-workspace #sidebar .nav-link:hover,
+.sipencatar-workspace #sidebar .nav-item.active > .nav-link {
+    background: #e7efff;
+    color: #214ab8;
+}
+
+.sipencatar-workspace #sidebar .nav-link:focus-visible {
+    outline: 2px solid #214ab8;
+    outline-offset: -2px;
+}

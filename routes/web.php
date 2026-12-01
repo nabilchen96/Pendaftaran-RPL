@@ -34,7 +34,7 @@ Route::get('/pilihan-prodi', 'App\Http\Controllers\DashboardController@pilihanPr
 Route::get('/statistik-pendaftar-tahunan', 'App\Http\Controllers\DashboardController@statistikPendaftarTahunan');
 
 //BACKEND
-Route::group(['middleware' => 'auth'], function () {
+Route::group(['middleware' => ['auth', 'can:use-sipencatar']], function () {
 
     //LOG
     Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
@@ -132,3 +132,5 @@ Route::get('/logout', function () {
     Auth::logout();
     return redirect('login');
 })->name('logout');
+
+Route::prefix('rpl')->group(base_path('routes/rpl.php'));

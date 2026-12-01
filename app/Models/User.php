@@ -12,6 +12,21 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable, HasApiTokens;
 
+    public function canAdministerRpl(): bool
+    {
+        return in_array($this->role, ['Admin', 'Super Admin'], true);
+    }
+
+    public function isRplApplicant(): bool
+    {
+        return in_array($this->role, ['Pendaftar', 'Pemohon RPL'], true);
+    }
+
+    public function canUseSipencatar(): bool
+    {
+        return !in_array($this->role, ['Pemohon RPL', 'Asesor RPL', 'Komite RPL', 'Direktur', 'Super Admin'], true);
+    }
+
     /**
      * The attributes that are mass assignable.
      *
