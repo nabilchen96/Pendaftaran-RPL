@@ -162,9 +162,9 @@
                             <a class="nav-link @if (Request::is('/')) active @endif"
                                 href="{{ url('/') }}">Home</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('rpl.home') }}">Pendaftaran RPL</a>
-                        </li>
+                        <!-- <li class="nav-item">
+                            <a class="nav-link" href="#video">Video</a>
+                        </li> -->
                         <li class="nav-item">
                             <a class="nav-link" href="#jadwal">Jadwal</a>
                         </li>
@@ -206,7 +206,6 @@
                         <a href="{{ url('register') }}" class="btn btn-warning">
                             <span class="mdi mdi-lock"></span> Register</a>
                     </div>
-                    <a class="btn btn-primary d-lg-none mt-2" href="{{ route('rpl.home') }}">Pendaftaran RPL</a>
                     <div class="d-flex justify-content-start mt-2">
                         <a href="https://drive.google.com/drive/folders/1kaE2AfC-i7nvJ0nBPQwU5Ollgnz1YP2A?usp=sharing"
                             class="btn btn-info">

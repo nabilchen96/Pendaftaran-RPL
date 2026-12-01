@@ -18,7 +18,7 @@ class AuthController extends Controller
     public function login()
     {
         if (Auth::check() == true) {
-            return Auth::user()->canUseSipencatar() ? redirect('dashboard') : redirect()->route('rpl.dashboard');
+            return redirect('dashboard');
         } else {
             return view('frontend.auth.login');
         }
@@ -39,9 +39,6 @@ class AuthController extends Controller
         ];
 
         Auth::attempt($data);
-        if (Auth::check() && !Auth::user()->canUseSipencatar()) {
-            Auth::logout();
-        }
 
         if (Auth::check()) { // true sekalian session field di users nanti bisa dipanggil via Auth
             //Login Success

@@ -25,7 +25,6 @@
     type="image/x-icon" />
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.2.0/dist/select2-bootstrap-5-theme.min.css" />
-    <link rel="stylesheet" href="{{ asset('frontend/css/sipencatar-refresh.css') }}">
     @stack('style')
     <style>
         .btn {
@@ -114,7 +113,7 @@
     </script>
 </head>
 
-<body class="sipencatar-workspace">
+<body>
     <div class="container-scroller">
         <!-- partial:partials/_navbar.html -->
         <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
