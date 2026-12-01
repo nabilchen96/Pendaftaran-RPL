@@ -16,8 +16,8 @@
             </a>
             <div class="auth-intro-content">
                 <p>Rekognisi Pembelajaran Lampau</p>
-                <h2>Lanjutkan studi dengan pengalaman Anda.</h2>
-                <p>Ajukan pengakuan pendidikan dan pengalaman kerja untuk Program Sarjana Terapan Teknologi Rekayasa Bandar Udara.</p>
+                <h2><span>Lanjutkan studi</span> <span>dengan pengalaman Anda.</span></h2>
+                <p>Ajukan pengakuan atas pendidikan dan pengalaman kerja Anda.</p>
             </div>
             <a class="auth-home" href="{{ url('/') }}">← Kembali ke beranda</a>
         </aside>
