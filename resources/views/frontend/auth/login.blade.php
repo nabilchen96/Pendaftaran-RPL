@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <!-- Required meta tags -->
@@ -18,44 +18,37 @@
     <link rel="stylesheet" href="login-form-02/css/style.css">
     <link rel="shortcut icon" href="https://poltekbangplg.ac.id/wp-content/uploads/2020/06/favicon.ico"
     type="image/x-icon" />
-    <title>Sipencatar Politeknik Penerbangan Palembang</title>
+    <title>Masuk | Pendaftaran RPL Poltekbang Palembang</title>
+    <link rel="stylesheet" href="{{ asset('frontend/css/portal-rpl.css') }}">
 </head>
 
-<body>
+<body class="portal-auth">
 
 
     <div class="d-lg-flex half">
-        <div class="bg order-1 order-md-2" style="background-image: url('natural.png');"></div>
+        <div class="bg order-1 order-md-2" style="background-image: url('{{ asset('natural.png') }}');" aria-hidden="true"></div>
         <div class="contents order-2 order-md-1">
 
             <div class="container">
                 <div class="row align-items-center justify-content-center">
-                    <div class="col-md-7">
-                        <h3>Login to <br><strong>Sipencatar Poltekbang Palembang</strong></h3>
-                        <br>
+                    <div class="col-md-7 portal-auth-card">
+                        <a class="portal-auth-return" href="{{ url('/') }}">← Beranda</a>
+                        <p class="portal-auth-brand">Pendaftaran RPL · Poltekbang Palembang</p>
+                        <h1>Masuk ke akun</h1>
                         <form id="formLogin">
                             <div class="form-group first">
-                                <label for="username">Email</label>
-                                <input type="email" class="form-control" placeholder="your-email@gmail.com"
+                                <label for="email">Email</label>
+                                <input type="email" class="form-control" autocomplete="email"
                                     id="email" name="email">
                             </div>
                             <div class="form-group last mb-3">
-                                <label for="password">Password</label>
-                                <input type="password" class="form-control" name="password" placeholder="Your Password"
+                                <label for="password">Kata sandi</label>
+                                <input type="password" class="form-control" name="password" autocomplete="current-password"
                                     id="password">
                             </div>
 
-                            <div class="d-flex mb-5 align-items-center">
-                                <label class="control control--checkbox mb-0"><span class="caption">Remember me</span>
-                                    <input type="checkbox" checked="checked" />
-                                    <div class="control__indicator"></div>
-                                </label>
-                                {{-- <span class="ml-auto"><a href="login-form-02/#" class="forgot-pass">Forgot Password</a></span>  --}}
-                            </div>
-
                             <div class="d-grid">
-                                <button type="submit" id="btnLogin" class="btn btn-primary btn-lg btn-block">Sign
-                                    in</button>
+                                <button type="submit" id="btnLogin" class="btn btn-primary btn-lg btn-block">Masuk</button>
 
                                 <button style="display: none; background: #0d6efd;" id="btnLoginLoading"
                                     class="btn btn-info btn-moodle text-white btn-lg btn-block" type="button" disabled>
@@ -65,7 +58,7 @@
                                 </button>
                             </div>
                             <br>
-                            Dont Have an account? <a href="{{ url('register') }}" class="text-primary">Register</a>
+                            Belum punya akun? <a href="{{ url('register') }}">Daftar</a>
                         </form>
                     </div>
                 </div>

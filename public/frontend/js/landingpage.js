@@ -36,19 +36,9 @@ $('.owl-carousel').owlCarousel({
   }
 })
 
-// SCROLLSPY
-$(document).ready(function() {
-  $(".nav-link").click(function() {
-      var t = $(this).attr("href");
-      $("html, body").animate({
-          scrollTop: $(t).offset().top - 75
-      }, {
-          duration: 1000,
-      });
-      $('body').scrollspy({ target: '.navbar',offset: $(t).offset().top });
-      return false;
-  });
-
+// Close the mobile menu after choosing a section.
+$('#navbarSupportedContent a[href^="#"]').on('click', function () {
+    $('#navbarSupportedContent').collapse('hide');
 });
 
 // AOS

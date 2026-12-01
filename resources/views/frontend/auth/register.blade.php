@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <!-- Required meta tags -->
@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="login-form-02/css/style.css">
     <link rel="shortcut icon" href="https://poltekbangplg.ac.id/wp-content/uploads/2020/06/favicon.ico"
         type="image/x-icon" />
-    <title>Sipencatar Poltekbang Palembang</title>
+    <title>Daftar | Pendaftaran RPL Poltekbang Palembang</title>
     <style>
         .half .container>.row {
             height: unset !important;
@@ -28,12 +28,13 @@
             height: unset;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('frontend/css/portal-rpl.css') }}">
 </head>
 
-<body>
+<body class="portal-auth">
 
     <div class="d-lg-flex half">
-        <div class="bg order-1 order-md-2" style="background-image: url('natural.png');"></div>
+        <div class="bg order-1 order-md-2" style="background-image: url('{{ asset('natural.png') }}');" aria-hidden="true"></div>
         <div class="contents order-2 order-md-1">
 
             @php
@@ -49,62 +50,57 @@
             <div class="container">
                 <div class="row align-items-center justify-content-center">
                     @if ($is_buka == 0)
-                        <div class="col-md-8 mt-5">
-                            <h3>Register to <br><strong>Sipencatar Mandiri <br> Poltekbang Palembang</strong></h3>
-                            {{-- <p>
-                                Halo Sobat Airmen, Pendaftaran Sipencatar Mandiri Poltekbang Palembang bulum dibuka.
-                                Pantengin terus informasinya di <a
-                                    href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
-                            </p> --}}
-                            <p>
-                                Halo sobat airmen, pendaftaran SIPENCATAR MANDIRI Poltekbang Palembang saat ini belum
-                                dibuka.
-                                Informasi Pendaftaran dapat anda lihat di <a
-                                    href="https://poltekbangplg.ac.id">poltekbangplg.ac.id</a>
-                            </p>
+                        <div class="col-md-8 portal-auth-card">
+                            <a class="portal-auth-return" href="{{ url('/') }}">← Beranda</a>
+                            <p class="portal-auth-brand">Pendaftaran RPL · Poltekbang Palembang</p>
+                            <h1>Buat akun pendaftaran</h1>
+                            <p>Pendaftaran saat ini belum dibuka. <a href="{{ url('/') }}#jadwal">Lihat jadwal pendaftaran</a>.</p>
+                            <p class="mb-0">Sudah punya akun? <a href="{{ url('login') }}">Masuk</a>.</p>
                         </div>
                     @else
-                        <div class="col-md-8 mt-5">
-                            <h3>Register to <br><strong>Sipencatar Mandiri <br> Poltekbang Palembang</strong></h3>
+                        <div class="col-md-8 portal-auth-card">
+                            <a class="portal-auth-return" href="{{ url('/') }}">← Beranda</a>
+                            <p class="portal-auth-brand">Pendaftaran RPL · Poltekbang Palembang</p>
+                            <h1>Buat akun pendaftaran</h1>
                             <br>
                             <form id="formLogin">
                                 <div class="form-group first">
-                                    <label for="username">Email</label>
+                                    <label for="email">Email</label>
                                     <input type="email" class="form-control" placeholder="your-email@gmail.com" id="email"
                                         name="email" required>
                                 </div>
                                 <div class="form-group first">
-                                    <label for="username">No HP/WA</label>
+                                    <label for="no_hp">Nomor HP/WhatsApp</label>
                                     <input type="number" class="form-control" placeholder="No HP/WA" id="no_hp" name="no_hp"
                                         required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">Nama Lengkap</label>
+                                    <label for="name">Nama Lengkap</label>
                                     <input type="text" name="name" class="form-control" id="name" placeholder="Name"
                                         required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">NIK</label>
+                                    <label for="nik">NIK</label>
                                     <input type="number" name="nik" class="form-control" id="nik" placeholder="NIK"
                                         required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">Tanggal Lahir</label>
+                                    <label for="tanggal_lahir">Tanggal Lahir</label>
                                     <input type="date" name="tanggal_lahir" class="form-control" id="tanggal_lahir"
                                         placeholder="Tanggal Lahir" required>
                                 </div>
                                 <div class="form-group last mb-3">
-                                    <label for="password">Password (Minimal 8 Karakter)</label>
-                                    <input type="password" class="form-control" name="password" placeholder="Your Password"
+                                    <label for="password">Kata sandi (minimal 8 karakter)</label>
+                                    <input type="password" class="form-control" name="password" autocomplete="new-password"
                                         id="password" required>
                                 </div>
                                 <div class="form-group last mb-3">
-                                    <label for="password">Password Confirmation</label>
+                                    <label for="password_confirmation">Ulangi kata sandi</label>
                                     <input type="password" class="form-control" name="password_confirmation"
-                                        placeholder="Your Password" id="password" required>
+                                        autocomplete="new-password" id="password_confirmation" required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">Prodi Pilihan</label>
+                                    <label for="prodi_id">Prodi Pilihan</label>
                                     <select name="prodi_id" class="form-control" id="prodi_id" required>
                                         <?php    $data = DB::table('prodis')->where('status', 'Aktif')->get(); ?>
 
@@ -115,7 +111,7 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">Tahap/Gelombang Pilihan</label>
+                                    <label for="gelombang_id">Tahap/Gelombang Pilihan</label>
                                     <select name="gelombang_id" class="form-control" id="gelombang_id" required>
                                         @php
                                             $gelombang = DB::table('gelombangs')
@@ -134,21 +130,11 @@
 
                                     </select>
                                     <small>Anda dapat melihat jadwal tahap/gelombang pada link berikut <a
-                                            href="{{ url('/') }}#jadwal">Jadwal Tahap/Gelombang Sipencatar</a></small>
+                                            href="{{ url('/') }}#jadwal">Jadwal pendaftaran</a></small>
                                     <br><br>
                                 </div>
-                                <div class="d-flex mb-5 align-items-center">
-                                    <label class="control control--checkbox mb-0"><span class="caption">Remember me</span>
-                                        <input type="checkbox" checked="checked" />
-                                        <div class="control__indicator"></div>
-                                    </label>
-                                    {{-- <span class="ml-auto"><a href="login-form-02/#" class="forgot-pass">Forgot
-                                            Password</a></span> --}}
-                                </div>
-
                                 <div class="d-grid">
-                                    <button type="submit" id="btnLogin" class="btn btn-primary btn-lg btn-block">Sign
-                                        Up</button>
+                                    <button type="submit" id="btnLogin" class="btn btn-primary btn-lg btn-block">Daftar</button>
 
                                     <button style="display: none; background: #0d6efd;" id="btnLoginLoading"
                                         class="btn btn-info btn-moodle text-white btn-lg btn-block" type="button" disabled>
@@ -158,7 +144,7 @@
                                     </button>
                                 </div>
                                 <br>
-                                Sudah Punya Akun? <a href="{{ url('login') }}" class="text-primary">Login</a>
+                                Sudah Punya Akun? <a href="{{ url('login') }}" class="text-primary">Masuk</a>
                                 <br><br>
                             </form>
                         </div>

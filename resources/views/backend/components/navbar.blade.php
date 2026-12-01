@@ -1,9 +1,9 @@
-<nav class="sidebar sidebar-offcanvas shadow" id="sidebar">
+<nav class="sidebar sidebar-offcanvas shadow" id="sidebar" aria-label="Menu aplikasi">
     <ul class="nav">
         <li class="nav-item">
-            <a class="nav-link" href="{{ url('dashboard') }}">
+            <a class="nav-link" href="{{ url('dashboard') }}" @if(request()->is('dashboard')) aria-current="page" @endif>
                 <i class="icon-grid menu-icon"></i>
-                <span class="menu-title" style="margin-top: 5px;">Dashboard</span>
+                <span class="menu-title" style="margin-top: 5px;">Dasbor</span>
             </a>
         </li>
         @if (Auth::user()->role == 'Admin')            
@@ -16,7 +16,7 @@
                 <div class="collapse" id="ui-basic">
                     <ul class="nav flex-column sub-menu">
                         <li class="nav-item"> 
-                            <a class="nav-link" href="{{ url('/user') }}">User</a>
+                            <a class="nav-link" href="{{ url('/user') }}">Pengguna</a>
                         </li>
                         <li class="nav-item"> 
                             <a class="nav-link" href="{{ url('/tahun') }}">Tahun Akademik</a>
@@ -31,7 +31,7 @@
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="{{ url('jadwal') }}">
+                <a class="nav-link" href="{{ url('jadwal') }}" @if(request()->is('jadwal')) aria-current="page" @endif>
                     <i class="bi bi-calendar menu-icon"></i>
                     <span class="menu-title" style="margin-top: 7px;">Jadwal</span>
                 </a>
@@ -78,14 +78,14 @@
         </li> --}}
         @endif
         <li class="nav-item">
-            <a class="nav-link" href="{{ url('pembayaran') }}">
+            <a class="nav-link" href="{{ url('pembayaran') }}" @if(request()->is('pembayaran')) aria-current="page" @endif>
                 <i class="bi bi-cash menu-icon"></i>
                 <span class="menu-title" style="margin-top: 7px;">Pembayaran</span>
             </a>
         </li>
         @if (Auth::user()->role == 'Pendaftar')            
             <li class="nav-item">
-                <a class="nav-link" href="{{ url('catar') }}">
+                <a class="nav-link" href="{{ url('catar') }}" @if(request()->is('catar')) aria-current="page" @endif>
                     <i class="bi bi-person-circle menu-icon"></i>
                     <span class="menu-title" style="margin-top: 7px;">Kelengkapan Data</span>
                 </a>
