@@ -158,7 +158,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.15.7/dist/sweetalert2.all.min.js"></script>
-    <!-- Default Statcounter code for Sipencatar https://sipencatar.poltekbangplg.ac.id -->
+    <!-- Penghitung kunjungan portal -->
     <script type="text/javascript">
         var sc_project = 13085799;
         var sc_invisible = 1;

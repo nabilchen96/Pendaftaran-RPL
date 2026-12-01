@@ -1,101 +1,52 @@
-<nav class="sidebar sidebar-offcanvas shadow" id="sidebar" aria-label="Menu aplikasi">
+@php
+    $role = auth()->user()->role;
+    $isAdmin = $role === 'Admin';
+    $isParticipant = $role === 'Pendaftar';
+    $groups = [
+        'Ringkasan' => [
+            ['Dasbor', 'dashboard', 'icon-grid', ['dashboard']],
+        ],
+    ];
+
+    if ($isAdmin) {
+        $groups['Pengaturan'] = [
+            ['Pengguna', 'user', 'icon-head', ['user']],
+            ['Tahun Akademik', 'tahun', 'icon-book', ['tahun']],
+            ['Gelombang', 'gelombang', 'icon-layers', ['gelombang']],
+            ['Program Studi', 'prodi', 'icon-briefcase', ['prodi']],
+        ];
+    }
+
+    $registration = [];
+    if ($isAdmin) {
+        $registration[] = ['Jadwal', 'jadwal', 'icon-clock', ['jadwal']];
+    }
+    if ($isAdmin || $role === 'Panitia') {
+        $registration[] = ['Verifikasi Berkas', 'verifikasi-berkas?p=&id_gelombang=0', 'icon-clipboard', ['verifikasi-berkas', 'verifikasi-berkas/*', 'catar/kelengkapan/*']];
+        $registration[] = ['Data Seleksi', 'seleksi', 'icon-check', ['seleksi']];
+    }
+    if ($isParticipant) {
+        $registration[] = ['Kelengkapan Data', 'catar', 'icon-clipboard', ['catar', 'catar/kelengkapan/*']];
+    }
+    $registration[] = ['Pembayaran', 'pembayaran', 'icon-tag', ['pembayaran']];
+    if ($isParticipant) {
+        $registration[] = ['Kartu Peserta', 'kartu-peserta/' . auth()->id(), 'icon-file', ['kartu-peserta/*']];
+    }
+    $groups['Pendaftaran'] = $registration;
+@endphp
+<nav class="sidebar sidebar-offcanvas portal-sidebar" id="sidebar" aria-label="Menu aplikasi">
     <ul class="nav">
-        <li class="nav-item">
-            <a class="nav-link" href="{{ url('dashboard') }}" @if(request()->is('dashboard')) aria-current="page" @endif>
-                <i class="icon-grid menu-icon"></i>
-                <span class="menu-title" style="margin-top: 5px;">Dasbor</span>
-            </a>
-        </li>
-        @if (Auth::user()->role == 'Admin')            
-            <li class="nav-item">
-                <a class="nav-link" data-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
-                    <i class="icon-layout menu-icon"></i>
-                    <span class="menu-title" style="margin-top: 7px;">Master</span>
-                    <i style="margin-top: 7px;" class="menu-arrow"></i>
-                </a>
-                <div class="collapse" id="ui-basic">
-                    <ul class="nav flex-column sub-menu">
-                        <li class="nav-item"> 
-                            <a class="nav-link" href="{{ url('/user') }}">Pengguna</a>
-                        </li>
-                        <li class="nav-item"> 
-                            <a class="nav-link" href="{{ url('/tahun') }}">Tahun Akademik</a>
-                        </li>
-                        <li class="nav-item"> 
-                            <a class="nav-link" href="{{ url('/gelombang') }}">Tahap</a>
-                        </li>
-                        <li class="nav-item"> 
-                            <a class="nav-link" href="{{ url('/prodi') }}">Prodi</a>
-                        </li>
-                    </ul>
-                </div>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ url('jadwal') }}" @if(request()->is('jadwal')) aria-current="page" @endif>
-                    <i class="bi bi-calendar menu-icon"></i>
-                    <span class="menu-title" style="margin-top: 7px;">Jadwal</span>
-                </a>
-            </li>
-        @endif
-        @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Panitia')            
-            <li id="seleksi" class="nav-item">
-                <a class="nav-link" data-toggle="collapse" href="#ui-seleksi" aria-expanded="false" aria-controls="ui-seleksi">
-                    <i class="bi bi-file-earmark-text menu-icon"></i>
-                    <span class="menu-title" style="margin-top: 7px;">Seleksi</span>
-                    <i style="margin-top: 7px;" class="menu-arrow"></i>
-                </a>
-                <div class="collapse" id="ui-seleksi">
-                    <ul class="nav flex-column sub-menu">
-                        <li class="nav-item"> 
-                            <a class="nav-link" href="{{ url('/verifikasi-berkas') }}?p=&id_gelombang=0">Verifikasi Berkas</a>
-                        </li>
-                        <li class="nav-item"> 
-                            <a class="nav-link" href="{{ url('/seleksi') }}">Data Seleksi</a>
-                        </li>
-                    </ul>
-                </div>
-            </li>
-        @endif
-        @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Panitia')  
-        {{-- <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#ui-nilai" aria-expanded="false" aria-controls="ui-nilai">
-                <i class="bi bi-123 menu-icon"></i>
-                <span class="menu-title" style="margin-top: 7px;">Nilai</span>
-                <i style="margin-top: 7px;" class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="ui-nilai">
-                <ul class="nav flex-column sub-menu">
-                    @if (Auth::user()->role == 'Admin' || Auth::user()->role == 'Panitia')                        
-                        <li class="nav-item"> 
-                            <a class="nav-link" href="{{ url('penilaian') }}">Input Nilai</a>
-                        </li>
-                    @endif
-                    <li class="nav-item"> 
-                        <a class="nav-link" href="{{ url('rekap-penilaian') }}">Rekap Nilai</a>
-                    </li>
-                </ul>
-            </div>
-        </li> --}}
-        @endif
-        <li class="nav-item">
-            <a class="nav-link" href="{{ url('pembayaran') }}" @if(request()->is('pembayaran')) aria-current="page" @endif>
-                <i class="bi bi-cash menu-icon"></i>
-                <span class="menu-title" style="margin-top: 7px;">Pembayaran</span>
-            </a>
-        </li>
-        @if (Auth::user()->role == 'Pendaftar')            
-            <li class="nav-item">
-                <a class="nav-link" href="{{ url('catar') }}" @if(request()->is('catar')) aria-current="page" @endif>
-                    <i class="bi bi-person-circle menu-icon"></i>
-                    <span class="menu-title" style="margin-top: 7px;">Kelengkapan Data</span>
-                </a>
-            </li>  
-            <li class="nav-item">
-                <a class="nav-link" href="{{ url('kartu-peserta') }}/{{ Auth::id() }}">
-                    <i class="bi bi-file-earmark-text menu-icon"></i>
-                    <span class="menu-title" style="margin-top: 7px;">Kartu Peserta</span>
-                </a>
-            </li>
-        @endif
+        @foreach ($groups as $heading => $items)
+            <li class="portal-sidebar-group">{{ $heading }}</li>
+            @foreach ($items as [$label, $path, $icon, $patterns])
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url($path) }}" aria-label="{{ $label }}"
+                        @if (request()->is(...$patterns)) aria-current="page" @endif>
+                        <i class="{{ $icon }} menu-icon" aria-hidden="true"></i>
+                        <span class="menu-title">{{ $label }}</span>
+                    </a>
+                </li>
+            @endforeach
+        @endforeach
     </ul>
 </nav>

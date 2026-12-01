@@ -215,7 +215,7 @@ class AuthController extends Controller
 
                 $response_data = [
                     'responCode' => 1,
-                    'respon' => 'Terimakasih, anda telah terdaftar pada Sipencatar Mandiri Poltekbang Palembang!'
+                    'respon' => 'Pendaftaran RPL Anda berhasil di Politeknik Penerbangan Palembang.'
                 ];
 
                 Auth::attempt([

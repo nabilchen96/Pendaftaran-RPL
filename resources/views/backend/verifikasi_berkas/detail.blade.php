@@ -23,7 +23,7 @@
         <div class="col-md-12">
             <div class="row">
                 <div class="col-12 col-xl-8 mb-xl-0">
-                    <h3 class="font-weight-bold text-white">Data Catar</h3>
+                    <h3 class="font-weight-bold text-white">Rincian Peserta RPL</h3>
                 </div>
             </div>
         </div>
@@ -128,28 +128,6 @@
     </div>
 @endsection
 @push('script')
-    <script>
-        $(document).ready(function() {
-
-            var seleksi = document.getElementById("seleksi");
-            var uiseleksi = document.getElementById("ui-seleksi");
-
-            var elemenExample = document.querySelectorAll(".nav-item");
-            var collapseExample = document.querySelectorAll(".collapse");
-
-            // Hapus class "class1" dari setiap elemen
-            elemenExample.forEach(function(elemen) {
-                elemen.classList.remove("active");
-            });
-
-            collapseExample.forEach(function(elemen) {
-                elemen.classList.remove("show");
-            });
-
-            seleksi.classList.add("active");
-            uiseleksi.classList.add("show");
-        })
-    </script>
     <script>
         form.onsubmit = (e) => {
 
