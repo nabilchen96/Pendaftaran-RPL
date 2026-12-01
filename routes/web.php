@@ -1,37 +1,134 @@
 <?php
 
-use App\Http\Controllers\RplApplicationController;
-use App\Http\Controllers\RplAuthController;
-use App\Http\Controllers\RplReviewController;
-use App\Http\Controllers\RplOperationsController;
-use App\Http\Controllers\RplPaymentController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'rpl.home')->name('rpl.home');
-Route::get('/login', [RplAuthController::class, 'form'])->name('login');
-Route::get('/register', [RplAuthController::class, 'form'])->name('rpl.register');
-Route::post('/login', [RplAuthController::class, 'login'])->middleware('throttle:10,1')->name('rpl.login.store');
-Route::post('/register', [RplAuthController::class, 'register'])->middleware('throttle:5,1')->name('rpl.register.store');
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
 
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [RplAuthController::class, 'logout'])->name('rpl.logout');
-    Route::get('/jadwal', [RplOperationsController::class, 'calendar'])->name('rpl.calendar');
-    Route::get('/kelola-jadwal', [RplOperationsController::class, 'schedule'])->name('rpl.schedule');
-    Route::post('/kelola-jadwal/{stage}', [RplOperationsController::class, 'saveSchedule'])->name('rpl.schedule.save');
-    Route::get('/pembayaran', [RplPaymentController::class, 'index'])->name('rpl.payments');
-    Route::get('/pembayaran/{application}', [RplPaymentController::class, 'show'])->name('rpl.payment');
-    Route::post('/pembayaran/{application}', [RplPaymentController::class, 'update'])->name('rpl.payment.update');
-    Route::get('/dashboard', [RplApplicationController::class, 'index'])->name('rpl.dashboard');
-    Route::get('/permohonan', [RplApplicationController::class, 'edit'])->name('rpl.edit');
-    Route::post('/permohonan', [RplApplicationController::class, 'submit'])->name('rpl.submit');
-    Route::post('/permohonan/tanggapan', [RplReviewController::class, 'respond'])->name('rpl.respond');
-    Route::get('/bantuan-pemohon/akun', [RplAuthController::class, 'createApplicant'])->name('rpl.assisted.register');
-    Route::post('/bantuan-pemohon/akun', [RplAuthController::class, 'register'])->name('rpl.assisted.register.store');
-    Route::get('/bantuan-pemohon/{application}', [RplApplicationController::class, 'applicantDashboard'])->name('rpl.assisted.dashboard');
-    Route::get('/bantuan-pemohon/{application}/formulir', [RplApplicationController::class, 'edit'])->name('rpl.assisted.edit');
-    Route::post('/bantuan-pemohon/{application}/formulir', [RplApplicationController::class, 'submit'])->name('rpl.assisted.submit');
-    Route::post('/bantuan-pemohon/{application}/tanggapan', [RplReviewController::class, 'respond'])->name('rpl.assisted.respond');
-    Route::get('/pengelolaan/{application}', [RplReviewController::class, 'show'])->name('rpl.review');
-    Route::post('/pengelolaan/{application}', [RplReviewController::class, 'update'])->name('rpl.review.update');
-    Route::get('/berkas/{application}/{key}', [RplApplicationController::class, 'download'])->name('rpl.download');
+//LOGIN
+Route::get('/login', 'App\Http\Controllers\AuthController@login')->name('login');
+Route::get('/', function(){
+
+    return view('frontend.landing');
 });
+Route::post('/loginProses', 'App\Http\Controllers\AuthController@loginProses');
+
+//REGISTER
+Route::get('/register', 'App\Http\Controllers\AuthController@register');
+Route::post('/registerProses', 'App\Http\Controllers\AuthController@registerProses');
+
+Route::get('/upload', 'App\Http\Controllers\UploadTXTController@uploadVA');
+Route::get('/get-notif', 'App\Http\Controllers\UploadTXTController@getNotif');
+Route::get('/baca-file', 'App\Http\Controllers\UploadTXTController@bacaFile');
+
+Route::get('/pilihan-prodi', 'App\Http\Controllers\DashboardController@pilihanProdi');
+
+Route::get('/statistik-pendaftar-tahunan', 'App\Http\Controllers\DashboardController@statistikPendaftarTahunan');
+
+//BACKEND
+Route::group(['middleware' => 'auth'], function () {
+
+    //LOG
+    Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
+
+    //DASHBOARD
+    Route::get('/dashboard', 'App\Http\Controllers\DashboardController@index');
+    Route::get('/status-pendaftar', 'App\Http\Controllers\DashboardController@statusPendaftar');
+    Route::get('/statistik-pendaftar', 'App\Http\Controllers\DashboardController@statistikPendaftar');
+    Route::get('/statistik-wilayah-pendaftar', 'App\Http\Controllers\DashboardController@wilayahPendaftar');
+
+    //USER
+    Route::get('/user', 'App\Http\Controllers\UserController@index')->middleware('checkRole:Admin');
+    Route::get('/data-user', 'App\Http\Controllers\UserController@data')->middleware('checkRole:Admin');
+    Route::post('/store-user', 'App\Http\Controllers\UserController@store')->middleware('checkRole:Admin');
+    Route::post('/update-user', 'App\Http\Controllers\UserController@update')->middleware('checkRole:Admin');
+    Route::post('/delete-user', 'App\Http\Controllers\UserController@delete')->middleware('checkRole:Admin');
+
+    //TAHUN AKADEMIK
+    Route::get('/tahun', 'App\Http\Controllers\TahunAkademikController@index')->middleware('checkRole:Admin');
+    Route::get('/data-tahun', 'App\Http\Controllers\TahunAkademikController@data')->middleware('checkRole:Admin');
+    Route::post('/store-tahun', 'App\Http\Controllers\TahunAkademikController@store')->middleware('checkRole:Admin');
+    Route::post('/update-tahun', 'App\Http\Controllers\TahunAkademikController@update')->middleware('checkRole:Admin');
+    Route::post('/delete-tahun', 'App\Http\Controllers\TahunAkademikController@delete')->middleware('checkRole:Admin');
+
+    //TAHUN AKADEMIK
+    Route::get('/gelombang', 'App\Http\Controllers\GelombangController@index')->middleware('checkRole:Admin');
+    Route::get('/data-gelombang', 'App\Http\Controllers\GelombangController@data')->middleware('checkRole:Admin');
+    Route::post('/store-gelombang', 'App\Http\Controllers\GelombangController@store')->middleware('checkRole:Admin');
+    Route::post('/update-gelombang', 'App\Http\Controllers\GelombangController@update')->middleware('checkRole:Admin');
+    Route::post('/delete-gelombang', 'App\Http\Controllers\GelombangController@delete')->middleware('checkRole:Admin');
+
+
+    //PRODI
+    Route::get('/prodi', 'App\Http\Controllers\ProdiController@index')->middleware('checkRole:Admin');
+    Route::get('/data-prodi', 'App\Http\Controllers\ProdiController@data')->middleware('checkRole:Admin');
+    Route::post('/store-prodi', 'App\Http\Controllers\ProdiController@store')->middleware('checkRole:Admin');
+    Route::post('/update-prodi', 'App\Http\Controllers\ProdiController@update')->middleware('checkRole:Admin');
+    Route::post('/delete-prodi', 'App\Http\Controllers\ProdiController@delete')->middleware('checkRole:Admin');
+
+    //JADWAL
+    Route::get('/jadwal', 'App\Http\Controllers\JadwalController@index');
+    Route::get('/data-jadwal', 'App\Http\Controllers\JadwalController@data');
+    Route::post('/store-jadwal', 'App\Http\Controllers\JadwalController@store');
+    Route::post('/update-jadwal', 'App\Http\Controllers\JadwalController@update');
+    Route::post('/delete-jadwal', 'App\Http\Controllers\JadwalController@delete');
+
+    //DATA CATAR
+    Route::get('/catar', 'App\Http\Controllers\CatarController@index');
+    Route::get('/data-catar', 'App\Http\Controllers\CatarController@data');
+    Route::get('/kartu-peserta/{id}', 'App\Http\Controllers\CatarController@kartuPeserta');
+
+    //BIODATA CATAR
+    Route::post('/store-biodata-catar', 'App\Http\Controllers\CatarController@storeBiodata');
+
+    //PENDIDIKAN CATAR
+    Route::post('/store-pendidikan-catar', 'App\Http\Controllers\CatarController@storePendidikan');
+
+    //DOKUMEN CATAR
+    Route::post('/store-dokumen-catar', 'App\Http\Controllers\CatarController@storeDokumen');
+
+    //VERIFIKASI BERKAS
+    Route::get('/verifikasi-berkas', 'App\Http\Controllers\VerifikasiBerkasController@index')->middleware('checkRole:Admin,Panitia');
+    Route::get('/verifikasi-berkas/{id}', 'App\Http\Controllers\VerifikasiBerkasController@detail')->middleware('checkRole:Admin,Panitia');
+
+    Route::post('/update-verifikasi-berkas', 'App\Http\Controllers\VerifikasiBerkasController@update');
+    Route::get('/verifikasi-berkas-ulang', 'App\Http\Controllers\VerifikasiBerkasController@verifikasiUlang');
+
+    //DATA SELEKSI
+    Route::get('/seleksi', 'App\Http\Controllers\SeleksiController@index')->middleware('checkRole:Admin,Panitia');
+    Route::post('/update-seleksi', 'App\Http\Controllers\SeleksiController@update')->middleware('checkRole:Admin,Panitia');
+
+    //INPUT NILAI
+    Route::get('/penilaian', 'App\Http\Controllers\PenilaianController@index')->middleware('checkRole:Admin,Panitia');
+    Route::get('/rekap-penilaian', 'App\Http\Controllers\PenilaianController@detail')->middleware('checkRole:Admin,Panitia');
+    Route::post('/store-penilaian', 'App\Http\Controllers\PenilaianController@store')->middleware('checkRole:Admin,Panitia');
+
+
+    //PEMBAYRAN
+    Route::get('/pembayaran', 'App\Http\Controllers\PembayaranController@index');
+    Route::get('/statistik-pembayaran', 'App\Http\Controllers\PembayaranController@statistikPembayar');
+
+    //AKTIVASI VA
+    Route::get('/aktivasi-va/{id}', 'App\Http\Controllers\PembayaranController@aktivasiVA');
+
+    //STORE BUKTI BAYAR
+    Route::post('/store-bukti-bayar', 'App\Http\Controllers\PembayaranController@storeBuktiBayar');
+
+    //KONFIRMASI PEMBAYARAN
+    Route::post('/store-konfirmasi-pembayaran', 'App\Http\Controllers\PembayaranController@storeKonfirmasiPembayaran');
+
+});
+
+//LOGOUT
+Route::get('/logout', function () {
+    Auth::logout();
+    return redirect('login');
+})->name('logout');
