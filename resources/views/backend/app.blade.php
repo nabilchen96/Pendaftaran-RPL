@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Sipencatar Politeknik Penerbangan Palembang</title>
+    <title>Pendaftaran RPL | Politeknik Penerbangan Palembang</title>
     <!-- plugins:css -->
     <link rel="stylesheet" href="{{ asset('skydash/vendors/feather/feather.css') }}">
     <link rel="stylesheet" href="{{ asset('skydash/vendors/ti-icons/css/themify-icons.css') }}">
@@ -19,7 +19,6 @@
     <!-- inject:css -->
     <link rel="stylesheet" href="{{ asset('skydash/css/vertical-layout-light/style.css') }}">
     <!-- endinject -->
-    <link rel="shortcut icon" href="{{ asset('logosc.png') }}" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
     <link rel="shortcut icon" href="https://poltekbangplg.ac.id/wp-content/uploads/2020/06/favicon.ico"
     type="image/x-icon" />
@@ -111,47 +110,45 @@
             return false;
         }
     </script>
+    <link rel="stylesheet" href="{{ asset('frontend/css/portal-rpl.css') }}">
 </head>
 
-<body>
+<body class="portal-dashboard">
     <div class="container-scroller">
         <!-- partial:partials/_navbar.html -->
         <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
             <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-                <a class="navbar-brand brand-logo mr-5" style="font-size: 16px; margin-left: 20px;"
-                    href="{{ url('/') }}">
-                    {{-- <img src="{{ asset('logosc.png') }}" class="mr-2" alt="logo" /> --}}
-                    <h4><b> Sipencatar Mandiri</b></h4>
+                <a class="navbar-brand brand-logo portal-brand" href="{{ url('/') }}">
+                    <img src="{{ asset('frontend/images/logo.png') }}" alt="" width="36" height="36">
+                    <span>Pendaftaran RPL</span>
                 </a>
-                <a class="navbar-brand brand-logo-mini" href="{{ url('/') }}">
-                    {{-- <img src="{{ asset('logosc.png') }}" alt="logo" /> --}}
-                    <h4><b>SM</b></h4>
-                </a>
+                <a class="navbar-brand brand-logo-mini" href="{{ url('/') }}" aria-label="Beranda Pendaftaran RPL">RPL</a>
             </div>
             <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
                 <button style="padding-left: 0;" class="navbar-toggler navbar-toggler align-self-center" type="button"
-                    data-toggle="minimize">
+                    data-toggle="minimize" aria-label="Ciutkan sidebar">
                     <span class="icon-menu"></span>
                 </button>
 
                 <ul class="navbar-nav navbar-nav-right">
                     <li class="nav-item nav-profile dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown" aria-label="Menu akun">
                             {{-- <img src="{{ asset('mountain.png') }}" style="object-fit: cover;" alt="profile" /> --}}
-                            <i class="bi bi-person-circle" style="font-size: 30px;"></i>
+                            <span class="portal-account-mark" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                            <span class="portal-account-name">{{ auth()->user()->name }}</span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
                             aria-labelledby="profileDropdown">
                             <a class="dropdown-item" href="{{ url('logout') }}">
                                 <i class="ti-power-off text-primary"></i>
-                                Logout
+                                Keluar
                             </a>
                         </div>
                     </li>
 
                 </ul>
                 <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button"
-                    data-toggle="offcanvas">
+                    data-toggle="offcanvas" aria-label="Buka menu">
                     <span class="icon-menu"></span>
                 </button>
             </div>
@@ -171,16 +168,7 @@
             <div class="main-panel">
 
                 @section('page-banner')
-                <div
-                    style="
-                    /* background-image: url({{ asset('') }});  */
-                    background-image: linear-gradient(45deg, grey, transparent), url('https://cdn.pixabay.com/photo/2022/01/11/17/04/city-6931092_1280.jpg'); 
-                    height: 200px; 
-                    background-position: center;
-                    background-size: cover;
-                    width: 100%;">
-
-                </div>
+                    <div class="portal-dashboard-banner" aria-hidden="true"></div>
                 @show
                 <div class="content-wrapper">
                     @yield('content')

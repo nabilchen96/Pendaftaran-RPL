@@ -1,23 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Kartu Peserta</title>
     {{--
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     --}}
     <style>
+        body {
+            font-family: DejaVu Sans, sans-serif;
+            color: #172b4b;
+        }
+
+        .table-wrapper > tbody > tr:first-child,
+        .table-wrapper > tr:first-child {
+            background-color: #edf2ff;
+        }
+
         .page_break {
             page-break-before: always;
         }
 
         .table-wrapper th,
         .table-wrapper td {
-            border: 1px solid black;
+            border: 1px solid #8194b5;
             padding: 8px;
         }
 

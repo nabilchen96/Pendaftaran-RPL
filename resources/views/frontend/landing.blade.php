@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
-    <title>Sipencatar Politeknik Penerbangan Palembang</title>
+    <title>Pendaftaran RPL | Politeknik Penerbangan Palembang</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -121,20 +121,21 @@
             width: 0.5rem;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('frontend/css/portal-rpl.css') }}">
 </head>
 
-<body id="body" data-spy="scroll" data-target=".navbar" data-offset="100">
+<body class="portal-public" id="body" data-spy="scroll" data-target=".navbar" data-offset="100">
     <header id="header-section">
-        <nav class="navbar navbar-expand-lg pl-3 pl-sm-0" style="background-color: #d3d8e2;" id="navbar">
-            <div class="container" data-aos="fade-down">
-                <div class="navbar-brand-wrapper d-flex w-100">
-                    <img class="icon-image d-none d-lg-block d-md-block" src="{{ asset('frontend/images/logo.png') }}"
-                        style="margin-top: -5px; width: 13%;" alt="">
-                    <img class="icon-image d-lg-none d-md-none" src="{{ asset('frontend/images/logo.png') }}"
-                        style="margin-top: -5px; width: 25%;" alt="">
+        <nav class="navbar navbar-expand-lg" id="navbar">
+            <div class="container">
+                <div class="navbar-brand-wrapper d-flex align-items-center">
+                    <a class="portal-brand" href="{{ url('/') }}">
+                        <img src="{{ asset('frontend/images/logo.png') }}" alt="" width="42" height="42">
+                        <span>Pendaftaran RPL<small>Poltekbang Palembang</small></span>
+                    </a>
                     <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse"
                         data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                        aria-expanded="false" aria-label="Buka navigasi">
                         <span class="mdi mdi-menu navbar-toggler-icon"></span>
                     </button>
                 </div>
@@ -147,24 +148,13 @@
                             </div>
                             <button class="navbar-toggler close-button" type="button" data-toggle="collapse"
                                 data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                                aria-expanded="false" aria-label="Toggle navigation">
+                                aria-expanded="false" aria-label="Tutup navigasi">
                                 <span class="close-icon toggle-icon mdi mdi-close navbar-toggler-icon pl-5"></span>
                             </button>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @if (Request::is('/')) active @endif"
-                                href="{{ url('/') }}"></a>
+                            <a class="nav-link" href="{{ url('/') }}">Beranda</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#jadwal"></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @if (Request::is('/')) active @endif"
-                                href="{{ url('/') }}">Home</a>
-                        </li>
-                        <!-- <li class="nav-item">
-                            <a class="nav-link" href="#video">Video</a>
-                        </li> -->
                         <li class="nav-item">
                             <a class="nav-link" href="#jadwal">Jadwal</a>
                         </li>
@@ -178,7 +168,7 @@
                             <a class="nav-link" href="#faq">FAQ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url('register') }}">Register</a>
+                            <a class="nav-link" href="{{ url('register') }}">Daftar</a>
                         </li>
                     </ul>
                 </div>
@@ -186,43 +176,26 @@
         </nav>
     </header>
 
-    <div class="banner" style="background: #d3d8e2;">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6 mb-5">
-                    <h2 class="font-weight-semibold text-left mb-2 mt-4" data-aos="zoom-in" data-aos-delay="100">
-                        Sipencatar Mandiri Poltekbang Palembang
-                        <!-- Portal Taruna Poltekbang Palembang -->
-                    </h2>
-
-                    <p class="text-left mb-5">
-                        Aplikasi Pendaftaran Online Seleksi Penerimaan <br> Calon Taruna Baru Politeknik
-                        Penerbangan Palembang
-                    </p>
-                    <div class="d-flex justify-content-start">
-                        <a href="{{ url('login') }}" class="btn btn-primary mr-3">
-                            <span class="mdi mdi-lock"></span> Login</a>
-
-                        <a href="{{ url('register') }}" class="btn btn-warning">
-                            <span class="mdi mdi-lock"></span> Register</a>
-                    </div>
-                    <div class="d-flex justify-content-start mt-2">
-                        <a href="https://drive.google.com/drive/folders/1kaE2AfC-i7nvJ0nBPQwU5Ollgnz1YP2A?usp=sharing"
-                            class="btn btn-info">
-                            <span class="mdi mdi-download"></span> Download Form DRH DLL</a>
-                    </div>
-
+    <section class="banner portal-hero" aria-labelledby="portal-title">
+        <div class="container portal-hero-grid">
+            <div>
+                <p class="portal-eyebrow">Politeknik Penerbangan Palembang</p>
+                <h1 id="portal-title">Pendaftaran RPL Tipe A</h1>
+                <p class="portal-intro">Ajukan Rekognisi Pembelajaran Lampau untuk melanjutkan studi Sarjana Terapan Teknologi Rekayasa Bandar Udara.</p>
+                <div class="portal-actions">
+                    <a href="{{ url('register') }}" class="btn btn-primary">Mulai pendaftaran</a>
+                    <a href="{{ url('login') }}" class="btn portal-outline">Masuk ke akun</a>
                 </div>
-                <div class="col-lg-6">
-                    <iframe width="100%" height="350" src="https://www.youtube.com/embed/aoFsFrABBZg"
-                        title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
+                <a class="portal-resource" href="https://drive.google.com/drive/folders/1kaE2AfC-i7nvJ0nBPQwU5Ollgnz1YP2A?usp=sharing">Lihat dokumen pendaftaran</a>
             </div>
-            <br><br>
+            <figure class="portal-video">
+                <iframe src="https://www.youtube.com/embed/aoFsFrABBZg"
+                    title="Video profil Politeknik Penerbangan Palembang" loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <figcaption><a href="https://www.youtube.com/watch?v=aoFsFrABBZg">Video profil kampus</a></figcaption>
+            </figure>
         </div>
-    </div>
+    </section>
     <!-- <div id="video"></div>
     <div class="content-wrapper mt-2 mb-4">
         <div class="container">
@@ -291,7 +264,7 @@
             <section class="features-overview" id="features-section">
 
                 <div class="content-header">
-                    <h2>🚀 Statistik</h2>
+                    <h2>Statistik pendaftar</h2>
                     <h6 class="section-subtitle text-muted mb-4">
                         Statistik Pendaftar <br> Politeknik Penerbangan Palembang
                     </h6>
@@ -314,9 +287,9 @@
         <div class="container">
             <section class="features-overview" id="features-section">
                 <div class="content-header">
-                    <h2>⌛ Jadwal</h2>
+                    <h2>Jadwal pendaftaran</h2>
                     <h6 class="section-subtitle text-muted mb-4">
-                        Jadwal Sipencatar Mandiri <br> Politeknik Penerbangan Palembang
+                        Jadwal Politeknik Penerbangan Palembang
                     </h6>
                 </div>
 
@@ -402,7 +375,7 @@
         <div class="container">
             <section class="features-overview" id="features-section">
                 <div class="content-header">
-                    <h2>📢 Informasi</h2>
+                    <h2>Informasi</h2>
                     <h6 class="section-subtitle text-muted mb-4">
                         Berita dan Informasi Lainnya dari Website Resmi
                         <br>Politeknik Penerbangan Palembang
@@ -429,10 +402,10 @@
     <div id="faq"></div>
     <div class="container mb-5">
         <div class="text-center">
-            <h2>🙋‍♂️ FAQ</h2>
+            <h2>Pertanyaan umum</h2>
             <h6 class="section-subtitle text-muted mb-4">
                 Frequently Asked Question
-                <br>Sipencatar Mandiri Poltekbang Palembang
+                <br>Pendaftaran RPL Poltekbang Palembang
             </h6>
         </div>
         <div class="accordion" id="accordionExample">
@@ -893,29 +866,19 @@
     </div>
 
     <script src="{{ asset('frontend/vendors/jquery/jquery.min.js') }}"></script>
-    {{--
-    <script src="{{ asset('frontend/vendors/bootstrap/bootstrap.min.js') }}"></script> --}}
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-Piv4xVNRyMGpqkS2by6br4gNJ7DXjqk09RmUpJ8jgGtD7zP9yug3goQfGII0yAns" crossorigin="anonymous">
-    </script>
+    <script src="{{ asset('frontend/vendors/popper/popper.min.js') }}"></script>
+    <script src="{{ asset('frontend/vendors/bootstrap/bootstrap.min.js') }}"></script>
     <script src="{{ asset('frontend/vendors/owl-carousel/js/owl.carousel.min.js') }}"></script>
-    {{--
-    <script src="{{ asset('frontend/vendors/aos/js/aos.js') }}"></script> --}}
+    <script src="{{ asset('frontend/vendors/aos/js/aos.js') }}"></script>
     <script src="{{ asset('frontend/js/landingpage.js') }}"></script>
     <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js "></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="{{ asset('js/highcharts/highcharts.js') }}"></script>
     <script src="https://unpkg.com/axios@0.27.2/dist/axios.min.js"></script>
     <script>
-        AOS.init();
-
-        $("#myTable").DataTable({
-            "ordering": false,
-        })
+        if ($.fn.DataTable) {
+            $("#myTable").DataTable({ ordering: false });
+        }
     </script>
     <script>
         var seriesData = [];
