@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\RplApplication;
+use App\Support\RplCurriculum;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -24,7 +25,10 @@ class RplApplicationController extends Controller
     {
         $user = $request->user();
         if ($user->role === 'Pemohon RPL') {
-            return view('rpl.dashboard', ['application' => $this->own($request)]);
+            return view('rpl.dashboard', [
+                'application' => $this->own($request),
+                'courses' => RplCurriculum::COURSES,
+            ]);
         }
 
         abort_unless(in_array($user->role, RplAuthController::STAFF, true), 403);
@@ -49,7 +53,7 @@ class RplApplicationController extends Controller
         return view('rpl.application', [
             'application' => $application,
             'programs' => self::PROGRAMS,
-            'courses' => config('rpl_courses'),
+            'courses' => RplCurriculum::COURSES,
         ]);
     }
 
@@ -58,7 +62,7 @@ class RplApplicationController extends Controller
         $application = $this->own($request);
         abort_unless(in_array($application->status, ['draft', 'revision'], true), 403);
         abort_if($application->status === 'draft' && !RplApplication::registrationOpen(), 403, 'Pendaftaran RPL sedang ditutup.');
-        $catalog = array_diff_key(config('rpl_courses'), ['6TRBUA849' => true]);
+        $catalog = array_diff_key(RplCurriculum::COURSES, ['6TRBUA849' => true]);
         $data = $request->validate([
             'nik' => 'required|digits:16',
             'birthplace' => 'required|string|max:120',

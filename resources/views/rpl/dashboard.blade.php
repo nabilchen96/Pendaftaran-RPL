@@ -19,7 +19,7 @@
         @endif
     </section>
 
-    <section class="card">
+    <section class="card" id="pembayaran" tabindex="-1">
         <h2>Pembayaran pendaftaran</h2>
         @include('rpl.payment-summary')
     </section>
@@ -49,7 +49,7 @@
                 <p>Penetapan Direktur: {{ collect($application->history)->last()['note'] }}</p>
             @endif
             <p>Total pengakuan: <strong>{{ $application->assessment['credits'] }} SKS</strong></p>
-            @include('rpl.results', ['courses' => config('rpl_courses')])
+            @include('rpl.results')
         </section>
     @endif
 

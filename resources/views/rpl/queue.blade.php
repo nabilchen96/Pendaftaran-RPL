@@ -5,14 +5,6 @@
 <div class="shell page">
     <p class="eyebrow">{{ auth()->user()->role }}</p>
     <h1>Pengelolaan permohonan</h1>
-    @if (in_array(auth()->user()->role, ['Admin', 'Panitia'], true))
-        <div class="actions">
-            <a href="{{ route('rpl.schedule') }}">Kelola jadwal</a>
-            @if (auth()->user()->role === 'Admin')
-                <a href="{{ route('rpl.payments') }}">Pembayaran</a>
-            @endif
-        </div>
-    @endif
     <div class="metric-grid">
         <div class="card"><strong>{{ $counts->sum() }}</strong><p><a href="{{ route('rpl.dashboard') }}">Semua tahap</a></p></div>
         @foreach ($counts as $stage => $total)

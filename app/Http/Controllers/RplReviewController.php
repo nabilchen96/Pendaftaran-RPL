@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\RplApplication;
+use App\Support\RplCurriculum;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -51,7 +52,7 @@ class RplReviewController extends Controller
             'actions' => $this->actions($user, $application),
             'assessors' => $application->status === 'submitted'
                 ? User::where('role', 'Asesor RPL')->orderBy('name')->get(['id', 'name']) : collect(),
-            'courses' => config('rpl_courses'),
+            'courses' => RplCurriculum::COURSES,
         ]);
     }
 
@@ -157,7 +158,7 @@ class RplReviewController extends Controller
             'results.*.vatm.*.*' => 'nullable|in:yes,no',
         ]);
         $claims = $application->details['claims'];
-        $courses = config('rpl_courses');
+        $courses = RplCurriculum::COURSES;
         $credits = 0;
         $results = [];
         foreach ($claims as $code => $claim) {

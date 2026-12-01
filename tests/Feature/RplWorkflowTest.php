@@ -45,7 +45,11 @@ class RplWorkflowTest extends TestCase
         $this->post($payment, $invoice)->assertRedirect(route('rpl.payment', $application));
         $this->get(route('rpl.payment', $application))->assertSee('000001234567');
         $this->actingAs($applicant)->get(route('rpl.dashboard'))->assertSee('000001234567');
-        $this->get(route('rpl.edit'))->assertOk()->assertSee('Mata kuliah dan evaluasi diri');
+        config(['rpl_courses' => null]);
+        $this->get(route('rpl.edit'))->assertOk()
+            ->assertSee('Mata kuliah dan evaluasi diri')
+            ->assertSee('6TRBUA101')
+            ->assertSee('Matematika Teknik');
         $payload = [
             'nik' => '1600000000000001',
             'birthplace' => 'Palembang',

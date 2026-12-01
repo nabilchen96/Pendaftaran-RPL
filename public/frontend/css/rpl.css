@@ -157,3 +157,114 @@ thead th { background: #edf4fa; }
 
 .metric-grid > .card { margin: 0; }
 .metric-grid strong { font-size: 1.55rem; }
+
+.workspace {
+    --navy: #143342;
+    --blue: #09675d;
+    --ink: #173540;
+    --muted: #516977;
+    --line: #d9e6e8;
+    --background: #f2f7f8;
+    display: grid;
+    grid-template-columns: minmax(15rem, 17.5rem) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.workspace .shell { width: min(1120px, calc(100% - clamp(2rem, 6vw, 5rem))); }
+.workspace .page { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.workspace h1 { font-size: clamp(2rem, 4vw, 2.85rem); }
+.workspace .card { box-shadow: 0 4px 16px #183b460a; }
+.workspace .button:hover, .workspace button:hover { background: #084b46; }
+.workspace .secondary:hover { background: #d9e8e8; }
+
+.workspace-sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    background: #102e39;
+    color: #edf7f7;
+    border-right: 1px solid #21424d;
+}
+
+.sidebar-heading { padding: 1.4rem 1.1rem; border-bottom: 1px solid #2a4954; }
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    color: #fff;
+    font-size: 1.075rem;
+    line-height: 1.25;
+    font-weight: 750;
+    text-decoration: none;
+}
+.sidebar-brand small { display: block; margin-top: .15rem; color: #bed5da; font-weight: 500; }
+.sidebar-logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: #fff;
+    border-radius: .7rem;
+}
+.sidebar-logo img { object-fit: contain; }
+.sidebar-body { display: flex; flex: 1; flex-direction: column; padding: .8rem; overflow: auto; }
+.sidebar-nav { display: grid; gap: .25rem; }
+.sidebar-nav a, .sidebar-logout button {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .62rem .72rem;
+    border: 1px solid transparent;
+    border-radius: .55rem;
+    color: #e0eef0;
+    font-size: .9rem;
+    font-weight: 630;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.sidebar-nav .mdi, .sidebar-logout .mdi { font-size: 1.2rem; line-height: 1; }
+.sidebar-nav a:hover, .workspace .sidebar-logout button:hover { background: #214750; }
+.sidebar-nav a[aria-current="page"] {
+    background: #b9ede0;
+    color: #102e39;
+    font-weight: 750;
+}
+.sidebar-nav a:focus-visible, .sidebar-brand:focus-visible, .sidebar-logout button:focus-visible, .sidebar-toggle:focus-visible {
+    outline-color: #b9ede0;
+}
+.form-navigation { margin-top: .9rem; padding-top: .75rem; border-top: 1px solid #365660; }
+.form-navigation p { margin: 0 .72rem .25rem; color: #bed5da; font-size: .78rem; font-weight: 750; }
+.form-navigation a { padding-block: .45rem; }
+.sidebar-logout { margin-top: auto; padding-top: .75rem; }
+.sidebar-logout button { width: 100%; background: transparent; }
+.sidebar-toggle { color: #edf7f7; border-color: #68838b; background: transparent; }
+
+.workspace-content { display: flex; min-width: 0; flex-direction: column; }
+.workspace-content main { flex: 1; }
+.workspace-header { background: #fff; border-bottom: 1px solid var(--line); }
+.workspace-account {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: .3rem .75rem;
+    padding-block: .85rem;
+    overflow-wrap: anywhere;
+}
+.workspace-account > span { font-weight: 750; }
+.workspace-account > small { color: #19564e; background: #e1f3ee; border-radius: 1rem; padding: .15rem .65rem; }
+.workspace section[id] { scroll-margin-top: 1rem; }
+.skip-link { position: absolute; left: 1rem; top: 1rem; z-index: 2; padding: .5rem 1rem; background: #fff; }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+@media (max-width: 800px) {
+    .workspace { display: block; }
+    .workspace-sidebar { position: static; height: auto; border-right: 0; }
+    .sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; }
+    .sidebar-body { overflow: visible; }
+    .workspace-account { justify-content: flex-start; padding-block: .6rem; }
+}
