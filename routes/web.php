@@ -100,9 +100,9 @@ Route::group(['middleware' => 'auth'], function () {
 
     //VERIFIKASI BERKAS
     Route::get('/verifikasi-berkas', 'App\Http\Controllers\VerifikasiBerkasController@index')->middleware('checkRole:Admin,Panitia');
-    Route::get('/verifikasi-berkas/{id}', 'App\Http\Controllers\VerifikasiBerkasController@detail')->middleware('checkRole:Admin,Panitia');
+    Route::get('/verifikasi-berkas/{catar}', 'App\Http\Controllers\RplKelengkapanController@show')->middleware('checkRole:Admin,Panitia')->name('rpl.kelengkapan.detail');
 
-    Route::post('/update-verifikasi-berkas', 'App\Http\Controllers\VerifikasiBerkasController@update');
+    Route::post('/update-verifikasi-berkas', 'App\Http\Controllers\VerifikasiBerkasController@update')->middleware('checkRole:Admin,Panitia');
     Route::get('/verifikasi-berkas-ulang', 'App\Http\Controllers\VerifikasiBerkasController@verifikasiUlang');
 
     //DATA SELEKSI

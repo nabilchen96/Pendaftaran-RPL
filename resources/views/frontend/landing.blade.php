@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="{{ asset('frontend/vendors/mdi/css/materialdesignicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/vendors/aos/css/aos.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/style.min.css') }}">
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="{{ asset('skydash/vendors/datatables.net-bs4/dataTables.bootstrap4.css') }}">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <link rel="shortcut icon" href="https://poltekbangplg.ac.id/wp-content/uploads/2020/06/favicon.ico"
         type="image/x-icon" />
@@ -509,8 +509,9 @@
     <script src="{{ asset('frontend/vendors/owl-carousel/js/owl.carousel.min.js') }}"></script>
     <script src="{{ asset('frontend/vendors/aos/js/aos.js') }}"></script>
     <script src="{{ asset('frontend/js/landingpage.js') }}"></script>
-    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js "></script>
+    <script src="{{ asset('skydash/vendors/datatables.net/jquery.dataTables.js') }}"></script>
+    <script src="{{ asset('skydash/vendors/datatables.net-bs4/dataTables.bootstrap4.js') }}"></script>
+    <script src="{{ asset('frontend/js/rpl-datatables.js') }}"></script>
     <script src="{{ asset('js/highcharts/highcharts.js') }}"></script>
     <script src="https://unpkg.com/axios@0.27.2/dist/axios.min.js"></script>
     <script>

@@ -69,6 +69,13 @@ class RplKelengkapanTest extends TestCase
         $this->actingAs($other)->get($review)->assertForbidden();
         $this->get($download)->assertForbidden();
         $this->actingAs($panitia)->get($review)->assertOk()->assertSee('Akses lihat saja.');
+        $detail = route('rpl.kelengkapan.detail', $catar);
+        $this->get($detail)->assertOk()->assertSee('Kelengkapan Data RPL')->assertSee('Verifikasi berkas');
+        $this->get($detail . '?p=contact')->assertOk()->assertSee('Formulir Evaluasi Diri');
+        $this->actingAs($owner)->post('/update-verifikasi-berkas', [
+            'id' => $catar->id, 'status_berkas' => 'Lolos Berkas',
+        ])->assertRedirect('/');
+        $this->actingAs($panitia);
         $this->get($download)->assertOk();
         $this->actingAs($panitia)->post(route('rpl.kelengkapan.save', [$catar, 'profile']), $education)->assertForbidden();
         $catar->update(['status_berkas' => 'Lolos Berkas']);

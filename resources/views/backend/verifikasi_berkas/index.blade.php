@@ -183,7 +183,7 @@
                                                 <li>Pendidikan dan mata kuliah: {{ $form->pendidikan ? 'Tersimpan' : 'Belum disimpan' }}</li>
                                                 <li>Berkas wajib: {{ $uploaded }} dari {{ count($required) }} terunggah</li>
                                             </ul>
-                                            <a href="{{ route('rpl.kelengkapan.review', [$item->id, 'p' => 'contact']) }}">Lihat dokumen RPL</a>
+                                            <a href="{{ route('rpl.kelengkapan.detail', [$item->id, 'p' => 'contact']) }}">Lihat dokumen RPL</a>
                                         </td>
                                         <td>
                                             <a href="{{ url('verifikasi-berkas') }}/{{ $item->id }}">

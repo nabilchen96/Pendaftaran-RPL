@@ -1,4 +1,6 @@
 @extends('backend.app')
+
+@section('page-banner', '')
 @push('style')
     <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/4.2.2/css/fixedColumns.dataTables.min.css">
     <style>
@@ -52,16 +54,10 @@
     @php
         $data_user = Auth::user();
     @endphp
-    <div class="row" style="margin-top: -200px;">
-        <div class="col-md-12 grid-margin">
-            <div class="row">
-                <div class="col-12 col-xl-8 mb-4 mb-xl-0">
-                    <h3 class="font-weight-bold text-white">Dasbor Pendaftaran</h3>
-                    <h6 class="font-weight-normal mb-0 text-white">Selamat datang, {{ auth()->user()->name }}.</h6>
-                </div>
-            </div>
-        </div>
-    </div>
+    <header class="portal-overview-heading">
+        <h3 class="font-weight-bold">Dasbor Pendaftaran</h3>
+        <p>Selamat datang, {{ auth()->user()->name }}.</p>
+    </header>
     <div class="row">
         @if (Auth::user()->role == 'Pendaftar')
             <div class="col-md-12 mb-4">

@@ -210,6 +210,7 @@
     <script src="{{ asset('skydash/vendors/chart.js/Chart.min.js') }}"></script>
     <script src="{{ asset('skydash/vendors/datatables.net/jquery.dataTables.js') }}"></script>
     <script src="{{ asset('skydash/vendors/datatables.net-bs4/dataTables.bootstrap4.js') }}"></script>
+    <script src="{{ asset('frontend/js/rpl-datatables.js') }}"></script>
     <script src="{{ asset('skydash/js/dataTables.select.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 
