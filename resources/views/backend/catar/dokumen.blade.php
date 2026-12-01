@@ -1,15 +1,23 @@
 <h4>Dokumen pendukung RPL</h4>
-<p>Unggah PDF, JPG, atau PNG hingga 10 MB per berkas. Pilih jenis pengajuan pada tab Pendidikan untuk melihat lampiran yang diwajibkan.</p>
-<p>Bukti pembayaran pendaftaran tetap dikelola melalui menu pembayaran.</p>
-@php($required = $kelengkapan->requiredDocuments())
-<ul class="document-list list-unstyled">
+<p>Unggah PDF, JPG, atau PNG hingga 10 MB per berkas. Bukti pembayaran pendaftaran tetap dikelola melalui menu pembayaran.</p>
+<ul class="rpl-documents">
     @foreach (\App\Models\RplKelengkapan::DOCUMENTS as $key => $label)
-        <li class="border rounded p-3">
-            <label class="font-weight-bold" for="dokumen-{{ $key }}">{{ $label }}</label>
-            @if (isset($documents[$key]))
-                <a class="ml-2" href="{{ route('rpl.kelengkapan.download', [$catar, $key]) }}">Unduh {{ $label }}</a>
-            @elseif (in_array($key, $required, true))
-                <span class="badge badge-warning ml-2">Belum diunggah · Wajib</span>
+        @php($hasDocument = isset($documents[$key]))
+        <li class="rpl-document">
+            <div class="rpl-document-heading">
+                @if ($editable)
+                    <label for="dokumen-{{ $key }}">{{ $label }}</label>
+                @else
+                    <strong>{{ $label }}</strong>
+                @endif
+                @if ($hasDocument)
+                    <span class="rpl-document-status rpl-document-ready">Terunggah</span>
+                @elseif (in_array($key, $required, true))
+                    <span class="rpl-document-status">Wajib · Belum diunggah</span>
+                @endif
+            </div>
+            @if ($hasDocument)
+                <a class="rpl-download" href="{{ route('rpl.kelengkapan.download', [$catar, $key]) }}">Unduh berkas<span class="sr-only"> {{ $label }}</span></a>
             @endif
             @if ($editable)
                 <input id="dokumen-{{ $key }}" name="dokumen[{{ $key }}]" type="file" class="form-control"

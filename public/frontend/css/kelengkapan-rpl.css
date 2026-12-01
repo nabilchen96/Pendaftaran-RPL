@@ -1,0 +1,250 @@
+.rpl-kelengkapan {
+    --rpl-navy: #142341;
+    --rpl-ink: #172b4b;
+    --rpl-muted: #526481;
+    --rpl-line: #dce4f0;
+    --rpl-accent: #284ab4;
+    --rpl-tint: #edf2ff;
+    display: grid;
+    gap: 1rem;
+    color: var(--rpl-ink);
+}
+
+.rpl-heading {
+    color: #fff;
+    padding: clamp(1.3rem, 4vw, 2.7rem);
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at 100% 0, #375eb9 0%, transparent 62%), var(--rpl-navy);
+}
+
+.rpl-program {
+    color: #d2dffd;
+    font-weight: 600;
+    margin: 0 0 .5rem;
+}
+
+.rpl-heading h1 {
+    color: inherit;
+    font-size: clamp(1.75rem, 4vw, 3.1rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+    margin: 0;
+}
+
+.rpl-heading-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem .8rem;
+    align-items: center;
+    margin: .85rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+.rpl-heading-meta span {
+    border: 1px solid #7891c2;
+    border-radius: 1rem;
+    padding: .25rem .65rem;
+    color: #edf3ff;
+    font-size: .82rem;
+}
+
+.rpl-return {
+    display: inline-block;
+    color: #fff;
+    text-decoration: underline;
+    margin-bottom: .85rem;
+}
+
+.rpl-return:hover { color: #d2dffd; }
+.rpl-kelengkapan .alert { margin: 0; }
+
+.rpl-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .65rem;
+}
+
+.rpl-nav a {
+    display: flex;
+    gap: .65rem;
+    align-items: center;
+    padding: .75rem .85rem;
+    background: #fff;
+    border: 1px solid var(--rpl-line);
+    border-radius: .75rem;
+    color: var(--rpl-ink);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.rpl-nav i {
+    display: grid;
+    flex: 0 0 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: .5rem;
+    background: var(--rpl-tint);
+    color: var(--rpl-accent);
+    font-size: 1rem;
+}
+
+.rpl-nav a:hover { background: #f6f8ff; }
+
+.rpl-nav a[aria-current="page"] {
+    background: var(--rpl-tint);
+    border-color: #aabaf0;
+    color: #203f9b;
+    font-weight: 750;
+}
+
+.rpl-nav a[aria-current="page"] i {
+    color: #fff;
+    background: var(--rpl-accent);
+}
+
+.rpl-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem);
+    align-items: start;
+    gap: 1rem;
+}
+
+.rpl-panel {
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 1.65rem);
+    border: 1px solid var(--rpl-line);
+    border-radius: .95rem;
+    background: #fff;
+    box-shadow: 0 6px 20px #1f375309;
+}
+
+.rpl-panel h4, .rpl-summary h2 {
+    color: var(--rpl-ink);
+    font-weight: 750;
+    font-size: 1.12rem;
+    margin: 0 0 1rem;
+}
+
+.rpl-panel .form-control {
+    height: auto;
+    min-height: 2.65rem;
+    border-color: #becbe0;
+    border-radius: .5rem;
+    color: var(--rpl-ink);
+    max-width: 100%;
+}
+
+.rpl-panel .form-control:focus {
+    border-color: var(--rpl-accent);
+    box-shadow: 0 0 0 .18rem #284ab82b;
+}
+
+.rpl-panel .form-control[readonly], .rpl-panel fieldset[disabled] .form-control { background: #f1f4f9; }
+.rpl-panel .form-group label { font-weight: 650; }
+.rpl-panel .form-check { padding-bottom: .55rem; }
+
+.rpl-panel details {
+    border: 1px solid var(--rpl-line);
+    border-radius: .65rem;
+    padding: .7rem .85rem;
+    margin-bottom: .65rem;
+}
+
+.rpl-panel summary {
+    color: #203d89;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rpl-panel small, .rpl-readonly { color: var(--rpl-muted); }
+.rpl-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--rpl-line);
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+
+.rpl-form-actions .btn {
+    height: auto;
+    padding: .7rem 1rem;
+    min-height: 2.65rem;
+    border-radius: .55rem;
+    background: var(--rpl-accent);
+    border-color: var(--rpl-accent);
+    font-weight: 700;
+    white-space: normal;
+}
+
+.rpl-form-actions .btn:hover { background: #203d89; }
+.rpl-kelengkapan a:focus-visible, .rpl-kelengkapan summary:focus-visible, .rpl-kelengkapan button:focus-visible {
+    outline: 2px solid var(--rpl-accent);
+    outline-offset: 3px;
+}
+.rpl-heading a:focus-visible { outline-color: #e6eeff; }
+
+.rpl-summary p { color: var(--rpl-muted); margin-bottom: .5rem; }
+.rpl-summary strong { color: var(--rpl-ink); }
+.rpl-summary progress {
+    display: block;
+    width: 100%;
+    height: .65rem;
+    accent-color: var(--rpl-accent);
+    margin-bottom: .8rem;
+}
+
+.rpl-summary-note { font-size: .82rem; }
+.rpl-summary-list, .rpl-documents { list-style: none; margin: 0; padding: 0; }
+.rpl-summary-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    border-top: 1px solid var(--rpl-line);
+    padding: .65rem 0;
+    font-size: .83rem;
+    line-height: 1.4;
+}
+.rpl-summary-list li:first-child { margin-top: .7rem; }
+.rpl-summary-list li:last-child { padding-bottom: 0; }
+.rpl-summary-list i { color: var(--rpl-accent); margin-top: .15rem; }
+.rpl-summary-list small { display: block; margin-top: .125rem; }
+
+.rpl-document {
+    border: 1px solid var(--rpl-line);
+    border-radius: .65rem;
+    padding: .85rem;
+    margin-bottom: .7rem;
+}
+
+.rpl-document-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .6rem;
+    margin-bottom: .45rem;
+}
+
+.rpl-document-heading label { font-weight: 650; margin: 0; }
+.rpl-document-status {
+    color: #774507;
+    background: #fff2d9;
+    border-radius: 1rem;
+    padding: .2rem .55rem;
+    font-size: .76rem;
+    font-weight: 700;
+}
+
+.rpl-document-ready { color: #115647; background: #e0f3ed; }
+.rpl-download { display: inline-block; color: var(--rpl-accent); text-decoration: underline; margin-bottom: .45rem; }
+.rpl-document small { display: block; margin-top: .4rem; }
+
+@media (max-width: 1199px) {
+    .rpl-content-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 575px) {
+    .rpl-nav { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+    .rpl-nav a { padding: .55rem .7rem; }
+    .rpl-form-actions { justify-content: stretch; }
+    .rpl-form-actions .btn { width: 100%; }
+}

@@ -170,6 +170,7 @@
             <!-- partial -->
             <div class="main-panel">
 
+                @section('page-banner')
                 <div
                     style="
                     /* background-image: url({{ asset('') }});  */
@@ -180,6 +181,7 @@
                     width: 100%;">
 
                 </div>
+                @show
                 <div class="content-wrapper">
                     @yield('content')
                 </div>
