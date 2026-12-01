@@ -28,8 +28,18 @@ class RplApplicationController extends Controller
         }
 
         abort_unless(in_array($user->role, RplAuthController::STAFF, true), 403);
-        $applications = RplReviewController::visible($user)->with('user')->latest()->paginate(25);
-        return view('rpl.queue', compact('applications'));
+        if ($user->role === 'Keuangan') {
+            return redirect()->route('rpl.payments');
+        }
+
+        $scope = RplReviewController::visible($user);
+        $counts = (clone $scope)->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+        $status = $request->validate(['status' => ['nullable', Rule::in(array_keys(RplApplication::LABELS))]])['status'] ?? null;
+        if ($status) {
+            $scope->where('status', $status);
+        }
+        $applications = $scope->with('user')->latest()->paginate(25)->withQueryString();
+        return view('rpl.queue', compact('applications', 'counts', 'status'));
     }
 
     public function edit(Request $request)
@@ -128,6 +138,15 @@ class RplApplicationController extends Controller
                 $application = RplApplication::lockForUpdate()->findOrFail($application->id);
                 abort_unless(in_array($application->status, ['draft', 'revision'], true), 409);
                 $documents = $application->documents ?? [];
+                if (config('rpl.require_va') && !$application->virtual_account && !$application->submitted_at) {
+                    throw ValidationException::withMessages(['documents.payment' => 'Tunggu nomor virtual account dari bagian Keuangan.']);
+                }
+                if (isset($files['payment']) && $application->payment_verified_at) {
+                    throw ValidationException::withMessages(['documents.payment' => 'Bukti pembayaran yang sudah terverifikasi tidak dapat diganti.']);
+                }
+                if ($application->payment_note && !$application->payment_verified_at && !isset($files['payment'])) {
+                    throw ValidationException::withMessages(['documents.payment' => 'Unggah bukti pembayaran pengganti.']);
+                }
                 foreach ($required as $key) {
                     if (!isset($files[$key]) && !isset($documents[$key])) {
                         throw ValidationException::withMessages(["documents.$key" => 'Unggah ' . RplApplication::DOCUMENTS[$key] . '.']);
@@ -147,6 +166,9 @@ class RplApplicationController extends Controller
                 $application->details = collect($data)->except(['courses', 'transfer', 'fed', 'documents', 'finalize'])
                     ->put('claims', $claims)->all();
                 $application->documents = $documents;
+                if (isset($files['payment'])) {
+                    $application->payment_note = null;
+                }
                 $application->record('submitted', $request->user()->id);
                 $application->save();
             });
@@ -163,6 +185,7 @@ class RplApplicationController extends Controller
     {
         $user = $request->user();
         abort_unless($application->user_id === $user->id ||
+            ($key === 'payment' && RplPaymentController::canManage($user)) ||
             RplReviewController::visible($user)->whereKey($application->id)->exists(), 403);
 
         $path = $application->documents[$key] ?? null;

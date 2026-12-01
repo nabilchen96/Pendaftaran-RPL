@@ -105,12 +105,14 @@
         </section>
         <section class="card">
             <h2>Dokumen pendukung</h2>
+            @include('rpl.payment-summary')
             @if (config('rpl.payment_instructions'))
                 <p class="multiline">{{ config('rpl.payment_instructions') }}</p>
             @endif
             <p>Format PDF, JPG, atau PNG, maksimal 10 MB per berkas. Gabungkan beberapa bukti terkait dalam satu PDF.</p>
             <div class="grid fields">
                 @foreach (\App\Models\RplApplication::DOCUMENTS as $key => $label)
+                    @continue($key === 'payment' && $application->payment_verified_at)
                     <label>{{ $label }}
                         @if (isset($application->documents[$key]))<small>Sudah diunggah. Pilih berkas jika perlu diganti.</small>@endif
                         <input type="file" name="documents[{{ $key }}]" accept=".pdf,.jpg,.jpeg,.png">

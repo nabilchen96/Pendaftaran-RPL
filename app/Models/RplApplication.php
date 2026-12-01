@@ -7,6 +7,9 @@ use Illuminate\Support\Carbon;
 
 class RplApplication extends Model
 {
+    public const REGISTRATION_FEE = 200000;
+    public const ASSESSMENT_FEE = 500000;
+
     public const LABELS = [
         'draft' => 'Belum dikirim',
         'submitted' => 'Menunggu verifikasi',
@@ -45,13 +48,16 @@ class RplApplication extends Model
         'documents' => 'array',
         'assessment' => 'array',
         'history' => 'array',
+        'submitted_at' => 'datetime',
+        'payment_verified_at' => 'datetime',
     ];
 
     public static function registrationOpen(): bool
     {
         $today = Carbon::now('Asia/Jakarta')->toDateString();
-        $opens = config('rpl.registration_opens');
-        $closes = config('rpl.registration_closes');
+        $registration = RplSchedule::find('registration');
+        $opens = $registration->opens_on ?? config('rpl.registration_opens');
+        $closes = $registration->closes_on ?? config('rpl.registration_closes');
 
         return (!$opens || $today >= $opens) && (!$closes || $today <= $closes);
     }
@@ -61,12 +67,27 @@ class RplApplication extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function paymentStatus(): string
+    {
+        if ($this->payment_verified_at) {
+            return 'Terverifikasi';
+        }
+        if (isset($this->documents['payment'])) {
+            return $this->payment_note ? 'Perlu perbaikan bukti' : 'Menunggu pemeriksaan bukti';
+        }
+
+        return $this->virtual_account ? 'Menunggu pembayaran' : 'Belum ada bukti pembayaran';
+    }
+
     public function record(string $status, int $actor, ?string $note = null)
     {
         $history = $this->history ?? [];
         $history[] = ['status' => $status, 'actor' => $actor, 'note' => $note, 'at' => now()->toDateTimeString()];
         $this->history = $history;
         $this->status = $status;
+        if ($status === 'submitted' && !$this->submitted_at) {
+            $this->submitted_at = now();
+        }
     }
 
     public function number(): string

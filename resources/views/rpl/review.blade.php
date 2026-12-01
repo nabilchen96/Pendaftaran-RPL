@@ -7,6 +7,13 @@
     <h1>{{ $application->number() }} · {{ $application->user->name }}</h1>
     <p>{{ \App\Models\RplApplication::LABELS[$application->status] }}</p>
     <section class="card">
+        <h2>Pembayaran dan jadwal asesmen</h2>
+        <p>Pembayaran: {{ $application->paymentStatus() }}</p>
+        @if ($application->assessment_at)
+            <p>{{ $application->assessment_at }} WIB · {{ $application->assessment_location }}</p>
+        @endif
+    </section>
+    <section class="card">
         <h2>Data pemohon dan berkas</h2>
         <dl class="grid">
             <div><dt>Email</dt><dd>{{ $application->user->email }}</dd></div>
@@ -106,6 +113,10 @@
                             @endforeach
                         </select>
                     </label>
+                    <div class="grid fields">
+                        <label>Jadwal asesmen (WIB)<input type="datetime-local" name="assessment_at" value="{{ old('assessment_at') }}"></label>
+                        <label>Lokasi atau ruang asesmen<input name="assessment_location" maxlength="255" value="{{ old('assessment_location') }}"></label>
+                    </div>
                 @endif
                 @php
                     $label = [

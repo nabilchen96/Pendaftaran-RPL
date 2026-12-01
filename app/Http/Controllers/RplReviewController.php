@@ -64,10 +64,17 @@ class RplReviewController extends Controller
             $next = $data['status'];
             abort_unless(isset($this->actions($user, $application)[$next]), 403);
             if ($next === 'assessment' && $application->status === 'submitted') {
+                if ($application->virtual_account && !$application->payment_verified_at) {
+                    throw ValidationException::withMessages(['status' => 'Keuangan harus memverifikasi pembayaran VA sebelum penugasan asesor.']);
+                }
                 $assignment = $request->validate([
+                    'assessment_at' => 'required_with:assessment_location|nullable|date_format:Y-m-d\TH:i',
+                    'assessment_location' => 'required_with:assessment_at|nullable|string|max:255',
                     'assessor_id' => ['required', 'integer', Rule::exists('users', 'id')->where('role', 'Asesor RPL')],
                 ]);
                 $application->assessor_id = $assignment['assessor_id'];
+                $application->assessment_at = isset($assignment['assessment_at']) ? str_replace('T', ' ', $assignment['assessment_at']) . ':00' : null;
+                $application->assessment_location = $assignment['assessment_location'] ?? null;
             }
             if ($next === 'plenary') {
                 $application->assessment = $this->assessment($request, $application);

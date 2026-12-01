@@ -12,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 class RplAuthController extends Controller
 {
-    public const STAFF = ['Admin', 'Panitia', 'Asesor RPL', 'Komite RPL', 'Direktur'];
+    public const STAFF = ['Admin', 'Panitia', 'Asesor RPL', 'Komite RPL', 'Direktur', 'Keuangan'];
 
     public function form(Request $request)
     {

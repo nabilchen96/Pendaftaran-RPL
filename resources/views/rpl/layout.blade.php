@@ -18,6 +18,8 @@
                     <a href="{{ route('rpl.dashboard') }}">Dasbor</a>
                     <form method="post" action="{{ route('rpl.logout') }}">@csrf<button class="secondary">Keluar</button></form>
                 @else
+                    <a href="{{ route('rpl.home') }}#jadwal">Jadwal</a>
+                    <a href="{{ route('rpl.home') }}#statistik">Statistik</a>
                     <a href="{{ route('login') }}">Masuk</a>
                     <a class="button" href="{{ route('rpl.register') }}">Daftar</a>
                 @endauth

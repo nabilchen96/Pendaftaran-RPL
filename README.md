@@ -7,11 +7,18 @@ Portal Laravel untuk Rekognisi Pembelajaran Lampau Program Sarjana Terapan Tekno
 1. Pasang dependensi dari `composer.lock` pada lingkungan PHP yang kompatibel dengan Laravel 8 dan paket terkunci proyek ini.
 2. Salin `.env.example` ke `.env`, atur koneksi basis data, lalu jalankan `php artisan key:generate` untuk instalasi baru.
 3. Jalankan `php artisan migrate`. Migrasi RPL menambahkan tabel permohonan dan tidak mengubah baris Sipencatar lama.
-4. Siapkan akun staf yang terpisah. Gunakan `php artisan rpl:role email@kampus.example "Asesor RPL"` untuk menetapkan peran akun staf yang sudah ada. Peran lainnya adalah `Panitia`, `Komite RPL`, dan `Direktur`. Akun `Admin` yang sudah ada dapat menjalankan tugas Panitia.
+4. Siapkan akun staf yang terpisah. Gunakan `php artisan rpl:role email@kampus.example "Asesor RPL"` untuk menetapkan peran akun staf yang sudah ada. Peran lainnya adalah `Panitia`, `Komite RPL`, `Direktur`, dan `Keuangan`. Akun `Admin` yang sudah ada dapat menjalankan tugas Panitia.
 5. Isi tanggal buka dan tutup di `RPL_REGISTRATION_OPENS` dan `RPL_REGISTRATION_CLOSES` (format `YYYY-MM-DD`, WIB), serta petunjuk pembayaran resmi di `RPL_PAYMENT_INSTRUCTIONS`. Jika tanggal dikosongkan, pendaftaran tidak dibatasi tanggal.
 6. Arahkan web root ke `public/`. Siapkan penyimpanan privat yang persisten di `storage/app/rpl`, dan sesuaikan batas unggahan PHP serta server untuk maksimal 10 MB per berkas dan hingga 80 MB untuk seluruh berkas dalam satu pengiriman.
 
 Untuk pengembangan lokal, jalankan `php artisan serve`. Untuk menguji alur RPL secara terisolasi, jalankan `DB_CONNECTION=sqlite DB_DATABASE=:memory: php artisan test` dengan PDO SQLite aktif.
+
+## Jadwal, statistik, dan pembayaran
+
+- Admin/Panitia mengelola jadwal melalui **Kelola jadwal**. Tanggal pendaftaran di dasbor menggantikan tanggal dari `.env` untuk pembukaan akun dan pengiriman pertama. Panitia bisa mengisi jadwal dan lokasi asesmen per pemohon saat menugaskan asesor.
+- Beranda menampilkan statistik agregat lima tahun berdasarkan tanggal pengiriman pertama. Dasbor staf menyediakan hitungan dan filter status sesuai hak akses.
+- Admin/Keuangan mencatat VA pendaftaran yang sudah diterbitkan bank. Nomor, bank, nominal, dan tenggat tampil di dasbor pemohon. Keuangan mencocokkan bukti dengan mutasi dan mencatat hasilnya. Untuk pemohon dengan VA, pembayaran harus terverifikasi sebelum Panitia menugaskan asesor.
+- Atur `RPL_REQUIRE_VA=true` untuk mewajibkan VA pada pengiriman pertama. Jika belum ada VA dan opsi ini nonaktif, pemohon tetap dapat mengunggah bukti pembayaran sesuai petunjuk kampus. Penerbitan VA dan rekonsiliasi otomatis memerlukan integrasi bank untuk program RPL.
 
 ## Alur dan referensi
 

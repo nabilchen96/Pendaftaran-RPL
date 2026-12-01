@@ -19,6 +19,18 @@
         @endif
     </section>
 
+    <section class="card">
+        <h2>Pembayaran pendaftaran</h2>
+        @include('rpl.payment-summary')
+    </section>
+
+    @if ($application->assessment_at)
+        <section class="card">
+            <h2>Jadwal asesmen Anda</h2>
+            <p>{{ $application->assessment_at }} WIB · {{ $application->assessment_location }}</p>
+        </section>
+    @endif
+
     @if ($application->documents)
         <section class="card">
             <h2>Berkas yang dikirim</h2>

@@ -31,8 +31,20 @@ class RplWorkflowTest extends TestCase
         $director = $this->staff('Direktur', 'direktur@example.test');
         $assessor = $this->staff('Asesor RPL', 'asesor@example.test');
         $panitia = $this->staff('Panitia', 'panitia@example.test');
+        $finance = $this->staff('Keuangan', 'keuangan@example.test');
         $other = $this->staff('Pemohon RPL', 'lain@example.test');
 
+        $payment = route('rpl.payment.update', $application);
+        $invoice = [
+            'action' => 'assign', 'virtual_account' => '000001234567', 'payment_bank' => 'Bank Uji',
+            'payment_due_on' => now('Asia/Jakarta')->addDays(3)->toDateString(),
+        ];
+        $this->post($payment, $invoice)->assertForbidden();
+        $this->actingAs($finance)->get(route('rpl.dashboard'))->assertRedirect(route('rpl.payments'));
+        $this->get(route('rpl.payments'))->assertOk();
+        $this->post($payment, $invoice)->assertRedirect(route('rpl.payment', $application));
+        $this->get(route('rpl.payment', $application))->assertSee('000001234567');
+        $this->actingAs($applicant)->get(route('rpl.dashboard'))->assertSee('000001234567');
         $this->get(route('rpl.edit'))->assertOk()->assertSee('Mata kuliah dan evaluasi diri');
         $payload = [
             'nik' => '1600000000000001',
@@ -75,9 +87,21 @@ class RplWorkflowTest extends TestCase
         unset($payload['documents']);
         $this->post(route('rpl.submit'), $payload)->assertRedirect(route('rpl.dashboard'));
 
-        $this->actingAs($panitia)->post($review, [
+        $assignment = [
             'status' => 'assessment', 'assessor_id' => $assessor->id, 'note' => 'Berkas lengkap.',
-        ])->assertRedirect();
+            'assessment_at' => '2026-12-20T10:30', 'assessment_location' => 'Ruang Uji 1',
+        ];
+        $this->actingAs($panitia)->post($review, $assignment)->assertSessionHasErrors('status');
+        $this->actingAs($finance)->get(route('rpl.download', [$application, 'payment']))->assertOk();
+        $this->get(route('rpl.download', [$application, 'identity']))->assertForbidden();
+        $this->post($payment, ['action' => 'reject', 'payment_note' => 'Bukti belum cocok.'])->assertRedirect();
+        $this->actingAs($applicant)->post(route('rpl.submit'), $payload)->assertSessionHasErrors('documents.payment');
+        $payload['documents']['payment'] = UploadedFile::fake()->create('pengganti.pdf', 10, 'application/pdf');
+        $this->post(route('rpl.submit'), $payload)->assertRedirect(route('rpl.dashboard'));
+        $this->actingAs($finance)->post($payment, ['action' => 'confirm', 'payment_note' => 'Sesuai mutasi.'])->assertRedirect();
+        $this->actingAs($panitia)->post($review, $assignment)->assertRedirect();
+        $this->actingAs($applicant)->get(route('rpl.dashboard'))->assertSee('Ruang Uji 1')->assertSee('Terverifikasi');
+        $this->actingAs($panitia);
         $this->get(route('rpl.dashboard'))->assertOk()->assertSee('Pengelolaan permohonan');
         $this->actingAs($assessor)->get(route('rpl.review', $application))->assertOk();
         $checks = array_fill_keys(['V', 'A', 'T', 'M'], 'yes');
@@ -107,6 +131,36 @@ class RplWorkflowTest extends TestCase
         $this->actingAs($director)->post($review, ['status' => 'published', 'note' => 'SK-01'])->assertRedirect();
         $this->actingAs($applicant)->get(route('rpl.dashboard'))->assertOk()
             ->assertSee('Hasil akhir rekognisi')->assertSee('SK-01')->assertSee('4 SKS');
+    }
+
+    public function test_published_registration_dates_control_registration_and_public_stats_exclude_drafts()
+    {
+        $panitia = $this->staff('Panitia', 'jadwal@example.test');
+        $draft = $this->staff('Pemohon RPL', 'draf@example.test');
+        $submitted = $this->staff('Pemohon RPL', 'terkirim@example.test');
+        foreach ([$draft, $submitted] as $owner) {
+            $application = new RplApplication();
+            $application->user_id = $owner->id;
+            if ($owner->is($submitted)) {
+                $application->record('submitted', $owner->id);
+            }
+            $application->save();
+        }
+        $dates = [
+            'opens_on' => now('Asia/Jakarta')->addDay()->toDateString(),
+            'closes_on' => now('Asia/Jakarta')->addDays(5)->toDateString(),
+            'note' => 'Gelombang RPL uji',
+        ];
+        $schedule = route('rpl.schedule.save', 'registration');
+        $this->actingAs($draft)->post($schedule, $dates)->assertForbidden();
+        $this->actingAs($panitia)->get(route('rpl.schedule'))->assertOk();
+        $this->post($schedule, $dates)->assertRedirect(route('rpl.schedule'));
+        $this->post(route('rpl.logout'))->assertRedirect('/');
+        $year = now('Asia/Jakarta')->year;
+        $this->get('/')->assertSee('Gelombang RPL uji')->assertViewHas('annual', function ($annual) use ($year) {
+            return $annual[$year] === 1;
+        });
+        $this->post(route('rpl.register.store'), [])->assertForbidden();
     }
 
     private function staff(string $role, string $email): User

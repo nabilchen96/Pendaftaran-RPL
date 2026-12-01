@@ -147,3 +147,13 @@ thead th { background: #edf4fa; }
 }
 
 .multiline { white-space: pre-wrap; }
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: .75rem;
+    margin-block: 1rem;
+}
+
+.metric-grid > .card { margin: 0; }
+.metric-grid strong { font-size: 1.55rem; }

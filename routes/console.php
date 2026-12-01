@@ -20,8 +20,8 @@ Artisan::command('inspire', function () {
 
 Artisan::command('rpl:role {email} {role}', function () {
     $role = $this->argument('role');
-    if (!in_array($role, ['Panitia', 'Asesor RPL', 'Komite RPL', 'Direktur'], true)) {
-        $this->error('Gunakan peran Panitia, Asesor RPL, Komite RPL, atau Direktur.');
+    if (!in_array($role, ['Panitia', 'Asesor RPL', 'Komite RPL', 'Direktur', 'Keuangan'], true)) {
+        $this->error('Gunakan peran Panitia, Asesor RPL, Komite RPL, Direktur, atau Keuangan.');
         return 1;
     }
     $user = \App\Models\User::where('email', $this->argument('email'))->first();
