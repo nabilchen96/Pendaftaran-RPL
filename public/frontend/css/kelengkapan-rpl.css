@@ -248,3 +248,5 @@
     .rpl-form-actions { justify-content: stretch; }
     .rpl-form-actions .btn { width: 100%; }
 }
+
+.rpl-verify-button { margin-top: 1rem; height: auto !important; min-height: 2.5rem; color: #1d4384; }

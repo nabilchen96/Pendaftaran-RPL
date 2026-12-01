@@ -10,15 +10,20 @@
     <div class="rpl-kelengkapan">
         @php
             $review = $catar && auth()->id() != $catar->user_id;
+            $canVerify = $review && in_array(auth()->user()->role, ['Admin', 'Panitia'], true)
+                && $catar->status_berkas !== 'Lolos Berkas';
         @endphp
         <header class="rpl-heading">
             @if ($review)
-                <a class="rpl-return" href="{{ url('verifikasi-berkas/' . $catar->id) }}">← Kembali ke verifikasi berkas</a>
+                <a class="rpl-return" href="{{ url('/verifikasi-berkas') }}?id_gelombang=0">← Kembali ke verifikasi berkas</a>
             @endif
             <p class="rpl-program">Sarjana Terapan Teknologi Rekayasa Bandar Udara</p>
             <h1>Kelengkapan Data RPL</h1>
             @if ($catar)
                 <p class="rpl-heading-meta">{{ $participant->name }} <span>Nomor pendaftaran {{ $catar->no_pendaftaran }}</span></p>
+            @endif
+            @if ($canVerify)
+                <button type="button" class="btn btn-light rpl-verify-button" data-toggle="modal" data-target="#rpl-verification">Verifikasi berkas</button>
             @endif
         </header>
 
@@ -54,7 +59,7 @@
 
             <nav class="rpl-nav" aria-label="Bagian kelengkapan data">
                 @foreach ($tabs as $key => $label)
-                    <a href="{{ $review ? route('rpl.kelengkapan.review', [$catar, 'p' => $key]) : route('rpl.kelengkapan', ['p' => $key]) }}"
+                    <a href="{{ $review ? route('rpl.kelengkapan.detail', [$catar, 'p' => $key]) : route('rpl.kelengkapan', ['p' => $key]) }}"
                         @if ($tab === $key) aria-current="page" @endif>
                         <i class="{{ $icons[$key] }}" aria-hidden="true"></i>
                         <span>{{ $label }}</span>
@@ -101,4 +106,7 @@
             </div>
         @endif
     </div>
+    @if ($canVerify)
+        @include('backend.verifikasi_berkas.form-rpl')
+    @endif
 @endsection

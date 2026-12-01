@@ -61,59 +61,15 @@ class VerifikasiBerkasController extends Controller
         ]);
     }
 
-    public function detail($id)
-    {
-
-        $data = DB::table('catars')
-            ->leftjoin('users', 'users.id', '=', 'catars.user_id')
-            ->leftjoin('prodis', 'prodis.id', '=', 'catars.prodi_id')
-            ->select(
-                'catars.*',
-                'users.name',
-                'users.email',
-                'prodis.nama_prodi',
-            )
-            ->where('catars.id', $id)->first();
-
-        if (Request('p') == 'contact') {
-
-            $dokumen = DB::table('catars')
-                ->leftjoin('users', 'users.id', '=', 'catars.user_id')
-                ->leftjoin('dokumens', 'dokumens.catar_id', '=', 'catars.id')
-                ->select(
-                    'dokumens.*',
-                    'users.foto',
-                    'catars.status_berkas'
-                )
-                ->where('catars.id', $id)->first();
-
-        }
-
-        //info pembayaran
-        $pembayaran = DB::table('virtual_accounts as va')
-            ->leftjoin('catars as c', 'c.id', '=', 'va.catar_id')
-            ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
-            ->orderBy('va.created_at', 'desc')
-            ->where('c.user_id', Auth::id())
-            ->where('va.status', 0)
-            ->count();
-
-
-        return view('backend.verifikasi_berkas.detail', [
-            'data' => $data ?? [],
-            'dokumen' => $dokumen ?? [],
-            'pembayaran' => $pembayaran
-        ]);
-    }
-
     public function update(Request $request)
     {
 
         // dd('tes');
 
         $validator = Validator::make($request->all(), [
-            'id' => 'required',
-            'status_berkas' => 'required'
+            'id' => 'required|integer|exists:catars,id',
+            'status_berkas' => 'required|in:Lolos Berkas,Berkas Ditolak',
+            'alasan_ditolak' => 'nullable|string|max:3000'
         ]);
 
         if ($validator->fails()) {
