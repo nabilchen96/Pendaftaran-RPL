@@ -124,7 +124,7 @@
                                     <th class="bg-dark text-white">Status Berkas</th>
                                     <th class="bg-dark text-white">Update Terakhir</th>
                                     <th class="bg-dark text-white">Bukti Bayar</th>
-                                  <th class="bg-dark text-white">Data Belum Diisi</th>
+                                  <th class="bg-dark text-white rpl-completeness-column">Data Belum Diisi</th>
                                     <th class="bg-dark text-white" width="5%">Edit</th>
                                     <th class="bg-dark text-white" width="5%"></th>
                                 </tr>
@@ -166,7 +166,7 @@
                                                 </a>
                                             @endif
                                         </td>
-                                        <td>
+                                        <td class="rpl-completeness-column">
                                             @php
                                                 $form = $kelengkapanRpl->get($item->id) ?? new \App\Models\RplKelengkapan();
                                                 $available = array_keys($form->dokumen ?? []);

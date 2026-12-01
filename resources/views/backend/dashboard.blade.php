@@ -1,6 +1,4 @@
 @extends('backend.app')
-
-@section('page-banner', '')
 @push('style')
     <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/4.2.2/css/fixedColumns.dataTables.min.css">
     <style>
