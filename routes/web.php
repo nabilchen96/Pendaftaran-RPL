@@ -82,7 +82,10 @@ Route::group(['middleware' => 'auth'], function () {
     Route::post('/delete-jadwal', 'App\Http\Controllers\JadwalController@delete');
 
     //DATA CATAR
-    Route::get('/catar', 'App\Http\Controllers\CatarController@index');
+    Route::get('/catar', 'App\Http\Controllers\RplKelengkapanController@show')->name('rpl.kelengkapan');
+    Route::get('/catar/kelengkapan/{catar}', 'App\Http\Controllers\RplKelengkapanController@show')->name('rpl.kelengkapan.review');
+    Route::post('/catar/kelengkapan/{catar}/{tab}', 'App\Http\Controllers\RplKelengkapanController@save')->name('rpl.kelengkapan.save');
+    Route::get('/catar/kelengkapan/{catar}/dokumen/{key}', 'App\Http\Controllers\RplKelengkapanController@download')->name('rpl.kelengkapan.download');
     Route::get('/data-catar', 'App\Http\Controllers\CatarController@data');
     Route::get('/kartu-peserta/{id}', 'App\Http\Controllers\CatarController@kartuPeserta');
 

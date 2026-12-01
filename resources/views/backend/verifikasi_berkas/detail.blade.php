@@ -30,6 +30,9 @@
     </div>
     <div class="row">
         <div class="col-12 mt-4">
+            @if ($data)
+                <a class="btn btn-primary mb-3" href="{{ route('rpl.kelengkapan.review', $data->id) }}">Lihat Kelengkapan Data RPL</a>
+            @endif
             <div class="card w-100">
                 <div class="card-body">
 

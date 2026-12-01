@@ -16,52 +16,6 @@ use PDF; //library pdf
 
 class CatarController extends Controller
 {
-    public function index(){
-
-        $data = DB::table('catars')
-                    ->leftjoin('users', 'users.id', '=', 'catars.user_id')
-                    ->leftjoin('prodis', 'prodis.id', '=', 'catars.prodi_id')
-                    ->select(
-                        'catars.*',
-                        'users.name',
-                        'users.email',
-                        'prodis.nama_prodi',
-                    )
-                    ->where('catars.user_id', Auth::id())->first();
-
-        if(Request('p') == 'contact'){
-
-            $dokumen = DB::table('catars')
-                    ->leftjoin('users', 'users.id', '=', 'catars.user_id')
-                    ->leftjoin('dokumens', 'dokumens.catar_id', '=', 'catars.id')
-                    ->select(
-                        'dokumens.*',
-                        'users.foto'
-                    )
-                    ->where('catars.user_id', Auth::id())->first();
-
-        }
-
-        // dd($dokumen);
-
-        //info pembayaran
-        $pembayaran = DB::table('virtual_accounts as va')
-                        ->leftjoin('catars as c', 'c.id', '=', 'va.catar_id')
-                        ->leftjoin('users as u', 'u.id', '=', 'c.user_id')
-                        ->orderBy('va.created_at', 'desc')
-                        ->where('c.user_id', Auth::id())
-                        ->whereIn('va.status', [0, 1, 3])
-                        ->count();
-
-                        // dd($pembayaran);
-
-        return view('backend.catar.index', [
-            'data'          => $data ?? [],
-            'dokumen'       => $dokumen ?? [],
-            'pembayaran'    => $pembayaran
-        ]);
-    }
-
     public function storeBiodata(Request $request){
 
         // dd($request->all());

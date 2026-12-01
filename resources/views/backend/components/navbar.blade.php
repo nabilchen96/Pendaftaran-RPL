@@ -87,7 +87,7 @@
             <li class="nav-item">
                 <a class="nav-link" href="{{ url('catar') }}">
                     <i class="bi bi-person-circle menu-icon"></i>
-                    <span class="menu-title" style="margin-top: 7px;">Data Catar</span>
+                    <span class="menu-title" style="margin-top: 7px;">Kelengkapan Data</span>
                 </a>
             </li>  
             <li class="nav-item">

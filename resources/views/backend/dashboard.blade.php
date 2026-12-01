@@ -143,7 +143,7 @@
                                     {{ number_format($pembayaran->biaya, 2, ',', '.') }}</b> telah dikonfirmasi. 
                                     <a href="#" data-toggle="modal" data-target="#modal">Upload Bukti Pembayaran (Opsional)</a>
                                 @if ($pembayaran->jadwal == 'Pendaftaran (tahap I Seleksi Administrasi)')
-                                    Silahkan mengisi kelengkapan data dan berkas di menu data catar
+                                    Lengkapi formulir dan berkas di menu Kelengkapan Data
                                 @else
                                     Silahkan mengikuti tata cara seleksi yang ada di pengumuman
                                 @endif
