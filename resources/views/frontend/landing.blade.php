@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <title>Sipencatar Politeknik Penerbangan Palembang</title>
@@ -15,7 +15,6 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <link rel="shortcut icon" href="https://poltekbangplg.ac.id/wp-content/uploads/2020/06/favicon.ico"
         type="image/x-icon" />
-    <link rel="stylesheet" href="{{ asset('frontend/css/landing.css') }}">
     @stack('style')
     <style>
         .contact-us .contact-us-bgimage {
@@ -126,16 +125,16 @@
 
 <body id="body" data-spy="scroll" data-target=".navbar" data-offset="100">
     <header id="header-section">
-        <nav class="navbar navbar-expand-lg" id="navbar">
+        <nav class="navbar navbar-expand-lg pl-3 pl-sm-0" style="background-color: #d3d8e2;" id="navbar">
             <div class="container" data-aos="fade-down">
-                <div class="navbar-brand-wrapper d-flex align-items-center">
-                    <a class="landing-brand" href="{{ url('/') }}">
-                        <img src="{{ asset('frontend/images/logo.png') }}" alt="">
-                        <span>Sipencatar</span>
-                    </a>
+                <div class="navbar-brand-wrapper d-flex w-100">
+                    <img class="icon-image d-none d-lg-block d-md-block" src="{{ asset('frontend/images/logo.png') }}"
+                        style="margin-top: -5px; width: 13%;" alt="">
+                    <img class="icon-image d-lg-none d-md-none" src="{{ asset('frontend/images/logo.png') }}"
+                        style="margin-top: -5px; width: 25%;" alt="">
                     <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse"
                         data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Buka menu navigasi">
+                        aria-expanded="false" aria-label="Toggle navigation">
                         <span class="mdi mdi-menu navbar-toggler-icon"></span>
                     </button>
                 </div>
@@ -148,13 +147,24 @@
                             </div>
                             <button class="navbar-toggler close-button" type="button" data-toggle="collapse"
                                 data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                                aria-expanded="false" aria-label="Tutup menu navigasi">
+                                aria-expanded="false" aria-label="Toggle navigation">
                                 <span class="close-icon toggle-icon mdi mdi-close navbar-toggler-icon pl-5"></span>
                             </button>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" href="{{ url('/') }}" aria-current="page">Beranda</a>
+                            <a class="nav-link @if (Request::is('/')) active @endif"
+                                href="{{ url('/') }}"></a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#jadwal"></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @if (Request::is('/')) active @endif"
+                                href="{{ url('/') }}">Home</a>
+                        </li>
+                        <!-- <li class="nav-item">
+                            <a class="nav-link" href="#video">Video</a>
+                        </li> -->
                         <li class="nav-item">
                             <a class="nav-link" href="#jadwal">Jadwal</a>
                         </li>
@@ -168,7 +178,7 @@
                             <a class="nav-link" href="#faq">FAQ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url('register') }}">Daftar</a>
+                            <a class="nav-link" href="{{ url('register') }}">Register</a>
                         </li>
                     </ul>
                 </div>
@@ -176,32 +186,43 @@
         </nav>
     </header>
 
-    <section class="landing-hero" aria-labelledby="landing-title">
+    <div class="banner" style="background: #d3d8e2;">
         <div class="container">
-            <div class="landing-hero-grid">
-                <div>
-                    <p class="landing-institution">Politeknik Penerbangan Palembang</p>
-                    <h1 id="landing-title">Pendaftaran Calon Taruna</h1>
-                    <p class="landing-intro">Daftar seleksi jalur mandiri, lihat jadwal, dan unduh formulir pendaftaran.</p>
-                    <div class="landing-actions">
-                        <a href="{{ url('register') }}" class="btn landing-register">Daftar</a>
-                        <a href="{{ url('login') }}" class="btn landing-login">Masuk</a>
+            <div class="row">
+                <div class="col-lg-6 mb-5">
+                    <h2 class="font-weight-semibold text-left mb-2 mt-4" data-aos="zoom-in" data-aos-delay="100">
+                        Sipencatar Mandiri Poltekbang Palembang
+                        <!-- Portal Taruna Poltekbang Palembang -->
+                    </h2>
+
+                    <p class="text-left mb-5">
+                        Aplikasi Pendaftaran Online Seleksi Penerimaan <br> Calon Taruna Baru Politeknik
+                        Penerbangan Palembang
+                    </p>
+                    <div class="d-flex justify-content-start">
+                        <a href="{{ url('login') }}" class="btn btn-primary mr-3">
+                            <span class="mdi mdi-lock"></span> Login</a>
+
+                        <a href="{{ url('register') }}" class="btn btn-warning">
+                            <span class="mdi mdi-lock"></span> Register</a>
                     </div>
-                    <a class="landing-download"
-                        href="https://drive.google.com/drive/folders/1kaE2AfC-i7nvJ0nBPQwU5Ollgnz1YP2A?usp=sharing">
-                        <span class="mdi mdi-download" aria-hidden="true"></span> Unduh Formulir DRH dan Dokumen Lain
-                    </a>
+                    <div class="d-flex justify-content-start mt-2">
+                        <a href="https://drive.google.com/drive/folders/1kaE2AfC-i7nvJ0nBPQwU5Ollgnz1YP2A?usp=sharing"
+                            class="btn btn-info">
+                            <span class="mdi mdi-download"></span> Download Form DRH DLL</a>
+                    </div>
+
                 </div>
-                <figure class="landing-video">
-                    <iframe src="https://www.youtube.com/embed/aoFsFrABBZg"
-                        title="Video profil Politeknik Penerbangan Palembang"
+                <div class="col-lg-6">
+                    <iframe width="100%" height="350" src="https://www.youtube.com/embed/aoFsFrABBZg"
+                        title="VIDEO PROFIL POLITEKNIK PENERBANGAN PALEMBANG" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    <figcaption>Video profil kampus</figcaption>
-                </figure>
+                </div>
             </div>
+            <br><br>
         </div>
-    </section>
+    </div>
     <!-- <div id="video"></div>
     <div class="content-wrapper mt-2 mb-4">
         <div class="container">
