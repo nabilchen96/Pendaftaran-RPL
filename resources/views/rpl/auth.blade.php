@@ -1,0 +1,31 @@
+@extends('rpl.layout')
+@section('title', $registering ? 'Buat akun' : 'Masuk')
+
+@section('content')
+<div class="shell page narrow">
+    <div class="card">
+        <h1>{{ $registering ? 'Buat akun RPL' : 'Masuk ke portal RPL' }}</h1>
+        @if ($registering && !$registrationOpen)
+            <p>Pendaftaran RPL sedang ditutup.</p>
+        @else
+        <form class="stack" method="post" action="{{ route($registering ? 'rpl.register.store' : 'rpl.login.store') }}">
+            @csrf
+            @if ($registering)
+                <label>Nama lengkap<input name="name" value="{{ old('name') }}" autocomplete="name" required maxlength="150"></label>
+            @endif
+            <label>Email aktif<input type="email" name="email" value="{{ old('email') }}" autocomplete="email" required maxlength="254"></label>
+            <label>Kata sandi<input type="password" name="password" autocomplete="{{ $registering ? 'new-password' : 'current-password' }}" required maxlength="72" @if($registering) minlength="8" @endif></label>
+            @if ($registering)
+                <label>Ulangi kata sandi<input type="password" name="password_confirmation" autocomplete="new-password" required maxlength="72" minlength="8"></label>
+            @endif
+            <button>{{ $registering ? 'Buat akun' : 'Masuk' }}</button>
+        </form>
+        @endif
+        @if ($registering)
+            <p>Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
+        @else
+            <p>Belum punya akun? <a href="{{ route('rpl.register') }}">Daftar</a></p>
+        @endif
+    </div>
+</div>
+@endsection
