@@ -1,3 +1,25 @@
+# Portal Pendaftaran RPL Tipe A
+
+Portal Laravel untuk Rekognisi Pembelajaran Lampau Program Sarjana Terapan Teknologi Rekayasa Bandar Udara, Politeknik Penerbangan Palembang.
+
+## Menjalankan aplikasi
+
+1. Pasang dependensi dari `composer.lock` pada lingkungan PHP yang kompatibel dengan Laravel 8 dan paket terkunci proyek ini.
+2. Salin `.env.example` ke `.env`, atur koneksi basis data, lalu jalankan `php artisan key:generate` untuk instalasi baru.
+3. Jalankan `php artisan migrate`. Migrasi RPL menambahkan tabel permohonan dan tidak mengubah baris Sipencatar lama.
+4. Siapkan akun staf yang terpisah. Gunakan `php artisan rpl:role email@kampus.example "Asesor RPL"` untuk menetapkan peran akun staf yang sudah ada. Peran lainnya adalah `Panitia`, `Komite RPL`, dan `Direktur`. Akun `Admin` yang sudah ada dapat menjalankan tugas Panitia.
+5. Isi tanggal buka dan tutup di `RPL_REGISTRATION_OPENS` dan `RPL_REGISTRATION_CLOSES` (format `YYYY-MM-DD`, WIB), serta petunjuk pembayaran resmi di `RPL_PAYMENT_INSTRUCTIONS`. Jika tanggal dikosongkan, pendaftaran tidak dibatasi tanggal.
+6. Arahkan web root ke `public/`. Siapkan penyimpanan privat yang persisten di `storage/app/rpl`, dan sesuaikan batas unggahan PHP serta server untuk maksimal 10 MB per berkas dan hingga 80 MB untuk seluruh berkas dalam satu pengiriman.
+
+Untuk pengembangan lokal, jalankan `php artisan serve`. Untuk menguji alur RPL secara terisolasi, jalankan `DB_CONNECTION=sqlite DB_DATABASE=:memory: php artisan test` dengan PDO SQLite aktif.
+
+## Alur dan referensi
+
+- Persyaratan pendidikan, bukti pembayaran, dan pengiriman final mengacu pada **Pedoman RPL TRBU 2026**, Bab III–IV.
+- Isian pemohon mengacu pada **Formulir Aplikasi RPL F02** dan **Formulir Evaluasi Diri RPL Tipe A TRBU**. Daftar riwayat hidup F07 dilampirkan sebagai berkas. Daftar mata kuliah bersumber dari FED TRBU tertanggal 27 November 2026. Indikator FED merupakan indikator orientasi yang perlu diselaraskan oleh prodi dengan CPMK/RPS yang disahkan.
+- Tahapan staf mengikuti **SOP SIPENCATAR Jalur RPL Tipe A Prodi TRBU** dan **Lembar Kerja Asesor RPL TRBU**. Dasbor pemohon menampilkan hasil pleno, menyediakan tanggapan dan keberatan, serta menampilkan hasil akhir setelah Direktur mencatat referensi SK. Berita acara, surat tugas, dan SK resmi diterbitkan melalui proses administrasi kampus.
+- Portal memfasilitasi unggah bukti pembayaran untuk diverifikasi Panitia. Detail rekening dan periode ditetapkan oleh pengelola kampus.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
 
 <p align="center">
