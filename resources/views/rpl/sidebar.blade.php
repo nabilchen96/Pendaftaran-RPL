@@ -2,10 +2,11 @@
     $role = auth()->user()->role;
     $applicant = $role === 'Pemohon RPL';
     $finance = $role === 'Keuangan';
-    $staffNavigation = in_array($role, ['Admin', 'Panitia'], true);
-    $paymentAccess = in_array($role, ['Admin', 'Keuangan'], true);
+    $superAdmin = auth()->user()->isSuperAdmin();
+    $staffNavigation = $superAdmin || in_array($role, ['Admin', 'Panitia'], true);
+    $paymentAccess = $superAdmin || in_array($role, ['Admin', 'Keuangan'], true);
     $formActive = request()->routeIs('rpl.edit');
-    $workspaceActive = request()->routeIs('rpl.dashboard', 'rpl.review');
+    $workspaceActive = request()->routeIs('rpl.dashboard', 'rpl.review', 'rpl.assisted.dashboard', 'rpl.assisted.edit');
 @endphp
 <aside class="workspace-sidebar">
     <div class="sidebar-heading">
@@ -31,6 +32,11 @@
                 @endif
                 <a href="{{ route('rpl.dashboard') }}#pembayaran">
                     <span class="mdi mdi-wallet-outline" aria-hidden="true"></span>Pembayaran saya
+                </a>
+            @endif
+            @if ($superAdmin)
+                <a href="{{ route('rpl.assisted.register') }}" @if(request()->routeIs('rpl.assisted.register')) aria-current="page" @endif>
+                    <span class="mdi mdi-account-plus-outline" aria-hidden="true"></span>Buat akun pemohon
                 </a>
             @endif
             @if ($staffNavigation)

@@ -2,13 +2,14 @@
 @section('title', $registering ? 'Buat akun' : 'Masuk')
 
 @section('content')
+@php($assisted = request()->routeIs('rpl.assisted.register'))
 <div class="shell page narrow">
     <div class="card">
-        <h1>{{ $registering ? 'Buat akun RPL' : 'Masuk ke portal RPL' }}</h1>
+        <h1>{{ $assisted ? 'Buat akun pemohon' : ($registering ? 'Buat akun RPL' : 'Masuk ke portal RPL') }}</h1>
         @if ($registering && !$registrationOpen)
             <p>Pendaftaran RPL sedang ditutup.</p>
         @else
-        <form class="stack" method="post" action="{{ route($registering ? 'rpl.register.store' : 'rpl.login.store') }}">
+        <form class="stack" method="post" action="{{ route($assisted ? 'rpl.assisted.register.store' : ($registering ? 'rpl.register.store' : 'rpl.login.store')) }}">
             @csrf
             @if ($registering)
                 <label>Nama lengkap<input name="name" value="{{ old('name') }}" autocomplete="name" required maxlength="150"></label>
@@ -21,7 +22,9 @@
             <button>{{ $registering ? 'Buat akun' : 'Masuk' }}</button>
         </form>
         @endif
-        @if ($registering)
+        @if ($assisted)
+            <p><a href="{{ route('rpl.dashboard') }}">Kembali ke dasbor pengelola</a></p>
+        @elseif ($registering)
             <p>Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
         @else
             <p>Belum punya akun? <a href="{{ route('rpl.register') }}">Daftar</a></p>

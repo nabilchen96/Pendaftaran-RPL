@@ -12,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 class RplAuthController extends Controller
 {
-    public const STAFF = ['Admin', 'Panitia', 'Asesor RPL', 'Komite RPL', 'Direktur', 'Keuangan'];
+    public const STAFF = ['Admin', 'Panitia', 'Asesor RPL', 'Komite RPL', 'Direktur', 'Keuangan', User::ROLE_SUPER_ADMIN];
 
     public function form(Request $request)
     {
@@ -22,9 +22,19 @@ class RplAuthController extends Controller
         ]);
     }
 
+    public function createApplicant(Request $request)
+    {
+        abort_unless($request->user()->isSuperAdmin(), 403);
+        return view('rpl.auth', [
+            'registering' => true,
+            'registrationOpen' => RplApplication::registrationOpen(),
+        ]);
+    }
+
     public function register(Request $request)
     {
-        abort_if($request->user(), 403);
+        $assisted = $request->routeIs('rpl.assisted.register.store');
+        abort_unless($assisted ? $request->user()->isSuperAdmin() : !$request->user(), 403);
         abort_unless(RplApplication::registrationOpen(), 403, 'Pendaftaran RPL sedang ditutup.');
         $data = $request->validate([
             'name' => 'required|string|max:150',
@@ -32,7 +42,8 @@ class RplAuthController extends Controller
             'password' => 'required|string|min:8|max:72|confirmed',
         ]);
 
-        $user = DB::transaction(function () use ($data) {
+        $actor = $request->user();
+        $application = DB::transaction(function () use ($data, $actor) {
             $user = User::create([
                 'name' => $data['name'],
                 'email' => $data['email'],
@@ -41,11 +52,18 @@ class RplAuthController extends Controller
             ]);
             $application = new RplApplication();
             $application->user_id = $user->id;
+            if ($actor) {
+                $application->record('draft', $actor->id, 'Akun pemohon dibuat oleh Super Admin.');
+            }
             $application->save();
-            return $user;
+            return $application;
         });
 
-        Auth::login($user);
+        if ($assisted) {
+            return redirect()->route('rpl.assisted.dashboard', $application)->with('message', 'Akun pemohon berhasil dibuat.');
+        }
+
+        Auth::login($application->user);
         $request->session()->regenerate();
         return redirect()->route('rpl.dashboard');
     }

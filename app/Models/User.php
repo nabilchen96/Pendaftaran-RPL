@@ -12,6 +12,13 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable, HasApiTokens;
 
+    public const ROLE_SUPER_ADMIN = 'Super Admin';
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === self::ROLE_SUPER_ADMIN;
+    }
+
     /**
      * The attributes that are mass assignable.
      *

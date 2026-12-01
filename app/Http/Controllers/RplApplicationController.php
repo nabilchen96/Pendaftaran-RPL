@@ -25,10 +25,7 @@ class RplApplicationController extends Controller
     {
         $user = $request->user();
         if ($user->role === 'Pemohon RPL') {
-            return view('rpl.dashboard', [
-                'application' => $this->own($request),
-                'courses' => RplCurriculum::COURSES,
-            ]);
+            return $this->applicantDashboard($request);
         }
 
         abort_unless(in_array($user->role, RplAuthController::STAFF, true), 403);
@@ -46,20 +43,34 @@ class RplApplicationController extends Controller
         return view('rpl.queue', compact('applications', 'counts', 'status'));
     }
 
-    public function edit(Request $request)
+    public function applicantDashboard(Request $request, ?RplApplication $application = null)
     {
-        $application = $this->own($request);
+        $assisted = $application !== null;
+        $application = RplApplication::forApplicantAction($request->user(), $application);
+        return view('rpl.dashboard', [
+            'application' => $application,
+            'assisted' => $assisted,
+            'courses' => RplCurriculum::COURSES,
+        ]);
+    }
+
+    public function edit(Request $request, ?RplApplication $application = null)
+    {
+        $assisted = $application !== null;
+        $application = RplApplication::forApplicantAction($request->user(), $application);
         abort_unless(in_array($application->status, ['draft', 'revision'], true), 403);
         return view('rpl.application', [
             'application' => $application,
+            'assisted' => $assisted,
             'programs' => self::PROGRAMS,
             'courses' => RplCurriculum::COURSES,
         ]);
     }
 
-    public function submit(Request $request)
+    public function submit(Request $request, ?RplApplication $application = null)
     {
-        $application = $this->own($request);
+        $assisted = $application !== null;
+        $application = RplApplication::forApplicantAction($request->user(), $application);
         abort_unless(in_array($application->status, ['draft', 'revision'], true), 403);
         abort_if($application->status === 'draft' && !RplApplication::registrationOpen(), 403, 'Pendaftaran RPL sedang ditutup.');
         $catalog = array_diff_key(RplCurriculum::COURSES, ['6TRBUA849' => true]);
@@ -182,7 +193,8 @@ class RplApplicationController extends Controller
         }
         $disk->delete($replaced);
 
-        return redirect()->route('rpl.dashboard')->with('message', 'Permohonan RPL berhasil dikirim.');
+        $destination = $assisted ? route('rpl.assisted.dashboard', $application) : route('rpl.dashboard');
+        return redirect($destination)->with('message', 'Permohonan RPL berhasil dikirim.');
     }
 
     public function download(Request $request, RplApplication $application, string $key)
@@ -202,9 +214,4 @@ class RplApplicationController extends Controller
         ]);
     }
 
-    private function own(Request $request): RplApplication
-    {
-        abort_unless($request->user()->role === 'Pemohon RPL', 403);
-        return RplApplication::whereUserId($request->user()->id)->firstOrFail();
-    }
 }

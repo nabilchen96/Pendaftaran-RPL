@@ -67,6 +67,17 @@ class RplApplication extends Model
         return $this->belongsTo(User::class);
     }
 
+    public static function forApplicantAction(User $actor, ?self $application = null): self
+    {
+        if ($application !== null) {
+            abort_unless($actor->isSuperAdmin(), 403);
+            return $application;
+        }
+
+        abort_unless($actor->role === 'Pemohon RPL', 403);
+        return self::whereUserId($actor->id)->firstOrFail();
+    }
+
     public function paymentStatus(): string
     {
         if ($this->payment_verified_at) {

@@ -4,7 +4,13 @@
 @section('content')
 <div class="shell page">
     <p class="eyebrow">{{ $application->number() }}</p>
-    <h1>Permohonan RPL Anda</h1>
+    @if ($assisted)
+        <a href="{{ route('rpl.review', $application) }}">← Rincian pengelolaan</a>
+        <h1>Permohonan RPL {{ $application->user->name }}</h1>
+        <p class="notice">Anda bertindak atas nama pemohon ini.</p>
+    @else
+        <h1>Permohonan RPL Anda</h1>
+    @endif
     <section class="card">
         <h2>{{ \App\Models\RplApplication::LABELS[$application->status] }}</h2>
         @if ($application->status === 'draft')
@@ -15,7 +21,7 @@
         @if ($application->status === 'draft' && !\App\Models\RplApplication::registrationOpen())
             <p>Pendaftaran RPL sedang ditutup.</p>
         @elseif (in_array($application->status, ['draft', 'revision'], true))
-            <a class="button" href="{{ route('rpl.edit') }}">{{ $application->status === 'draft' ? 'Isi formulir' : 'Perbaiki permohonan' }}</a>
+            <a class="button" href="{{ $assisted ? route('rpl.assisted.edit', $application) : route('rpl.edit') }}">{{ $application->status === 'draft' ? 'Isi formulir' : 'Perbaiki permohonan' }}</a>
         @endif
     </section>
 
@@ -57,7 +63,7 @@
         <section class="card">
             <h2>Tanggapi hasil pleno</h2>
             <p>Setujui hasil untuk diteruskan ke Komite RPL, atau sampaikan keberatan untuk ditinjau.</p>
-            <form class="stack" method="post" action="{{ route('rpl.respond') }}" enctype="multipart/form-data">
+            <form class="stack" method="post" action="{{ $assisted ? route('rpl.assisted.respond', $application) : route('rpl.respond') }}" enctype="multipart/form-data">
                 @csrf
                 <label>Alasan keberatan<textarea name="note" maxlength="3000">{{ old('note') }}</textarea></label>
                 <label>Bukti tambahan untuk keberatan (opsional, PDF maksimal 10 MB)<input type="file" name="evidence" accept=".pdf"></label>

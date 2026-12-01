@@ -52,28 +52,7 @@ class RplWorkflowTest extends TestCase
             ->assertSee('Matematika Teknik')
             ->assertDontSee('Bagian formulir')
             ->assertDontSee('Statistik publik');
-        $payload = [
-            'nik' => '1600000000000001',
-            'birthplace' => 'Palembang',
-            'birthdate' => '1995-01-01',
-            'gender' => 'Perempuan',
-            'marital_status' => 'Lajang',
-            'nationality' => 'Indonesia',
-            'phone' => '081234567890',
-            'address' => 'Palembang',
-            'institution' => 'Politeknik Uji',
-            'origin' => 'tbu',
-            'origin_name' => 'Teknologi Bandar Udara',
-            'graduation_year' => 2020,
-            'courses' => ['6TRBUA101' => 'transfer', '6TRBUA102' => 'acquisition'],
-            'transfer' => ['6TRBUA101' => 'Matematika Dasar, MK101, 2 SKS, A'],
-            'fed' => ['6TRBUA102' => [
-                ['rating' => 'SB', 'evidence' => 'B01'],
-                ['rating' => 'B', 'evidence' => 'B02'],
-            ]],
-            'declaration' => '1',
-            'finalize' => '1',
-        ];
+        $payload = $this->applicationPayload();
         $this->post(route('rpl.submit'), $payload)->assertSessionHasErrors('documents.identity');
         foreach (['identity', 'diploma', 'transcript', 'cv', 'payment', 'syllabus', 'portfolio'] as $key) {
             $payload['documents'][$key] = UploadedFile::fake()->create("$key.pdf", 10, 'application/pdf');
@@ -157,6 +136,92 @@ class RplWorkflowTest extends TestCase
         $this->get(route('rpl.calendar'))->assertRedirect(route('login'));
         $this->get('/')->assertOk()->assertDontSee('Gelombang RPL uji')->assertDontSee('Statistik pendaftaran');
         $this->post(route('rpl.register.store'), [])->assertForbidden();
+    }
+
+    public function test_super_admin_can_complete_every_stage_without_changing_identity()
+    {
+        Storage::fake('local');
+        $admin = $this->staff('Admin', 'admin@example.test');
+        $super = $this->staff(User::ROLE_SUPER_ADMIN, 'super@example.test');
+        $account = [
+            'name' => 'Pemohon Dibantu', 'email' => 'dibantu@example.test',
+            'password' => 'kata-sandi-uji', 'password_confirmation' => 'kata-sandi-uji',
+            'role' => User::ROLE_SUPER_ADMIN,
+        ];
+        $this->actingAs($admin)->post(route('rpl.assisted.register.store'), $account)->assertForbidden();
+        $this->actingAs($super)->get(route('rpl.assisted.register'))->assertOk();
+        $this->post(route('rpl.assisted.register.store'), $account)->assertRedirect();
+        $application = RplApplication::firstOrFail();
+        $this->assertSame('Pemohon RPL', $application->user->role);
+        $this->assertAuthenticatedAs($super);
+        $this->get(route('rpl.review', $application))->assertOk()->assertSee('Buka dasbor pemohon');
+        $this->get(route('rpl.assisted.edit', $application))->assertOk()->assertSee('Anda mengisi formulir atas nama Pemohon Dibantu.');
+        $this->get(route('rpl.schedule'))->assertOk();
+        $this->get(route('rpl.payments'))->assertOk();
+        $payment = route('rpl.payment.update', $application);
+        $this->post($payment, [
+            'action' => 'assign', 'virtual_account' => '000001234567', 'payment_bank' => 'Bank Uji',
+            'payment_due_on' => now('Asia/Jakarta')->addDays(3)->toDateString(),
+        ])->assertRedirect();
+
+        $payload = $this->applicationPayload();
+        foreach (['identity', 'diploma', 'transcript', 'cv', 'payment', 'syllabus', 'portfolio'] as $key) {
+            $payload['documents'][$key] = UploadedFile::fake()->create("$key.pdf", 10, 'application/pdf');
+        }
+        $this->post(route('rpl.assisted.submit', $application), $payload)
+            ->assertRedirect(route('rpl.assisted.dashboard', $application));
+        $this->post($payment, ['action' => 'confirm', 'payment_note' => 'Sesuai mutasi.'])->assertRedirect();
+        $review = route('rpl.review.update', $application);
+        $this->post($review, ['status' => 'published', 'note' => 'Loncat tahap.'])->assertForbidden();
+        $this->post($review, [
+            'status' => 'assessment', 'assessor_id' => $super->id, 'note' => 'Berkas lengkap.',
+        ])->assertRedirect();
+        $checks = array_fill_keys(['V', 'A', 'T', 'M'], 'yes');
+        $this->post($review, [
+            'status' => 'plenary', 'note' => 'Asesmen selesai.',
+            'results' => [
+                '6TRBUA101' => ['recognized' => 'yes', 'grade' => 'A', 'note' => 'Setara.'],
+                '6TRBUA102' => ['recognized' => 'yes', 'grade' => 'B', 'note' => 'Bukti memadai.', 'vatm' => [$checks, $checks]],
+            ],
+        ])->assertRedirect();
+        $this->post($review, ['status' => 'participant', 'note' => 'BA-01'])->assertRedirect();
+        $respond = route('rpl.assisted.respond', $application);
+        $this->actingAs($admin)->post($respond, ['decision' => 'committee'])->assertForbidden();
+        $this->actingAs($application->user)->post($respond, ['decision' => 'committee'])->assertForbidden();
+        $this->actingAs($super)->post($respond, ['decision' => 'committee'])
+            ->assertRedirect(route('rpl.assisted.dashboard', $application));
+        $this->post($review, ['status' => 'director', 'note' => 'KOM-01'])->assertRedirect();
+        $this->post($review, ['status' => 'published', 'note' => 'SK-01'])->assertRedirect();
+        $this->get(route('rpl.assisted.dashboard', $application))->assertSee('Hasil akhir rekognisi');
+        $this->assertSame($super->id, $application->refresh()->payment_verified_by);
+        $this->assertSame([$super->id], collect($application->history)->pluck('actor')->unique()->values()->all());
+        $this->assertAuthenticatedAs($super);
+    }
+
+    private function applicationPayload(): array
+    {
+        return [
+            'nik' => '1600000000000001',
+            'birthplace' => 'Palembang',
+            'birthdate' => '1995-01-01',
+            'gender' => 'Perempuan',
+            'marital_status' => 'Lajang',
+            'nationality' => 'Indonesia',
+            'phone' => '081234567890',
+            'address' => 'Palembang',
+            'institution' => 'Politeknik Uji',
+            'origin' => 'tbu',
+            'origin_name' => 'Teknologi Bandar Udara',
+            'graduation_year' => 2020,
+            'courses' => ['6TRBUA101' => 'transfer', '6TRBUA102' => 'acquisition'],
+            'transfer' => ['6TRBUA101' => 'Matematika Dasar, MK101, 2 SKS, A'],
+            'fed' => ['6TRBUA102' => [
+                ['rating' => 'SB', 'evidence' => 'B01'],
+                ['rating' => 'B', 'evidence' => 'B02'],
+            ]],
+            'declaration' => '1',
+            'finalize' => '1',
+        ];
     }
 
     private function staff(string $role, string $email): User

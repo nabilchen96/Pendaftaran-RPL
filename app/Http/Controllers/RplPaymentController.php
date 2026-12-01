@@ -13,7 +13,7 @@ class RplPaymentController extends Controller
 {
     public static function canManage(User $user): bool
     {
-        return in_array($user->role, ['Admin', 'Keuangan'], true);
+        return $user->isSuperAdmin() || in_array($user->role, ['Admin', 'Keuangan'], true);
     }
 
     public function index(Request $request)

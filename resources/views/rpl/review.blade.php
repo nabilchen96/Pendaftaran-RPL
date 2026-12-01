@@ -6,6 +6,12 @@
     <a href="{{ route('rpl.dashboard') }}">← Pengelolaan permohonan</a>
     <h1>{{ $application->number() }} · {{ $application->user->name }}</h1>
     <p>{{ \App\Models\RplApplication::LABELS[$application->status] }}</p>
+    @if (auth()->user()->isSuperAdmin())
+        <div class="actions">
+            <a class="button" href="{{ route('rpl.assisted.dashboard', $application) }}">Buka dasbor pemohon</a>
+            <a href="{{ route('rpl.payment', $application) }}">Kelola pembayaran</a>
+        </div>
+    @endif
     <section class="card">
         <h2>Pembayaran dan jadwal asesmen</h2>
         <p>Pembayaran: {{ $application->paymentStatus() }}</p>
@@ -38,7 +44,7 @@
 
     <section class="card">
         <h2>Mata kuliah yang diajukan</h2>
-        @foreach ($application->details['claims'] as $code => $claim)
+        @forelse (($application->details['claims'] ?? []) as $code => $claim)
             <details class="course">
                 <summary>{{ $code }} · {{ $courses[$code]['name'] }}</summary>
                 @if ($claim['mechanism'] === 'transfer')
@@ -52,7 +58,9 @@
                     </ol>
                 @endif
             </details>
-        @endforeach
+        @empty
+            <p>Belum ada mata kuliah yang diajukan.</p>
+        @endforelse
     </section>
 
     @if ($application->assessment)
@@ -142,7 +150,7 @@
         <h2>Riwayat tahapan</h2>
         <ol class="history">
             @foreach (array_reverse($application->history ?? []) as $event)
-                <li><strong>{{ \App\Models\RplApplication::LABELS[$event['status']] }}</strong> · {{ $event['at'] }}
+                <li><strong>{{ \App\Models\RplApplication::LABELS[$event['status']] }}</strong> · {{ $event['at'] }} · {{ $actors[$event['actor']] ?? 'Akun #' . $event['actor'] }}
                     @if ($event['note'])<p>{{ $event['note'] }}</p>@endif
                 </li>
             @endforeach

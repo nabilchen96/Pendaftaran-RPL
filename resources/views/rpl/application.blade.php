@@ -7,16 +7,17 @@
     $claims = $details['claims'] ?? [];
 @endphp
 <div class="shell page">
-    <a href="{{ route('rpl.dashboard') }}">← Dasbor</a>
+    <a href="{{ $assisted ? route('rpl.assisted.dashboard', $application) : route('rpl.dashboard') }}">← Dasbor pemohon</a>
     <h1>Formulir permohonan RPL</h1>
+    @if ($assisted)<p class="notice">Anda mengisi formulir atas nama {{ $application->user->name }}.</p>@endif
     <p>Teknologi Rekayasa Bandar Udara · Sarjana Terapan · {{ $application->number() }}</p>
-    <form method="post" action="{{ route('rpl.submit') }}" enctype="multipart/form-data" class="stack">
+    <form method="post" action="{{ $assisted ? route('rpl.assisted.submit', $application) : route('rpl.submit') }}" enctype="multipart/form-data" class="stack">
         @csrf
         <section class="card">
             <h2>Identitas pemohon</h2>
             <div class="grid fields">
-                <label>Nama lengkap<input value="{{ auth()->user()->name }}" readonly></label>
-                <label>Email<input value="{{ auth()->user()->email }}" readonly></label>
+                <label>Nama lengkap<input value="{{ $application->user->name }}" readonly></label>
+                <label>Email<input value="{{ $application->user->email }}" readonly></label>
                 <label>NIK<input name="nik" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" value="{{ old('nik', $details['nik'] ?? '') }}" required></label>
                 <label>Nomor ponsel / WhatsApp<input type="tel" name="phone" maxlength="32" value="{{ old('phone', $details['phone'] ?? '') }}" required></label>
                 <label>Tempat lahir<input name="birthplace" maxlength="120" value="{{ old('birthplace', $details['birthplace'] ?? '') }}" required></label>

@@ -13,6 +13,10 @@ Portal Laravel untuk Rekognisi Pembelajaran Lampau Program Sarjana Terapan Tekno
 
 Untuk pengembangan lokal, jalankan `php artisan serve`. Untuk menguji alur RPL secara terisolasi, jalankan `DB_CONNECTION=sqlite DB_DATABASE=:memory: php artisan test` dengan PDO SQLite aktif.
 
+## Super Admin
+
+Tetapkan peran ini pada akun staf yang sudah ada dengan `php artisan rpl:role email@kampus.example "Super Admin"`. Peran Admin biasa tetap menangani fungsi kepanitiaan dan pembayaran. Super Admin dapat menjalankan tahap asesmen, persetujuan Komite, dan penetapan Direktur melalui rincian pengelolaan. Gunakan **Buat akun pemohon** atau **Buka dasbor pemohon** untuk membantu pembuatan akun, pengisian dan pengiriman formulir, serta tanggapan hasil. Identitas akun Super Admin tercatat pada riwayat tahapan dan konfirmasi pembayaran.
+
 ## Jadwal, statistik, dan pembayaran
 
 - Admin/Panitia mengelola jadwal melalui **Kelola jadwal**. Tanggal pendaftaran di dasbor menggantikan tanggal dari `.env` untuk pembukaan akun dan pengiriman pertama. Panitia bisa mengisi jadwal dan lokasi asesmen per pemohon saat menugaskan asesor.

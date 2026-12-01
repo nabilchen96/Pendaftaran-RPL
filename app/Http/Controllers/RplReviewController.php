@@ -27,6 +27,8 @@ class RplReviewController extends Controller
     {
         $query = RplApplication::query()->where('status', '!=', 'draft');
         switch ($user->role) {
+            case User::ROLE_SUPER_ADMIN:
+                return RplApplication::query();
             case 'Admin':
             case 'Panitia':
                 return $query;
@@ -51,7 +53,10 @@ class RplReviewController extends Controller
             'application' => $application->load('user'),
             'actions' => $this->actions($user, $application),
             'assessors' => $application->status === 'submitted'
-                ? User::where('role', 'Asesor RPL')->orderBy('name')->get(['id', 'name']) : collect(),
+                ? User::where('role', 'Asesor RPL')->when($user->isSuperAdmin(), function ($query) use ($user) {
+                    $query->orWhere('id', $user->id);
+                })->orderBy('name')->get(['id', 'name']) : collect(),
+            'actors' => User::whereIn('id', collect($application->history)->pluck('actor'))->pluck('name', 'id'),
             'courses' => RplCurriculum::COURSES,
         ]);
     }
@@ -71,7 +76,14 @@ class RplReviewController extends Controller
                 $assignment = $request->validate([
                     'assessment_at' => 'required_with:assessment_location|nullable|date_format:Y-m-d\TH:i',
                     'assessment_location' => 'required_with:assessment_at|nullable|string|max:255',
-                    'assessor_id' => ['required', 'integer', Rule::exists('users', 'id')->where('role', 'Asesor RPL')],
+                    'assessor_id' => ['required', 'integer', Rule::exists('users', 'id')->where(function ($query) use ($user) {
+                        $query->where(function ($roles) use ($user) {
+                            $roles->where('role', 'Asesor RPL');
+                            if ($user->isSuperAdmin()) {
+                                $roles->orWhere('id', $user->id);
+                            }
+                        });
+                    })],
                 ]);
                 $application->assessor_id = $assignment['assessor_id'];
                 $application->assessment_at = isset($assignment['assessment_at']) ? str_replace('T', ' ', $assignment['assessment_at']) . ':00' : null;
@@ -88,10 +100,11 @@ class RplReviewController extends Controller
         return redirect()->route('rpl.review', $application)->with('message', 'Tahapan berhasil dicatat.');
     }
 
-    public function respond(Request $request)
+    public function respond(Request $request, ?RplApplication $application = null)
     {
         $user = $request->user();
-        abort_unless($user->role === 'Pemohon RPL', 403);
+        $assisted = $application !== null;
+        $application = RplApplication::forApplicantAction($user, $application);
         $data = $request->validate([
             'decision' => 'required|in:committee,objection',
             'note' => 'required_if:decision,objection|nullable|string|max:3000',
@@ -102,8 +115,8 @@ class RplReviewController extends Controller
         $replaced = null;
         $disk = Storage::disk('local');
         try {
-            DB::transaction(function () use ($user, $data, &$created, &$replaced) {
-                $application = RplApplication::whereUserId($user->id)->lockForUpdate()->firstOrFail();
+            DB::transaction(function () use ($user, $application, $data, &$created, &$replaced) {
+                $application = RplApplication::lockForUpdate()->findOrFail($application->id);
                 abort_unless($application->status === 'participant', 409);
                 if (isset($data['evidence'])) {
                     $created = $data['evidence']->store('rpl/' . $application->id, 'local');
@@ -128,12 +141,17 @@ class RplReviewController extends Controller
             $disk->delete($replaced);
         }
 
-        return redirect()->route('rpl.dashboard')->with('message', 'Tanggapan berhasil dicatat.');
+        $destination = $assisted ? route('rpl.assisted.dashboard', $application) : route('rpl.dashboard');
+        return redirect($destination)->with('message', 'Tanggapan berhasil dicatat.');
     }
 
     private function actions(User $user, RplApplication $application): array
     {
         $status = $application->status;
+        if ($user->isSuperAdmin()) {
+            return self::ACTIONS[$status] ?? [];
+        }
+
         $allowed = [
             'submitted' => ['Admin', 'Panitia'],
             'assessment' => $application->assessor_id === $user->id ? ['Asesor RPL'] : [],

@@ -25,6 +25,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/permohonan', [RplApplicationController::class, 'edit'])->name('rpl.edit');
     Route::post('/permohonan', [RplApplicationController::class, 'submit'])->name('rpl.submit');
     Route::post('/permohonan/tanggapan', [RplReviewController::class, 'respond'])->name('rpl.respond');
+    Route::get('/bantuan-pemohon/akun', [RplAuthController::class, 'createApplicant'])->name('rpl.assisted.register');
+    Route::post('/bantuan-pemohon/akun', [RplAuthController::class, 'register'])->name('rpl.assisted.register.store');
+    Route::get('/bantuan-pemohon/{application}', [RplApplicationController::class, 'applicantDashboard'])->name('rpl.assisted.dashboard');
+    Route::get('/bantuan-pemohon/{application}/formulir', [RplApplicationController::class, 'edit'])->name('rpl.assisted.edit');
+    Route::post('/bantuan-pemohon/{application}/formulir', [RplApplicationController::class, 'submit'])->name('rpl.assisted.submit');
+    Route::post('/bantuan-pemohon/{application}/tanggapan', [RplReviewController::class, 'respond'])->name('rpl.assisted.respond');
     Route::get('/pengelolaan/{application}', [RplReviewController::class, 'show'])->name('rpl.review');
     Route::post('/pengelolaan/{application}', [RplReviewController::class, 'update'])->name('rpl.review.update');
     Route::get('/berkas/{application}/{key}', [RplApplicationController::class, 'download'])->name('rpl.download');
