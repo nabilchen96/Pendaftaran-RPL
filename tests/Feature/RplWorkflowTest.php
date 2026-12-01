@@ -50,6 +50,8 @@ class RplWorkflowTest extends TestCase
             ->assertSee('Mata kuliah dan evaluasi diri')
             ->assertSee('6TRBUA101')
             ->assertSee('Matematika Teknik')
+            ->assertSee('Semester 8')
+            ->assertSee('Nomor ijazah')
             ->assertDontSee('Bagian formulir')
             ->assertDontSee('Statistik publik');
         $payload = $this->applicationPayload();
@@ -59,6 +61,7 @@ class RplWorkflowTest extends TestCase
         }
         $this->post(route('rpl.submit'), $payload)->assertRedirect(route('rpl.dashboard'));
         $this->assertSame('submitted', $application->refresh()->status);
+        $this->assertSame('DEMO-2020-09', $application->details['diploma_number']);
         Storage::disk('local')->assertExists($application->documents['identity']);
         $this->get(route('rpl.download', [$application, 'identity']))->assertOk();
         $this->actingAs($other)->get(route('rpl.download', [$application, 'identity']))->assertForbidden();
@@ -213,6 +216,8 @@ class RplWorkflowTest extends TestCase
             'origin' => 'tbu',
             'origin_name' => 'Teknologi Bandar Udara',
             'graduation_year' => 2020,
+            'diploma_number' => 'DEMO-2020-09',
+            'gpa' => '3.45',
             'courses' => ['6TRBUA101' => 'transfer', '6TRBUA102' => 'acquisition'],
             'transfer' => ['6TRBUA101' => 'Matematika Dasar, MK101, 2 SKS, A'],
             'fed' => ['6TRBUA102' => [

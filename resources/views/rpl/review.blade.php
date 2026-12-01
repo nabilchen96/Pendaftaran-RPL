@@ -24,10 +24,11 @@
         <dl class="grid">
             <div><dt>Email</dt><dd>{{ $application->user->email }}</dd></div>
             @foreach ([
-                'nik' => 'NIK', 'phone' => 'Nomor ponsel', 'birthplace' => 'Tempat lahir', 'birthdate' => 'Tanggal lahir',
+                'nik' => 'NIK', 'phone' => 'Nomor ponsel', 'home_phone' => 'Telepon rumah', 'work_phone' => 'Telepon kantor', 'birthplace' => 'Tempat lahir', 'birthdate' => 'Tanggal lahir',
                 'gender' => 'Jenis kelamin', 'marital_status' => 'Status perkawinan', 'nationality' => 'Kebangsaan',
                 'address' => 'Alamat', 'postal_code' => 'Kode pos', 'institution' => 'Perguruan tinggi',
                 'origin_name' => 'Program studi asal', 'student_number' => 'NIM', 'graduation_year' => 'Tahun lulus',
+                'diploma_number' => 'Nomor ijazah', 'gpa' => 'IPK terakhir', 'completed_credits' => 'SKS ditempuh',
                 'employer' => 'Instansi kerja', 'position' => 'Jabatan', 'months' => 'Pengalaman (bulan)', 'experience' => 'Ringkasan pengalaman',
             ] as $key => $label)
                 @if (isset($application->details[$key]))

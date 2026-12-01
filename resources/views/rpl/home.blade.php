@@ -5,27 +5,26 @@
 <section class="hero">
     <div class="shell hero-grid">
         <div>
-            <p class="eyebrow">Penerimaan Mahasiswa · RPL Tipe A</p>
-            <h1>Rekognisi Pembelajaran Lampau</h1>
-            <p>Ajukan pengakuan atas pendidikan dan pengalaman Anda untuk melanjutkan studi di Program Sarjana Terapan Teknologi Rekayasa Bandar Udara.</p>
+            <h1>Pendaftaran RPL Tipe A Poltekbang Palembang</h1>
+            <p>Rekognisi Pembelajaran Lampau untuk melanjutkan studi di Program Sarjana Terapan Teknologi Rekayasa Bandar Udara.</p>
             <div class="actions">
                 @auth
-                    <a class="button gold" href="{{ route('rpl.dashboard') }}">Buka dasbor</a>
-                @elseif (\App\Models\RplApplication::registrationOpen())
-                    <a class="button gold" href="{{ route('rpl.register') }}">Mulai pendaftaran</a>
+                    <a class="button" href="{{ route('rpl.dashboard') }}">Buka dasbor</a>
+                @else
+                    <a class="button" href="{{ route('login') }}">Masuk</a>
+                    @if (\App\Models\RplApplication::registrationOpen())
+                        <a class="button gold" href="{{ route('rpl.register') }}">Daftar</a>
+                    @endif
                 @endauth
-                <a class="hero-link" href="#persyaratan">Lihat persyaratan</a>
             </div>
+            <p class="hero-resources"><a href="#persyaratan">Lihat persyaratan pendaftaran</a></p>
         </div>
-        <aside class="hero-card" aria-label="Mekanisme pengakuan">
-            <h2>Mekanisme pengakuan</h2>
-            <dl>
-                <dt>Transfer kredit</dt>
-                <dd>Kesetaraan mata kuliah dari pendidikan tinggi sebelumnya.</dd>
-                <dt>Perolehan kredit</dt>
-                <dd>Asesmen atas bukti pembelajaran nonformal, informal, dan pengalaman kerja.</dd>
-            </dl>
-        </aside>
+        <figure class="campus-video">
+            <iframe src="https://www.youtube.com/embed/aoFsFrABBZg"
+                title="Video profil Politeknik Penerbangan Palembang" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <figcaption><a href="https://www.youtube.com/watch?v=aoFsFrABBZg">Tonton profil kampus di YouTube</a></figcaption>
+        </figure>
     </div>
 </section>
 <div class="shell page">
@@ -42,6 +41,19 @@
             <article class="card">
                 <h3>Dokumen yang disiapkan</h3>
                 <p>Siapkan identitas, ijazah, transkrip, daftar riwayat hidup, dan bukti pembayaran pendaftaran. Untuk transfer kredit, siapkan silabus atau RPS asal. Untuk perolehan kredit, isi evaluasi diri dan siapkan portofolio bukti.</p>
+            </article>
+        </div>
+    </section>
+    <section class="section">
+        <h2>Jalur pengakuan</h2>
+        <div class="grid">
+            <article class="card">
+                <h3>Transfer kredit</h3>
+                <p>Ajukan penyetaraan mata kuliah dari pendidikan tinggi sebelumnya berdasarkan transkrip dan silabus atau RPS asal.</p>
+            </article>
+            <article class="card">
+                <h3>Perolehan kredit</h3>
+                <p>Ajukan pengakuan pengalaman kerja atau pembelajaran nonformal dan informal dengan mengisi Formulir Evaluasi Diri dan menyertakan portofolio bukti.</p>
             </article>
         </div>
     </section>

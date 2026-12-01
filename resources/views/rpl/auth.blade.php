@@ -3,9 +3,10 @@
 
 @section('content')
 @php($assisted = request()->routeIs('rpl.assisted.register'))
-<div class="shell page narrow">
-    <div class="card">
+<div class="shell page {{ $assisted ? 'narrow' : 'account-split' }}">
+    <div class="card account-panel">
         <h1>{{ $assisted ? 'Buat akun pemohon' : ($registering ? 'Buat akun RPL' : 'Masuk ke portal RPL') }}</h1>
+        <p>{{ $registering ? 'Setelah akun dibuat, lengkapi permohonan RPL Tipe A melalui dasbor.' : 'Masuk untuk mengisi atau memantau permohonan RPL.' }}</p>
         @if ($registering && !$registrationOpen)
             <p>Pendaftaran RPL sedang ditutup.</p>
         @else
@@ -30,5 +31,8 @@
             <p>Belum punya akun? <a href="{{ route('rpl.register') }}">Daftar</a></p>
         @endif
     </div>
+    @unless ($assisted)
+        <img class="account-photo" src="{{ asset('natural.png') }}" alt="">
+    @endunless
 </div>
 @endsection
