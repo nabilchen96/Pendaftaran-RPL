@@ -168,7 +168,7 @@ class CatarController extends Controller
                 $request->sp_taruna->move(public_path('sp_taruna'), $sp_taruna);
             }
 
-            //SP MENYETUJUI HASIL SIPENCATAR
+            // Arsip surat persetujuan hasil seleksi
             if($request->sp_menyetujui_hasil_sipencatar){
                 $sp_menyetujui_hasil_sipencatar = time().'.'.$request->sp_menyetujui_hasil_sipencatar->extension();  
                 $request->sp_menyetujui_hasil_sipencatar->move(public_path('sp_menyetujui_hasil_sipencatar'), $sp_menyetujui_hasil_sipencatar);

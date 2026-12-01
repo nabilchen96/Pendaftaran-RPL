@@ -95,7 +95,17 @@
     border-radius: .8rem;
     box-shadow: var(--portal-shadow);
 }
-.portal-public .accordion .card-header { background: var(--portal-tint); }
+.rpl-faq { max-width: 850px; }
+.rpl-faq h2 { color: var(--portal-night); font-weight: 750; margin-bottom: 1.2rem; }
+.rpl-faq details {
+    border: 1px solid var(--portal-line);
+    border-radius: .65rem;
+    background: #fff;
+    margin-bottom: .6rem;
+}
+.rpl-faq summary { cursor: pointer; padding: 1rem 1.2rem; color: var(--portal-ink); font-weight: 700; }
+.rpl-faq details[open] summary { background: var(--portal-tint); }
+.rpl-faq details p { padding: .8rem 1.2rem 1rem; margin: 0; color: var(--portal-muted); }
 .portal-public footer { background: #fff; }
 .portal-public [id]:target { scroll-margin-top: 5rem; }
 
@@ -190,29 +200,65 @@
     width: 100%;
     background: radial-gradient(ellipse at 90% 0, #325fb4, transparent 64%), var(--portal-night);
 }
-.portal-dashboard .sidebar {
-    border-right: 1px solid var(--portal-line);
-    background: #fff;
+.portal-dashboard .portal-sidebar {
+    background: var(--portal-night);
+    border-right: 1px solid #304560;
 }
-.portal-dashboard .sidebar .nav .nav-item > .nav-link { color: var(--portal-ink); border-radius: .6rem; }
-.portal-dashboard .sidebar .nav .nav-item > .nav-link i { color: var(--portal-muted); }
-.portal-dashboard .sidebar .nav .nav-item:hover > .nav-link,
-.portal-dashboard .sidebar .nav .nav-item > .nav-link[aria-current="page"],
-.portal-dashboard .sidebar .nav .nav-item.active > .nav-link {
-    color: var(--portal-primary-dark);
-    background: var(--portal-tint);
+.portal-dashboard .portal-sidebar > .nav {
+    padding: .85rem .75rem 1.25rem;
 }
-.portal-dashboard .sidebar .nav .nav-item:hover > .nav-link i,
-.portal-dashboard .sidebar .nav .nav-item > .nav-link[aria-current="page"] i,
-.portal-dashboard .sidebar .nav .nav-item.active > .nav-link i { color: var(--portal-primary); }
+.portal-sidebar-group {
+    color: #aebedb;
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin: .8rem .55rem .35rem;
+}
+.portal-dashboard .portal-sidebar .nav .nav-item { margin: 0 0 .18rem; padding: 0; }
+.portal-dashboard .portal-sidebar .nav .nav-item > .nav-link {
+    min-height: 2.6rem;
+    padding: .55rem .65rem;
+    gap: .65rem;
+    border-radius: .6rem;
+    color: #e9effc;
+}
+.portal-dashboard .portal-sidebar .nav .nav-item > .nav-link i {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 1.65rem;
+    height: 1.65rem;
+    margin: 0;
+    border-radius: .4rem;
+    background: #273c61;
+    color: #d4e3ff;
+    font-size: .86rem;
+    line-height: 1;
+}
+.portal-dashboard .portal-sidebar .nav .nav-item:hover > .nav-link {
+    background: #233759;
+    color: #fff;
+}
+.portal-dashboard .portal-sidebar .nav .nav-item > .nav-link[aria-current="page"] {
+    background: var(--portal-accent);
+    color: var(--portal-night);
+    font-weight: 750;
+}
+.portal-dashboard .portal-sidebar .nav .nav-item > .nav-link[aria-current="page"] i {
+    color: #12382c;
+    background: #a3e0c7;
+}
+.portal-dashboard .portal-sidebar a:focus-visible { outline: 2px solid #9bc5ff; outline-offset: -2px; }
 
-.portal-dashboard .sidebar .nav.sub-menu {
-    border-radius: .55rem;
-    background: #f6f8fe;
-    padding-block: .2rem;
+@media (min-width: 992px) {
+    .portal-dashboard.sidebar-icon-only .portal-sidebar > .nav { padding-inline: .35rem; }
+    .portal-dashboard.sidebar-icon-only .portal-sidebar-group { display: none; }
+    .portal-dashboard.sidebar-icon-only .portal-sidebar .nav .nav-item > .nav-link { justify-content: center; }
+    .portal-dashboard.sidebar-icon-only .portal-sidebar .nav .nav-item:hover .menu-title {
+        color: #e9effc;
+        background: #233759;
+    }
 }
-.portal-dashboard .sidebar .nav.sub-menu .nav-link { color: var(--portal-ink); }
-.portal-dashboard .sidebar .nav.sub-menu .nav-link:hover { color: var(--portal-primary); }
 
 .portal-dashboard :is(.card, .modal-content) {
     border: 1px solid var(--portal-line);

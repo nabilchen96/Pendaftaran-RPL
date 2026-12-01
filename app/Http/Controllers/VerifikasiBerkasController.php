@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use DB;
 use Auth;
 use App\Models\Catar;
+use App\Models\RplKelengkapan;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Controllers\UploadTXTController;
 
@@ -55,7 +56,8 @@ class VerifikasiBerkasController extends Controller
         // dd($catar);
 
         return view('backend.verifikasi_berkas.index', [
-            'catar' => $catar
+            'catar' => $catar,
+            'kelengkapanRpl' => RplKelengkapan::whereIn('catar_id', $catar->pluck('id'))->get()->keyBy('catar_id'),
         ]);
     }
 

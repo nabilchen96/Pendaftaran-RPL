@@ -51,15 +51,14 @@
     <div class="row">
         <div class="col-lg-6">
             <div class="form-group">
-                <label for="exampleInputEmail1">SP Taruna <sup class="text-danger">*</sup></label>
+                <label for="exampleInputEmail1">Surat Pernyataan Peserta (arsip)</label>
                 <input type="file" id="sp_taruna" style="padding: 9px;" class="form-control" name="sp_taruna">
                 @if ($dokumen->sp_taruna)
                     <a href="{{ asset('sp_taruna') }}/{{ $dokumen->sp_taruna }}"><i class="bi bi-file-earmark-text"></i>
-                        Lihat SP Taruna</a>
+                        Lihat Surat Pernyataan Peserta</a>
                 @endif
                 <ul class="mt-2 text-info" style="font-size: 11px;">
-                    <li>Download template SP taruna <a href="{{ asset('sp_taruna/SPT_2026.docx') }}"
-                            class="text-danger">Link Download</a></li>
+
                     <li>
                         format pdf ukuran maks. 1024kb
                     </li>
@@ -68,20 +67,16 @@
         </div>
         <div class="col-lg-6">
             <div class="form-group">
-                <label for="exampleInputEmail1">Surat Pernyataan Mutlak menyetujui hasil SIPENCATAR<sup
-                        class="text-danger">*</sup></label>
+                <label for="exampleInputEmail1">Surat Persetujuan Hasil Seleksi (arsip)</label>
                 <input type="file" id="sp_menyetujui_hasil_sipencatar" style="padding: 9px;" class="form-control"
                     name="sp_menyetujui_hasil_sipencatar">
                 @if ($dokumen->sp_menyetujui_hasil_sipencatar)
                     <a
                         href="{{ asset('sp_menyetujui_hasil_sipencatar') }}/{{ $dokumen->sp_menyetujui_hasil_sipencatar }}"><i
-                            class="bi bi-file-earmark-text"></i> Lihat Surat Pernyataan Mutlak menyetujui hasil
-                        SIPENCATAR</a>
+                            class="bi bi-file-earmark-text"></i> Lihat Surat Persetujuan Hasil Seleksi</a>
                 @endif
                 <ul class="mt-2 text-info" style="font-size: 11px;">
-                    <li>Download template surat pernyataan mutlak menyetujui hasil SIPENCATAR <a
-                            href="{{ asset('sp_menyetujui_hasil_sipencatar/menyetujui_sipencatar_2026.doc') }}"
-                            class="text-danger">Link Download</a></li>
+
                     <li>
                         format pdf ukuran maks. 1024kb
                     </li>

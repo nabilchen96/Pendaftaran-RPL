@@ -57,8 +57,7 @@
             <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
                     <h3 class="font-weight-bold text-white">Dasbor Pendaftaran</h3>
-                    <h6 class="font-weight-normal mb-0 text-white">Hi, {{ @$data_user->name }}. Welcome back to Sipencatar
-                        Mandiri</h6>
+                    <h6 class="font-weight-normal mb-0 text-white">Selamat datang, {{ auth()->user()->name }}.</h6>
                 </div>
             </div>
         </div>
@@ -71,7 +70,7 @@
                         <h3>Informasi Seleksi</h3>
                         <p class="mt-3">
                             Anda saat ini berada pada tahap <b>{{ $pembayaran->jadwal }}</b>.
-                            Silahkan mempersiapkan syarat dan ketentuan yang ada pada pengumuman sipencatar mandiri
+                            Ikuti persyaratan pada pengumuman Pendaftaran RPL
                             Politeknik Penerangan Palembang
                             di <a href="https://poltekbangplg.ac.id">poltekbangplg.ac.id </a>.
                             

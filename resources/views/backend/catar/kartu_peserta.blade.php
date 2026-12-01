@@ -64,7 +64,7 @@
                     ?>
                     KEMENTERIAN PERHUBUNGAN REPUBLIK INDONESIA
                     BADAN PENGEMBANGAN SUMBER DAYA MANUSIA PERHUBUNGAN
-                    SELEKSI PENERIMAAN CALON TARUNA/TARUNI JALUR NON REGULER (MANDIRI)
+                    PENDAFTARAN REKOGNISI PEMBELAJARAN LAMPAU (RPL) TIPE A
                     TAHUN AKADEMIK <?= $tahun_ajaran ?>
                 </td>
             </tr>
@@ -165,7 +165,7 @@
                 <td colspan="3">
                     KEMENTERIAN PERHUBUNGAN REPUBLIK INDONESIA
                     BADAN PENGEMBANGAN SUMBER DAYA MANUSIA PERHUBUNGAN
-                    SELEKSI PENERIMAAN CALON TARUNA/TARUNI JALUR NON REGULER (MANDIRI)
+                    PENDAFTARAN REKOGNISI PEMBELAJARAN LAMPAU (RPL) TIPE A
                     TAHUN AKADEMIK <?= $tahun_ajaran ?>
                 </td>
             </tr>

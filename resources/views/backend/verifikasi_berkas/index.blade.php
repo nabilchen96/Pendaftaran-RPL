@@ -166,42 +166,24 @@
                                                 </a>
                                             @endif
                                         </td>
-                                        <td style="white-space: nowrap">
-                                            <ul>
-                                                <li>
-                                                    Biodata:
-                                                    <span class="text-danger">
-                                                        {{ $item->tempat_lahir != null ? '' : 'Tempat Lahir, ' }}
-                                                        {{ $item->tanggal_lahir != null ? '' : 'Tanggal Lahir, ' }}
-                                                        {{ $item->agama != null ? '' : 'Agama, ' }}
-                                                        {{ $item->provinsi != null ? '' : 'Provinsi, ' }}
-                                                        {{ $item->kota != null ? '' : 'Kota, ' }}
-                                                        {{ $item->jalan != null ? '' : 'Nama Jalan, ' }}
-                                                    </span>
-                                                </li>
-                                                <li>
-                                                    Pendidikan:
-                                                    <span class="text-danger">
-                                                        {{ $item->asal_sekolah != null ? '' : 'Asal Sekolah, ' }}
-                                                        {{ $item->kota_sekolah != null ? '' : 'Kota Sekolah, ' }}
-                                                        {{ $item->asal_jurusan != null ? '' : 'Asal Jurusan, ' }}
-                                                        {{ $item->tahun_lulus != null ? '' : 'Tahun Lulus, ' }}
-                                                        {{ $item->nilai_ijazah_rapot != null ? '' : 'Nilai Ijazah Rapot, ' }}
-                                                        {{ $item->alasan_memilih_prodi != null ? '' : 'Alasan Memilih Prodi, ' }}
-                                                    </span>
-                                                </li>
-                                                <li>
-                                                    Dokumen:
-                                                    <span class="text-danger">
-                                                        {{ $item->ijazah != null ? '' : 'Dok Ijazah, ' }}
-                                                        {{ $item->ktp != null ? '' : 'Dok KTP, ' }}
-                                                        {{ $item->sp_taruna != null ? '' : 'SP Taruna, ' }}
-                                                        {{ $item->sp_menyetujui_hasil_sipencatar != null ? '' : 'SP Menyetujui Hasil Sipencatar, ' }}
-                                                        {{ $item->sptjm_tidak_buta_warna != null ? '' : 'SPTJM Tidak Buta Warna, ' }}
-                                                        {{ $item->foto != null ? '' : 'Foto, ' }}
-                                                    </span>
-                                                </li>
+                                        <td>
+                                            @php
+                                                $form = $kelengkapanRpl->get($item->id) ?? new \App\Models\RplKelengkapan();
+                                                $available = array_keys($form->dokumen ?? []);
+                                                foreach (['ktp', 'ijazah', 'transkrip_nilai'] as $key) {
+                                                    if (!empty($item->{$key})) {
+                                                        $available[] = $key;
+                                                    }
+                                                }
+                                                $required = $form->requiredDocuments();
+                                                $uploaded = count(array_intersect($required, $available));
+                                            @endphp
+                                            <ul class="mb-1 pl-3">
+                                                <li>Biodata F02: {{ $form->biodata ? 'Tersimpan' : 'Belum disimpan' }}</li>
+                                                <li>Pendidikan dan mata kuliah: {{ $form->pendidikan ? 'Tersimpan' : 'Belum disimpan' }}</li>
+                                                <li>Berkas wajib: {{ $uploaded }} dari {{ count($required) }} terunggah</li>
                                             </ul>
+                                            <a href="{{ route('rpl.kelengkapan.review', [$item->id, 'p' => 'contact']) }}">Lihat dokumen RPL</a>
                                         </td>
                                         <td>
                                             <a href="{{ url('verifikasi-berkas') }}/{{ $item->id }}">
