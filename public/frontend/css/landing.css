@@ -1,0 +1,134 @@
+#header-section .navbar {
+    background: #fff;
+}
+
+.landing-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: #102645;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.landing-brand img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.landing-hero {
+    padding: clamp(3rem, 7vw, 6rem) 0;
+    color: #fff;
+    background: linear-gradient(125deg, #0d1f3c, #163f67);
+}
+
+.landing-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.75rem, 5vw, 4.5rem);
+    align-items: center;
+}
+
+.landing-institution {
+    color: #fbd183;
+    font-weight: 600;
+    margin-bottom: .8rem;
+}
+
+.landing-hero h1 {
+    max-width: 12ch;
+    color: inherit;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.06;
+    margin: 0 0 1rem;
+}
+
+.landing-intro {
+    max-width: 36ch;
+    color: #e0ebfa;
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+}
+
+.landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.landing-actions .btn {
+    min-width: 7rem;
+    padding: .75rem 1.25rem;
+    border-radius: .5rem;
+    font-weight: 700;
+}
+
+.landing-register,
+.landing-register:hover {
+    background: #fbd183;
+    color: #102645;
+}
+
+.landing-register:hover {
+    background: #ffe1a4;
+}
+
+.landing-login {
+    border: 1px solid #9eb9d4;
+    color: #fff;
+}
+
+.landing-login:hover {
+    background: #274d73;
+    color: #fff;
+}
+
+.landing-download {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.landing-download:hover {
+    color: #fbd183;
+}
+
+.landing-hero a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+.landing-video {
+    margin: 0;
+    padding: .5rem;
+    border: 1px solid #577799;
+    border-radius: 1rem;
+    background: #0d1f3c;
+}
+
+.landing-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: .6rem;
+}
+
+.landing-video figcaption {
+    padding: .7rem .5rem .3rem;
+    color: #e0ebfa;
+}
+
+@media (max-width: 991.98px) {
+    #header-section .navbar-brand-wrapper {
+        width: 100%;
+    }
+
+    .landing-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
