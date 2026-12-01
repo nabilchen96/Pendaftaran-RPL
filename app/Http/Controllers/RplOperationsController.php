@@ -2,25 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\RplApplication;
 use App\Models\RplSchedule;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 
 class RplOperationsController extends Controller
 {
-    public function home()
+    public function calendar()
     {
-        $year = Carbon::now('Asia/Jakarta')->year;
-        $annual = [];
-        for ($current = $year - 4; $current <= $year; $current++) {
-            $start = Carbon::create($current, 1, 1, 0, 0, 0, 'Asia/Jakarta')->setTimezone(config('app.timezone'));
-            $end = $start->copy()->addYear();
-            $annual[$current] = RplApplication::where('submitted_at', '>=', $start)
-                ->where('submitted_at', '<', $end)->count();
-        }
-
-        return view('rpl.home', ['calendar' => RplSchedule::calendar(), 'annual' => $annual]);
+        return view('rpl.calendar', ['calendar' => RplSchedule::calendar()]);
     }
 
     public function schedule(Request $request)

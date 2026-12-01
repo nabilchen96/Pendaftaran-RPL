@@ -43,23 +43,10 @@
                     <span class="mdi mdi-wallet-outline" aria-hidden="true"></span>Kelola pembayaran
                 </a>
             @endif
-            <a href="{{ route('rpl.home') }}#jadwal">
-                <span class="mdi mdi-calendar-outline" aria-hidden="true"></span>Jadwal publik
-            </a>
-            <a href="{{ route('rpl.home') }}#statistik">
-                <span class="mdi mdi-chart-bar" aria-hidden="true"></span>Statistik publik
+            <a href="{{ route('rpl.calendar') }}" @if(request()->routeIs('rpl.calendar')) aria-current="page" @endif>
+                <span class="mdi mdi-calendar-outline" aria-hidden="true"></span>Jadwal RPL
             </a>
         </nav>
-        @if ($formActive)
-            <nav class="sidebar-nav form-navigation" aria-label="Bagian formulir">
-                <p>Bagian formulir</p>
-                <a href="#identitas">Identitas pemohon</a>
-                <a href="#pendidikan">Pendidikan dan pengalaman</a>
-                <a href="#mata-kuliah">Mata kuliah dan evaluasi diri</a>
-                <a href="#dokumen">Dokumen pendukung</a>
-                <a href="#pengiriman">Pernyataan dan pengiriman</a>
-            </nav>
-        @endif
         <form class="sidebar-logout" method="post" action="{{ route('rpl.logout') }}">
             @csrf
             <button><span class="mdi mdi-logout" aria-hidden="true"></span>Keluar</button>

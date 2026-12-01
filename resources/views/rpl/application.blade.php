@@ -12,7 +12,7 @@
     <p>Teknologi Rekayasa Bandar Udara · Sarjana Terapan · {{ $application->number() }}</p>
     <form method="post" action="{{ route('rpl.submit') }}" enctype="multipart/form-data" class="stack">
         @csrf
-        <section class="card" id="identitas" tabindex="-1">
+        <section class="card">
             <h2>Identitas pemohon</h2>
             <div class="grid fields">
                 <label>Nama lengkap<input value="{{ auth()->user()->name }}" readonly></label>
@@ -34,7 +34,7 @@
                 <label class="full">Alamat domisili<textarea name="address" maxlength="1000" required>{{ old('address', $details['address'] ?? '') }}</textarea></label>
             </div>
         </section>
-        <section class="card" id="pendidikan" tabindex="-1">
+        <section class="card">
             <h2>Pendidikan dan pengalaman</h2>
             <div class="grid fields">
                 <label>Kelompok pendidikan asal
@@ -56,7 +56,7 @@
             </div>
             <p class="hint">Untuk lulusan D-III rumpun teknik, isi minimal 12 bulan pengalaman relevan dan unggah surat keterangan kerja.</p>
         </section>
-        <section class="card" id="mata-kuliah" tabindex="-1">
+        <section class="card">
             <h2>Mata kuliah dan evaluasi diri</h2>
             <p>Pilih metode pengajuan untuk setiap mata kuliah yang relevan. OJT memerlukan pemeriksaan khusus. Tugas Akhir tidak dapat diajukan.</p>
             <p class="hint">Untuk perolehan kredit, isi Formulir Evaluasi Diri (FED) dengan SB (Sangat Baik), B (Baik), atau TP (Tidak Pernah). Gunakan kode bukti yang tercantum dalam portofolio, misalnya B01. Indikator FED mengikuti dokumen orientasi TRBU dan perlu dicocokkan asesor dengan RPS resmi.</p>
@@ -103,7 +103,7 @@
                 </details>
             @endforeach
         </section>
-        <section class="card" id="dokumen" tabindex="-1">
+        <section class="card">
             <h2>Dokumen pendukung</h2>
             @include('rpl.payment-summary')
             @if (config('rpl.payment_instructions'))
@@ -120,7 +120,7 @@
                 @endforeach
             </div>
         </section>
-        <section class="card stack" id="pengiriman" tabindex="-1">
+        <section class="card stack">
             <h2>Pernyataan dan pengiriman</h2>
             <label class="check"><input type="checkbox" name="declaration" value="1" required> Saya menyatakan bahwa data dan bukti yang saya berikan benar, mengizinkan verifikasi kepada pihak terkait, dan bersedia mengikuti jadwal asesmen.</label>
             <label class="check"><input type="checkbox" name="finalize" value="1" required> Saya telah memeriksa isian dan siap mengirim permohonan ke Panitia RPL.</label>

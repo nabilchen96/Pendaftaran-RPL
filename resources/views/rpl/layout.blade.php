@@ -29,8 +29,6 @@
                     <span>Poltekbang Palembang<small>Portal RPL</small></span>
                 </a>
                 <nav aria-label="Navigasi utama">
-                    <a href="{{ route('rpl.home') }}#jadwal">Jadwal</a>
-                    <a href="{{ route('rpl.home') }}#statistik">Statistik</a>
                     @auth
                         <a class="button" href="{{ route('rpl.dashboard') }}">Dasbor</a>
                     @else

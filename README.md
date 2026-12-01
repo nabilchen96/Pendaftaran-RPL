@@ -16,7 +16,7 @@ Untuk pengembangan lokal, jalankan `php artisan serve`. Untuk menguji alur RPL s
 ## Jadwal, statistik, dan pembayaran
 
 - Admin/Panitia mengelola jadwal melalui **Kelola jadwal**. Tanggal pendaftaran di dasbor menggantikan tanggal dari `.env` untuk pembukaan akun dan pengiriman pertama. Panitia bisa mengisi jadwal dan lokasi asesmen per pemohon saat menugaskan asesor.
-- Beranda menampilkan statistik agregat lima tahun berdasarkan tanggal pengiriman pertama. Dasbor staf menyediakan hitungan dan filter status sesuai hak akses.
+- Jadwal tersedia setelah pengguna masuk. Dasbor staf menyediakan hitungan dan filter status sesuai hak akses.
 - Admin/Keuangan mencatat VA pendaftaran yang sudah diterbitkan bank. Nomor, bank, nominal, dan tenggat tampil di dasbor pemohon. Keuangan mencocokkan bukti dengan mutasi dan mencatat hasilnya. Untuk pemohon dengan VA, pembayaran harus terverifikasi sebelum Panitia menugaskan asesor.
 - Atur `RPL_REQUIRE_VA=true` untuk mewajibkan VA pada pengiriman pertama. Jika belum ada VA dan opsi ini nonaktif, pemohon tetap dapat mengunggah bukti pembayaran sesuai petunjuk kampus. Penerbitan VA dan rekonsiliasi otomatis memerlukan integrasi bank untuk program RPL.
 

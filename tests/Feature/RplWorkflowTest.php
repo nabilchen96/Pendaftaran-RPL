@@ -49,7 +49,9 @@ class RplWorkflowTest extends TestCase
         $this->get(route('rpl.edit'))->assertOk()
             ->assertSee('Mata kuliah dan evaluasi diri')
             ->assertSee('6TRBUA101')
-            ->assertSee('Matematika Teknik');
+            ->assertSee('Matematika Teknik')
+            ->assertDontSee('Bagian formulir')
+            ->assertDontSee('Statistik publik');
         $payload = [
             'nik' => '1600000000000001',
             'birthplace' => 'Palembang',
@@ -137,19 +139,10 @@ class RplWorkflowTest extends TestCase
             ->assertSee('Hasil akhir rekognisi')->assertSee('SK-01')->assertSee('4 SKS');
     }
 
-    public function test_published_registration_dates_control_registration_and_public_stats_exclude_drafts()
+    public function test_schedule_requires_login_and_registration_dates_still_apply()
     {
         $panitia = $this->staff('Panitia', 'jadwal@example.test');
         $draft = $this->staff('Pemohon RPL', 'draf@example.test');
-        $submitted = $this->staff('Pemohon RPL', 'terkirim@example.test');
-        foreach ([$draft, $submitted] as $owner) {
-            $application = new RplApplication();
-            $application->user_id = $owner->id;
-            if ($owner->is($submitted)) {
-                $application->record('submitted', $owner->id);
-            }
-            $application->save();
-        }
         $dates = [
             'opens_on' => now('Asia/Jakarta')->addDay()->toDateString(),
             'closes_on' => now('Asia/Jakarta')->addDays(5)->toDateString(),
@@ -159,11 +152,10 @@ class RplWorkflowTest extends TestCase
         $this->actingAs($draft)->post($schedule, $dates)->assertForbidden();
         $this->actingAs($panitia)->get(route('rpl.schedule'))->assertOk();
         $this->post($schedule, $dates)->assertRedirect(route('rpl.schedule'));
+        $this->actingAs($draft)->get(route('rpl.calendar'))->assertOk()->assertSee('Gelombang RPL uji');
         $this->post(route('rpl.logout'))->assertRedirect('/');
-        $year = now('Asia/Jakarta')->year;
-        $this->get('/')->assertSee('Gelombang RPL uji')->assertViewHas('annual', function ($annual) use ($year) {
-            return $annual[$year] === 1;
-        });
+        $this->get(route('rpl.calendar'))->assertRedirect(route('login'));
+        $this->get('/')->assertOk()->assertDontSee('Gelombang RPL uji')->assertDontSee('Statistik pendaftaran');
         $this->post(route('rpl.register.store'), [])->assertForbidden();
     }
 

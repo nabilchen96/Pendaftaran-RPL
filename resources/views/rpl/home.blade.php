@@ -45,34 +45,6 @@
             </article>
         </div>
     </section>
-    <section class="section" id="jadwal">
-        <h2>Jadwal RPL</h2>
-        @if ($calendar->isEmpty())
-            <p>Jadwal resmi akan ditampilkan setelah ditetapkan oleh panitia.</p>
-        @else
-            <div class="card table-wrap">
-                <table>
-                    <thead><tr><th scope="col">Tahap</th><th scope="col">Periode (WIB)</th><th scope="col">Catatan</th></tr></thead>
-                    <tbody>
-                        @foreach (\App\Models\RplSchedule::STAGES as $key => $label)
-                            @if ($entry = $calendar->get($key))
-                                <tr><th scope="row">{{ $label }}</th><td>{{ $entry->opens_on }} – {{ $entry->closes_on }}</td><td>{{ $entry->note ?? '—' }}</td></tr>
-                            @endif
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        @endif
-    </section>
-    <section class="section" id="statistik">
-        <h2>Statistik pendaftaran</h2>
-        <p>Jumlah permohonan RPL yang dikirim pertama kali, menurut tahun.</p>
-        <div class="metric-grid">
-            @foreach ($annual as $year => $total)
-                <div class="card"><strong>{{ $total }}</strong><p>{{ $year }}</p></div>
-            @endforeach
-        </div>
-    </section>
     <section class="section">
         <h2>Alur pendaftaran</h2>
         @unless (\App\Models\RplApplication::registrationOpen())

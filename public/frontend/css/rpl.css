@@ -236,9 +236,6 @@ thead th { background: #edf4fa; }
 .sidebar-nav a:focus-visible, .sidebar-brand:focus-visible, .sidebar-logout button:focus-visible, .sidebar-toggle:focus-visible {
     outline-color: #b9ede0;
 }
-.form-navigation { margin-top: .9rem; padding-top: .75rem; border-top: 1px solid #365660; }
-.form-navigation p { margin: 0 .72rem .25rem; color: #bed5da; font-size: .78rem; font-weight: 750; }
-.form-navigation a { padding-block: .45rem; }
 .sidebar-logout { margin-top: auto; padding-top: .75rem; }
 .sidebar-logout button { width: 100%; background: transparent; }
 .sidebar-toggle { color: #edf7f7; border-color: #68838b; background: transparent; }

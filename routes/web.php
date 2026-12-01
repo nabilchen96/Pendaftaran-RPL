@@ -7,7 +7,7 @@ use App\Http\Controllers\RplOperationsController;
 use App\Http\Controllers\RplPaymentController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [RplOperationsController::class, 'home'])->name('rpl.home');
+Route::view('/', 'rpl.home')->name('rpl.home');
 Route::get('/login', [RplAuthController::class, 'form'])->name('login');
 Route::get('/register', [RplAuthController::class, 'form'])->name('rpl.register');
 Route::post('/login', [RplAuthController::class, 'login'])->middleware('throttle:10,1')->name('rpl.login.store');
@@ -15,6 +15,7 @@ Route::post('/register', [RplAuthController::class, 'register'])->middleware('th
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [RplAuthController::class, 'logout'])->name('rpl.logout');
+    Route::get('/jadwal', [RplOperationsController::class, 'calendar'])->name('rpl.calendar');
     Route::get('/kelola-jadwal', [RplOperationsController::class, 'schedule'])->name('rpl.schedule');
     Route::post('/kelola-jadwal/{stage}', [RplOperationsController::class, 'saveSchedule'])->name('rpl.schedule.save');
     Route::get('/pembayaran', [RplPaymentController::class, 'index'])->name('rpl.payments');
