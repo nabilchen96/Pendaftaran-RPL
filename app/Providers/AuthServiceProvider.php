@@ -25,8 +25,6 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        Gate::define('use-sipencatar', function (\App\Models\User $user) {
-            return $user->canUseSipencatar();
-        });
+        //
     }
 }
