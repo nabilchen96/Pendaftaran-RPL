@@ -252,11 +252,11 @@
     </div> -->
 
     <div id="statistik"></div>
-    <div class="content-wrapper">
+    {{-- <div class="content-wrapper">
         <div class="container">
             <img width="100%" src="{{ asset('tahapan.jpeg') }}" alt="">
         </div>
-    </div>
+    </div> --}}
 
     <div id="statistik"></div>
     <div class="content-wrapper">
